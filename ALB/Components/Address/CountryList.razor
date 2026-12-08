@@ -1,0 +1,35 @@
+﻿@using ALB.AppModel.Models.AddressModels
+
+<MudStack Row AlignItems="AlignItems.Start" Justify="Justify.FlexStart">
+    <BaseDataGridVirtual TItem="CountryListModel"
+                         @ref="CountryLisTable"
+                         Height="400" Width="600"
+                         Title="@AddressResources.ContryList"
+                         ReadData="ReadData"
+                         SelectedRow="@SelectedCountry" SelectedRowChanged="ChangeSelectedCountry"
+                         AddSearchString OnSearch="OnSearch"
+                         RowClassFunc="@SelectedRowClassFunc"
+                         AddRow="NewCountryEditor"
+                         EditRow="EditCountry"
+                         DeleteRow="DeleteCountry">
+        <DataGridColumns>
+            <PropertyColumn TProperty="string"
+                            HeaderStyle="max-width:350px; min-width:200px"
+                            Property="x => x.Name!" T="CountryListModel" Title="@AddressResources.CountryName" />
+            <PropertyColumn TProperty="string"
+                            HeaderStyle="max-width:70px; min-width:50px"
+                            Property="x => x.ShortName!" T="CountryListModel" Title="@AddressResources.ShortName" />
+            <PropertyColumn TProperty="string"
+                            CellClass="max-width:70px; min-width:70px"
+                            HeaderStyle="max-width:70px; min-width:70px"
+                            Property="x => x.PhoneCode!" T="CountryListModel" Title="@AddressResources.PhoneCode" />
+            <TemplateColumn T="CountryListModel" Title="@AddressResources.Flag">
+                <CellTemplate>
+                    <MudIcon Icon="@context.Item.Flag" Size="Size.Small" Color="Color.Info" />
+                </CellTemplate>
+            </TemplateColumn>
+        </DataGridColumns>
+    </BaseDataGridVirtual>
+</MudStack>
+
+

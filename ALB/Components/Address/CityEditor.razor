@@ -1,0 +1,73 @@
+﻿@using ALB.DataModel.AddressModels
+
+<BaseEditorModal TValue="City" @ref="BaseModal"
+                 HideAuthorOwnerBlock
+                 EditModel="@EditModel"
+                 SetPropertyChanged="SetPropertyChanged"
+                 EditId="@Id">
+    <MudStack Row>
+        <MudItem xs="6" sm="12">
+            <MudText>@AddressResources.City</MudText>
+            <SelectListBase Label="@AddressResources.CityType" Horizontal
+                            TItem="ListItem<Guid>"
+                            TValue="Guid"
+                            TextField="@((item) => item?.String?? String.Empty)"
+                            ValueField="@((item) => item.Id)"
+                            @bind-Value="@Model.CityTypeId"
+                            ListItems="@CityTypeList"/>
+            <MudSimpleTable Dense>
+                <tbody>
+                @foreach (var c in Model.Names.OrderBy(x => x.LanguageId))
+                {
+                    <tr>
+                        <td>
+                            <MudTextField T="string"
+                                          Label="@Languages.Name(c.LanguageId)"
+                                          Variant="Variant.Filled"
+                                          @bind-Value="@c.Name"
+                                          For="() => c.Name" />
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </MudSimpleTable>
+        </MudItem>
+        <MudItem xs="6" sm="12">
+            <MudAutocomplete T="ListItem<Guid>" Label="@AddressResources.Country"
+                             @bind-Value="@SelectedCountry"
+                             SearchFunc="@SearchCountry"
+                             ToStringFunc="@(e => (e is null ? String.Empty : e.String))"
+                             Required RequiredError="@ErrorMessagesResources.Required"
+                             ResetValueOnEmptyText Strict>
+                <NoItemsTemplate>
+                    @MainResources.No_data
+                </NoItemsTemplate>
+            </MudAutocomplete>
+            @if (SelectedCountry is null)
+            {
+                <p>Страна не выбрана</p>
+            }
+            else
+            {
+                <p>@SelectedCountry.String? = @SelectedCountry.Id</p>
+            }
+            
+
+            <MudStack Row AlignItems="AlignItems.Start">
+                <MudItem xs="6">
+                    <MudTextField Label="@AddressResources.ShortName"
+                                  Variant="Variant.Filled" Margin="Margin.Dense"
+                                  @bind-Value="@Model.CountryId"
+                                  For="() => Model.CountryId"/>
+                </MudItem>
+                <MudItem xs="6">
+                    <MudTextField Label="@AddressResources.PhoneCode"
+                                  Variant="Variant.Filled" Margin="Margin.Dense"
+                                  @bind-Value="@Model.PhoneCode"
+                                  For="() => Model.PhoneCode"/>
+                </MudItem>
+            </MudStack>
+        </MudItem>
+    </MudStack>
+</BaseEditorModal>
+

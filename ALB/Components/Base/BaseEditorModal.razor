@@ -1,0 +1,64 @@
+﻿@typeparam TValue
+
+<CascadingValue Value="@(this)" IsFixed="true">
+    <MudDialog>
+        <TitleContent>
+            @EditModel?.Title
+            @if (EditModel?.LockedForSave ?? false)
+            {
+                <strong style="color: red; font-weight: bold;">( @MainResources.Dirty)</strong>
+            }
+            else
+            {
+                @if (EditModel?.IsDirty ?? false)
+                {
+                    <strong>(@MainResources.Dirty)</strong>
+                }
+            }
+        </TitleContent>
+        <DialogContent>
+            <EditForm @ref="@EditFrm" Model="@EditModel">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <MudContainer Style="max-height: 800px; overflow-y: scroll">
+                    @if (Loading)
+                    {
+                        <MudProgressCircular Indeterminate="true"></MudProgressCircular>
+                    }
+                    else
+                    {
+                        <div class="@Class">
+                            <MudStack Row>
+                                @if (!HideAuthorOwnerBlock)
+                                {
+                                    <MudStack>
+                                        <MudText Typo="Typo.body2">
+                                            <small>@MainResources.Created @EditModel?.CreateDate @EditModel?.Author</small>
+                                        </MudText>
+                                        <MudText Typo="Typo.body2">
+                                            <small>@MainResources.Created @EditModel?.ModifyDate @EditModel?.Owner</small>
+                                        </MudText>
+                                    </MudStack>
+                                }
+                            </MudStack>
+                            @ChildContent
+                        </div>
+                    }
+                </MudContainer>
+            </EditForm>
+        </DialogContent>
+        <DialogActions>
+            <MudStack Row>
+                <MudButton Color="@Color.Primary" Variant="Variant.Filled"
+                           Disabled="@(EditModel?.LockedForSave ?? false)"
+                           OnClick="@SaveDataClickAsync">
+                    @MainResources.Save
+                </MudButton>
+                <MudButton OnClick="@CancelOnClickAsync">
+                    @MainResources.Cancel
+                </MudButton>
+            </MudStack>
+        </DialogActions>
+    </MudDialog>
+</CascadingValue>

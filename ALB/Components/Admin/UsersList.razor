@@ -1,0 +1,38 @@
+﻿@using ALB.IdentityModel.Data
+
+<BaseDataGridVirtual TItem="ApplicationUser" @ref="DataGrid" Height="400" Width="600"
+                     Title="@MainResources.ListOfUsers"
+                     ReadData="ReadData"
+                     SelectedRow="SelectedRow"
+                     SelectedRowChanged="ChangeSelectedRow"
+                     AddRow="AddRow"
+                     EditRow="EditRow"
+                     DeleteRow="DeleteRow"
+                     OnSearch="OnSearch" AddSearchString
+                     SelectedBgColor="@LayoutSrv.CurrentPalette.BackgroundGray.ToString()"
+                     SelectedTextColor="@LayoutSrv.CurrentPalette.TextSecondary.ToString()">
+    <DataGridColumns>
+        <TemplateColumn T="ApplicationUser" Title="Status">
+            <CellTemplate>
+                @*TODO Бало бы неплохо вынести в отдельный компонент статус юзера. 
+                  Может быть еще статусы будут. Blocked, Active ...*@
+                @if (context.Item.IsDeleted)
+                {
+                    <MudChip T="bool" Color="Color.Error" Size="Size.Small">Deleted</MudChip>
+                }
+                else
+                {
+                    <MudChip T="bool" Color="Color.Success" Size="Size.Small">Active</MudChip>
+                }
+            </CellTemplate>
+        </TemplateColumn>
+        <PropertyColumn TProperty="string"
+                        CellClass="max-width:250px; min-width:100px"
+                        HeaderStyle="max-width:250px; min-width:100px"                        
+                        Property="x => x.UserName!" T="ApplicationUser" Title="Name" />
+        @* CellStyle="max-width: 200px; overflow-x: hidden; white-space: nowrap;" *@
+        <PropertyColumn TProperty="string"
+                        HeaderStyle="max-width:250px; min-width:100px"
+                        Property="x => x.Email!" T="ApplicationUser" Title="Email" />
+    </DataGridColumns>
+</BaseDataGridVirtual>

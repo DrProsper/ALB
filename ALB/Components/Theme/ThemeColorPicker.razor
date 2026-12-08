@@ -1,0 +1,14 @@
+﻿<MudTd>
+    <MudStack Row Justify="Justify.Center" Spacing="1">
+        <MudPaper Style="@($"background: {PickedColor}")"
+                  Width="40px" Height="40px">
+        </MudPaper>
+        <MudColorPicker Variant="Variant.Filled"
+                        ColorPickerMode="ColorPickerMode.RGB"
+                        ColorPickerView="ColorPickerView.Spectrum"
+                        PickerVariant="PickerVariant.Dialog"
+                        Label="@Label" Margin="Margin.Normal"
+                        Value="PickedColor" ValueChanged="ChangeColor">
+        </MudColorPicker>
+    </MudStack>
+</MudTd>

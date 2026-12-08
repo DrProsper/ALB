@@ -1,0 +1,50 @@
+﻿@using System.Net.Http
+@using System.Net.Http.Json
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.AspNetCore.Components.Web
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@using Microsoft.JSInterop
+@using ALB
+@using ALB.Components
+@using ALB.Components.Base
+@using ALB.Components.Buttons
+@using ALB.Components.Layout
+@using ALB.Components.Pages
+@using ALB.DataModel.Data
+@using ALB.DataModel
+@using ALB.DataModel.Localization
+@using ALB.DataModel.Services
+@using ALB.Resources
+
+@using ALB.CommonLibrary
+@using ALB.AppModel.Services;
+@using ALB.Services
+@using ALB.Services.Preferences
+
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.Extensions.Localization
+
+@using MudBlazor;
+
+@inject ILogger<App> Log
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JSRuntime
+@inject IDialogEditorService DialogService
+@inject ISnackbar Snackbar
+@inject IMessageService MessageService
+@inject IAuthUser CurrentUser
+@inject LayoutService LayoutSrv
+
+@inject IAddressService AddressService
+@inject IAddressAppService AddressAppService
+
+@inject ILangService LangService
+@inject IErrorService ErrorService
+@inject ICultureService CultureService
+@inject ILocalStorage LocalStorage
+@inject IMainService Main
+
+

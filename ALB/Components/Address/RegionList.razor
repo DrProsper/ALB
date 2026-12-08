@@ -1,0 +1,33 @@
+﻿<BaseDataGridVirtual Title="@AddressResources.RegionList"
+                     @ref="RegionsTable"
+                     TItem="ListItem<Guid>"
+                     ReadData="ReadData" Height="450" Width="300"
+                     SelectedRow="@SelectedRegion"
+                     SelectedRowChanged="ChangeSelectedRegion"
+                     RowClassFunc="@SelectedRowClassFunc"
+                     AddRow="NewRegion" EditRow="EditRegion" DeleteRow="DeleteRegion">
+    <DataGridColumns>
+        <PropertyColumn TProperty="string"
+                        Property="x => x.String!" T="ListItem<Guid>" Title="@AddressResources.Region" />
+    </DataGridColumns>
+</BaseDataGridVirtual>
+
+@* <BaseDataTable Title="@AddressResources.RegionList"
+               @ref="RegionsTable"
+               TItem="ListItem<Guid>"
+               LoadData="ReloadRegions"
+               CalcItemsCount="CalcRegionsCount"
+               MaxHeight="450px" MaxWidth="300px"
+               SelectedRow="@SelectedRegion"
+               SelectedRowChanged="ChangeSelectedRegion"
+               RowClassFunc="@SelectedRowClassFunc"
+               AddRow="NewRegion" EditRow="EditRegion" DeleteRow="DeleteRegion">
+    <HeaderContent>
+        <MudTh>@AddressResources.Region</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd>@context.String</MudTd>
+    </RowTemplate>
+</BaseDataTable>
+
+ *@

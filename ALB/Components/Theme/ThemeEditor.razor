@@ -1,0 +1,134 @@
+﻿@page "/ThemeEditor"
+
+<MudCard Class="p-1 m-1" Elevation="3">
+    <MudText Align="Align.Start" Typo="Typo.h5">Theme editor</MudText>
+</MudCard>
+
+<MudCard Class="p-1 m-1" Elevation="3">
+    <MudStack Row>
+        <MudSlider @bind-Value="@Model.AppbarHeight"
+                   Max="60" Min="28" Step="1" T="int"
+                   Class="m-2 p-2"
+                   Size="Size.Medium">
+            <MudText Typo="Typo.subtitle2">
+                @($"Appbar height: {Model.AppbarHeight}px")
+            </MudText>
+        </MudSlider>
+        <MudSlider @bind-Value="@Model.DefaultBorderRadius"
+                   Max="35" Min="0" Step="1" T="int"
+                   Class="m-2 p-2"
+                   Size="Size.Medium">
+            <MudText Typo="Typo.subtitle2">
+                @($"Border Radius: {Model.DefaultBorderRadius}px")
+            </MudText>
+        </MudSlider>
+        <MudSlider @bind-Value="@Model.DrawerWidthLeft"
+                   Max="400" Min="200" Step="10" T="int"
+                   Class="m-2 p-2"
+                   Size="Size.Medium">
+            <MudText Typo="Typo.subtitle2">
+                @($"Drawer mini width left: {Model.DrawerWidthLeft}px")
+            </MudText>
+        </MudSlider>
+    </MudStack>
+</MudCard>
+
+<MudStack>
+    <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-3">
+        <MudTabPanel Text="Light theme">
+            <MudCard Class="p-1 m-1" Elevation="3">
+                <MudCardHeader>Light theme</MudCardHeader>
+                <MudSimpleTable Dense>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.Black" Label="Black" />
+                        <ThemeColorPicker @bind-PickedColor="Model.White" Label="White" />
+                        <ThemeColorPicker @bind-PickedColor="Model.Background" Label="Background"/>
+                        <ThemeColorPicker @bind-PickedColor="Model.DrawerBackground" Label="Drawer background"/>
+                        <ThemeColorPicker @bind-PickedColor="Model.BackgroundGrey" Label="Background grey"/>
+                        <ThemeColorPicker @bind-PickedColor="Model.AppbarBackground" Label="Appbar background"/>
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.Primary" Label="Primary" />
+                        <ThemeColorPicker @bind-PickedColor="Model.PrimaryContrastText" Label="Primary contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TextPrimary" Label="Primary text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.Secondary" Label="Secondary" />
+                        <ThemeColorPicker @bind-PickedColor="Model.SecondaryContrastText" Label="Secondary contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TextSecondary" Label="Secondary text" />
+                    </MudTr>
+                    <MudTr>
+
+                        <ThemeColorPicker @bind-PickedColor="Model.Success" Label="Success" />
+                        <ThemeColorPicker @bind-PickedColor="Model.SuccessContrastText" Label="Success contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.Tertiary" Label="Tertiary" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TertiaryContrastText" Label="Tertiary contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.Info" Label="Info" />
+                        <ThemeColorPicker @bind-PickedColor="Model.InfoContrastText" Label="Info contrast text" />
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.Warning" Label="Warning" />
+                        <ThemeColorPicker @bind-PickedColor="Model.WarningContrastText" Label="Warning contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.Error" Label="Error" />
+                        <ThemeColorPicker @bind-PickedColor="Model.ErrorContrastText" Label="ErrorContrastText" />
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.Surface" Label="Surface" />
+                        <ThemeColorPicker @bind-PickedColor="Model.LinesInputs" Label="Lines input" />
+                        <ThemeColorPicker @bind-PickedColor="Model.LinesDefault" Label="Lines default" />
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.TableStriped" Label="Table striped" />
+                    </MudTr>
+                </MudSimpleTable>
+            </MudCard>
+        </MudTabPanel>
+        <MudTabPanel Text="Dark theme">
+            <MudCard Class="p-1 m-1" Elevation="3">
+                <MudCardHeader>Dark theme</MudCardHeader>
+                <MudSimpleTable Dense>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.BlackDark" Label="Black" />
+                        <ThemeColorPicker @bind-PickedColor="Model.WhiteDark" Label="White" />
+                        <ThemeColorPicker @bind-PickedColor="Model.BackgroundDark" Label="Background"/>
+                        <ThemeColorPicker @bind-PickedColor="Model.DrawerBackgroundDark" Label="Drawer background"/>
+                        <ThemeColorPicker @bind-PickedColor="Model.BackgroundGreyDark" Label="Background grey"/>
+                        <ThemeColorPicker @bind-PickedColor="Model.AppbarBackgroundDark" Label="Appbar background"/>
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.PrimaryDark" Label="Primary" />
+                        <ThemeColorPicker @bind-PickedColor="Model.PrimaryContrastTextDark" Label="Primary contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TextPrimaryDark" Label="Primary text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.SecondaryDark" Label="Secondary" />
+                        <ThemeColorPicker @bind-PickedColor="Model.SecondaryContrastTextDark" Label="Secondary contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TextSecondaryDark" Label="Secondary text" />
+                    </MudTr>
+                    <MudTr>
+
+                        <ThemeColorPicker @bind-PickedColor="Model.SuccessDark" Label="Success" />
+                        <ThemeColorPicker @bind-PickedColor="Model.SuccessContrastTextDark" Label="Success contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TertiaryDark" Label="Tertiary" />
+                        <ThemeColorPicker @bind-PickedColor="Model.TertiaryContrastTextDark" Label="Tertiary contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.InfoDark" Label="Info" />
+                        <ThemeColorPicker @bind-PickedColor="Model.InfoContrastTextDark" Label="Info contrast text" />
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.WarningDark" Label="Warning" />
+                        <ThemeColorPicker @bind-PickedColor="Model.WarningContrastTextDark" Label="Warning contrast text" />
+                        <ThemeColorPicker @bind-PickedColor="Model.ErrorDark" Label="Error dark" />
+                        <ThemeColorPicker @bind-PickedColor="Model.ErrorContrastTextDark" Label="Error contrast uext" />
+
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.SurfaceDark" Label="Surface" />
+                        <ThemeColorPicker @bind-PickedColor="Model.LinesInputsDark" Label="Lines input" />
+                        <ThemeColorPicker @bind-PickedColor="Model.LinesDefaultDark" Label="Lines default" />
+                    </MudTr>
+                    <MudTr>
+                        <ThemeColorPicker @bind-PickedColor="Model.TableStripedDark" Label="Table striped" />
+                    </MudTr>
+                </MudSimpleTable>
+            </MudCard>
+        </MudTabPanel>
+    </MudTabs>
+
+    <MudButton OnClick="@SaveTheme" Size="Size.Medium">Save theme</MudButton>
+</MudStack>

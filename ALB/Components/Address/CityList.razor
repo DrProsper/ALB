@@ -1,0 +1,20 @@
+﻿<BaseDataTable Title="@AddressResources.RegionList"
+               @ref="CitiesTable"
+               TItem="ListItem<Guid>"
+               LoadData="ReloadCities"
+               CalcItemsCount="CalcCitiesCount"
+               MaxHeight="450px" MaxWidth="300px"
+               SelectedRow="@SelectedCity"
+               SelectedRowChanged="ChangeSelectedCity"
+               RowClassFunc="@SelectedRowClassFunc" 
+               AddRow="NewCity"
+               EditRow="EditCity"
+               DeleteRow="DeleteCity">
+    <HeaderContent>
+        <MudTh>@AddressResources.City</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd>@context.String</MudTd>
+    </RowTemplate>
+</BaseDataTable>
+

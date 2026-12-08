@@ -1,0 +1,28 @@
+﻿@inherits FieldWithLabelText
+@typeparam TItem
+@typeparam TValue
+
+<CascadingValue Value="@(this)" IsFixed="true">
+    <BaseFieldWithLabel Label="@Label"
+                        LabelWidth="@LabelWidth"
+                        LabelClass="@LabelClass"
+                        LabelStyle="@LabelStyle"
+                        For="@For"
+                        Horizontal="@Horizontal"
+                        BodyWidth="@BodyWidth"
+                        BodyClass="@BodyClass">
+        <MudItem sm="@BodyWidth" md="@BodyWidth">
+            <MudPaper Width="100%">
+                <MudSelect Dense Variant="Variant.Outlined" Margin="Margin.Dense"
+                           T="TItem"
+                           Value="@SelectedValue" ToStringFunc="@TextField"
+                           ValueChanged="SelectedChanged">
+                    @foreach (var item in ListItems)
+                    {
+                        <MudSelectItem Value="@item">@TextField?.Invoke(item)</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudPaper>
+        </MudItem>
+    </BaseFieldWithLabel>
+</CascadingValue>

@@ -1,0 +1,29 @@
+﻿
+    <MudPaper Width="100%" Elevation="0">
+        <MudStack Row="Horizontal" Spacing="0" Class="px-6" AlignItems="AlignItems.Center">
+            @if (!NoLabel)
+            {
+                <MudItem sm="@LabelWidth" md="@LabelWidth">
+                    <MudText Class="@Class"
+                             Style="@LabelStyle"
+                             Align="Align.Start"
+                             Typo="Typo.body2">
+                        @Label
+                    </MudText>
+                </MudItem>
+            }
+
+            <MudItem sm="@BodyWidth" md="@BodyWidth">
+                <MudPaper Width="100%">
+                    <MudTextField T="string"
+                                  Text="@Text"
+                                  TextChanged="TextChanged"
+                                  Variant="Variant.Filled"
+                                  Margin="Margin.Dense"
+                                  Class="@BodyClass"
+                                  For="@For"/>
+                @ChildContent
+                </MudPaper>
+            </MudItem>
+        </MudStack>
+    </MudPaper>

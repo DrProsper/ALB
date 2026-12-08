@@ -1,0 +1,11 @@
+﻿@page "/AddressCatalog"
+
+<MudStack Row Class="d-flex flex-wrap gap-4">
+    <CountryList SelectedCountry="@SelectedCountry"
+                 SelectedRowChanged="SelectedCountryChanged" />/>
+    <RegionList CountryId="@SelectedCountry?.Id"
+                SelectedRegion="@SelectedRegion"
+                SelectedRowChanged="SelectedRegionChanged" />/>
+    <CityList CountryId="@SelectedCountry?.Id"
+              RegionId="@SelectedRegion.Id" />
+</MudStack>

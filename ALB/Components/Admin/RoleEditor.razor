@@ -1,0 +1,30 @@
+﻿<CascadingValue Value="@(this)" IsFixed="true">
+    <MudDialog>
+        <TitleContent>
+            <h3>RoleId editor</h3>
+        </TitleContent>
+        <DialogContent>
+
+            <MudForm @ref="@Form" Model="@Model" @bind-IsValid="@success" @bind-Errors="@errors">                
+                <MudContainer Style="max-height: 300px; overflow-y: scroll">
+                    <MudTextField T="string" Label="Role name" AutoFocus 
+                                  @bind-Text="@Model.RoleName" OnlyValidateIfDirty
+                                  For="() => Model.RoleName!">
+                    </MudTextField>
+                </MudContainer>
+                <ErrorBoundary>@Message</ErrorBoundary>
+            </MudForm>
+        </DialogContent>
+        <DialogActions>
+            <MudStack Row>
+                <MudButton Color="@Color.Primary" Variant="Variant.Filled"
+                           OnClick="@SaveDataClickAsync">
+                    @MainResources.Save
+                </MudButton>
+                <MudButton OnClick="@CancelOnClickAsync">
+                    @MainResources.Cancel
+                </MudButton>
+            </MudStack>
+        </DialogActions>
+    </MudDialog>
+</CascadingValue>

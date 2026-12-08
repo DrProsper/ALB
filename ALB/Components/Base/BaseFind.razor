@@ -1,0 +1,16 @@
+﻿@typeparam TClass
+
+<MudPaper Elevation="15" MaxWidth="800px">
+    <MudText Typo="Typo.h5" Align="Align.Center">
+        @Title
+    </MudText>
+    @ChildContent
+    <MudButton Class="field-wl" Variant="Variant.Filled" Size="Size.Large">
+        @MainResources.Find
+    </MudButton>
+    <MudStack Row Justify="Justify.Center" Spacing="4" Class="py-5">
+        <ButtonFind Clicked="ShowList" Text="@MainResources.Find" />
+        <ButtonClearConditions Clicked="ClearConditions" />
+    </MudStack>
+</MudPaper>
+

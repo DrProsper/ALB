@@ -1,0 +1,18 @@
+﻿@using System.Globalization
+
+<MudStack>
+
+    <MudSelect T="string"
+               Label="@MainResources.Language"
+               SelectedValuesChanged="SelectedCultureChanged"
+               Value="@Cultures.CurrentCulture()"
+               Text="@Cultures.CurrentCulture()">
+        @foreach (var culture in Cultures.List())
+        {
+            <MudSelectItem Value="culture">
+                @culture
+            </MudSelectItem>
+        }
+    </MudSelect>
+
+</MudStack>

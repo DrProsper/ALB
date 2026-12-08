@@ -1,0 +1,99 @@
+﻿@typeparam TItem
+
+@if (!string.IsNullOrEmpty(Title))
+{
+    <MudStack Row>
+        <MudText Align="Align.Left" Typo="Typo.h4">
+            @Title
+        </MudText>
+        @if (DetailsTemplate != null)
+        {
+            <MudText Align="Align.Right" Typo="Typo.h4">
+                <MudSwitch T="bool" @bind-Checked="ListOptions.ShowDetails">
+                    @MainResources.ShowRowDetails
+                </MudSwitch>
+            </MudText>
+        }
+    </MudStack>
+}
+
+<MudStack Row>
+    <MudItem xs="8">
+        <MudStack Row Class="m-0" Justify="Justify.SpaceBetween">
+            @if (DataGridLabel != null)
+            {
+                <MudItem xs="4">
+                    <MudText Align="Align.Left" Typo="Typo.h5">
+                        @DataGridLabel
+                    </MudText>
+                </MudItem>
+            }
+            <MudItem xs="@(DataGridLabel != null ? 8 : 12)">
+
+                @if (ShowButtons)
+                {
+                    <MudTooltip Text="@MainResources.New">
+                        <MudIconButton Class="b-new" Size="Size.Small"
+                                       Icon="@Icons.Material.Filled.AddCircle"
+                                       OnClick="@AddRow" />
+                    </MudTooltip>
+                    <MudTooltip Text="@MainResources.Edit">
+                        <MudIconButton Class="b-main" Size="Size.Small"
+                                       Icon="@Icons.Material.Filled.EditNote"
+                                       Disabled="@(SelectedRow is null)"
+                                       OnClick="@EditRow" />
+                    </MudTooltip>
+                    <MudTooltip Text="@MainResources.Delete">
+                        <MudIconButton Class="b-delete" Size="Size.Small"
+                                       Icon="@Icons.Material.Filled.Delete"
+                                       Disabled="@(SelectedRow is null)"
+                                       OnClick="@DeleteRow" />
+                    </MudTooltip>
+
+                }
+                @ButtonRowAddTemplate
+            </MudItem>
+        </MudStack>
+    </MudItem>
+    <MudItem xs="4">
+        @TotalItems @MainResources.items
+    </MudItem>
+</MudStack>
+
+<MudDataGrid T="TItem" @ref="DtGrid"
+             ServerData="ReloadData"
+             Filterable="false"
+             CurrentPage="ListOptions.Pager.Page"
+             RowsPerPage="ListOptions.Pager.PageSize"
+             Columns="@DataGridColumns"
+             SortMode="SortMode.Single"
+             SelectedItem="@SelectedRow"
+             SelectedItemChanged="SelectedRowChanged"
+             RowClassFunc="@RowClassFunc2"
+             Bordered Striped Dense
+             FixedHeader="@FixedHeader"
+             ToolBarContent="@ToolBarContent">
+    <PagerContent>
+        <MudDataGridPager T="TItem" />
+    </PagerContent>
+    <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+    <LoadingContent>@MainResources.Loading</LoadingContent>
+</MudDataGrid>
+
+@*
+PagerPosition="@PagerPosition" MaxPaginationLinks="10"
+PageChanged="PageChanged"
+PageSize="@ListOptions.PageSize"
+PageSizeChanged="PageSizeChanged"
+
+
+RowDoubleClicked="RowDoubleClicked"
+SortChanged="OnSortData"
+Sortable="@Sortable" Responsive Narrow Hoverable
+TotalItems="@TotalItems"
+FixedHeaderDataGridMaxHeight="@FixedHeaderDataGridMaxHeight"
+FixedHeaderDataGridHeight="@FixedHeaderDataGridHeight"
+CommandMode="DataGridCommandMode.ButtonRow"
+RowStyling="RowStyling" SelectedRowStyling="SelectedRowStyling"
+DetailRowStartsVisible="@DetailRowStartsVisible"
+DetailRowTrigger="@((item) => DetailRowTrigger(item))"*@

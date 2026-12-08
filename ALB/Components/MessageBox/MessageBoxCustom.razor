@@ -1,0 +1,68 @@
+﻿@namespace ALB.Components.MessageBox
+
+@inherits MudComponentBase
+
+<MudDialog @attributes="UserAttributes">
+    <TitleContent>
+        @if (TitleContent is null)
+        {
+            <MudText Typo="Typo.h6">@Title</MudText> }
+        else
+        {
+            @TitleContent
+        }
+    </TitleContent>
+    <DialogContent>
+        <MudStack Row>
+            @if (Icon is not null)
+            {
+                <MudIcon Icon="@Icon" Size="Size.Large"/>
+            }
+            @if (MessageContent is not null)
+            {
+                @MessageContent
+            }
+            else
+            {
+                @MarkupMessage
+                @Message
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <div tabindex="-1" @onkeydown="HandleKeyDown">
+            <MudFocusTrap DefaultFocus="DefaultFocus.LastChild">
+                @if (YesButton is not null)
+                {
+                    <CascadingValue Value="@yesCallback">
+                        @YesButton
+                    </CascadingValue>
+                }
+                else if (!string.IsNullOrWhiteSpace(YesText))
+                {
+                    <MudButton Color="Color.Primary" OnClick="OnYesClicked">@YesText</MudButton>
+                }
+                @if (NoButton is not null)
+                {
+                    <CascadingValue Value="@noCallback">
+                        @NoButton
+                    </CascadingValue>
+                }
+                else if (!string.IsNullOrWhiteSpace(NoText))
+                {
+                    <MudButton OnClick="OnNoClicked">@NoText</MudButton>
+                }
+                @if (CancelButton is not null)
+                {
+                    <CascadingValue Value="@cancelCallback">
+                        @CancelButton
+                    </CascadingValue>
+                }
+                else if (!string.IsNullOrWhiteSpace(CancelText))
+                {
+                    <MudButton OnClick="OnCancelClicked">@CancelText</MudButton>
+                }
+            </MudFocusTrap>
+        </div>
+    </DialogActions>
+</MudDialog>

@@ -1,0 +1,29 @@
+﻿@using ALB.DataModel.AddressModels
+<BaseEditorModal TValue="Region" @ref="BaseModal"
+                 HideAuthorOwnerBlock
+                 EditModel="@EditModel"
+                 SetPropertyChanged="SetPropertyChanged"
+                 EditId="@Id">
+    <MudStack Row>
+        <MudItem xs="12" sm="12">
+            <MudText>@AddressResources.Region</MudText>
+            <MudSimpleTable Dense>
+                <tbody>
+                    @foreach (var c in EditModel.Data.Names.OrderBy(x => x.LanguageId))
+                    {
+                        <tr>
+                            <td>
+                                <MudTextField T="string"
+                                              Label="@Languages.Name(c.LanguageId)"
+                                              Variant="Variant.Filled"
+                                              @bind-Value="@c.Name"
+                                              For="() => c.Name" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+        </MudItem>
+    </MudStack>
+</BaseEditorModal>
+

@@ -1,0 +1,8068 @@
+{
+  "source": {
+    "format": "4.0",
+    "accessVersion": "09.50",
+    "startupForm": "Login Form",
+    "sha256": "AF9BBB94AC1197F3BCFA82C8CEBF8C0F294B83A837DDCA03E058117B95EAB1E1",
+    "accessExporter": "16.0",
+    "sha256After": "AF9BBB94AC1197F3BCFA82C8CEBF8C0F294B83A837DDCA03E058117B95EAB1E1"
+  },
+  "excluded": {
+    "formsExcluded": 51,
+    "tablesExcluded": 26,
+    "queriesExcluded": 94,
+    "reportQueriesExcluded": 2
+  },
+  "tables": [
+    {
+      "name": "ag_rep",
+      "kind": "ODBC",
+      "source": "public.ag_rep",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "ag_rep_det",
+      "kind": "ODBC",
+      "source": "public.ag_rep_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "ag_rep_prj",
+      "kind": "ODBC",
+      "source": "public.ag_rep_prj",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "alarms",
+      "kind": "ODBC",
+      "source": "public.alarms",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "albase_params",
+      "kind": "ODBC",
+      "source": "public.albase_params",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bank_details",
+      "kind": "ODBC",
+      "source": "public.bank_details",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bank_oper_groups",
+      "kind": "ODBC",
+      "source": "public.bank_oper_groups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bank_oper_types",
+      "kind": "ODBC",
+      "source": "public.bank_oper_types",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bank_st",
+      "kind": "ODBC",
+      "source": "public.bank_st",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bill",
+      "kind": "ODBC",
+      "source": "public.bill",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bill_det",
+      "kind": "ODBC",
+      "source": "public.bill_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bug_report",
+      "kind": "ODBC",
+      "source": "public.bug_report",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "bug_report_actions",
+      "kind": "ODBC",
+      "source": "public.bug_report_actions",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "city",
+      "kind": "ODBC",
+      "source": "public.city",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_atgroup",
+      "kind": "ODBC",
+      "source": "public.client_atgroup",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_compeq",
+      "kind": "ODBC",
+      "source": "public.client_compeq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_docs",
+      "kind": "ODBC",
+      "source": "public.client_docs",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_eq",
+      "kind": "ODBC",
+      "source": "public.client_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_interests",
+      "kind": "ODBC",
+      "source": "public.client_interests",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_ministry",
+      "kind": "ODBC",
+      "source": "public.client_ministry",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "client_occupation",
+      "kind": "ODBC",
+      "source": "public.client_occupation",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "clients",
+      "kind": "ODBC",
+      "source": "public.clients",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "company",
+      "kind": "ODBC",
+      "source": "public.company",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "company_acc",
+      "kind": "ODBC",
+      "source": "public.company_acc",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "competitors",
+      "kind": "ODBC",
+      "source": "public.competitors",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "competitors_eq",
+      "kind": "ODBC",
+      "source": "public.competitors_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "complaints",
+      "kind": "ODBC",
+      "source": "public.complaints",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "complaints_dest",
+      "kind": "ODBC",
+      "source": "public.complaints_dest",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "complect",
+      "kind": "ODBC",
+      "source": "public.complect",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "complect_type",
+      "kind": "ODBC",
+      "source": "public.complect_type",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contacts",
+      "kind": "ODBC",
+      "source": "public.contacts",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contacts_eq",
+      "kind": "ODBC",
+      "source": "public.contacts_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contacts_facts",
+      "kind": "ODBC",
+      "source": "public.contacts_facts",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contacts_inst_eq",
+      "kind": "ODBC",
+      "source": "public.contacts_inst_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contacts_installed",
+      "kind": "ODBC",
+      "source": "public.contacts_installed",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contacts_interests",
+      "kind": "ODBC",
+      "source": "public.contacts_interests",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract",
+      "kind": "ODBC",
+      "source": "public.contract",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_bill",
+      "kind": "ODBC",
+      "source": "public.contract_bill",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_card",
+      "kind": "ODBC",
+      "source": "public.contract_card",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_cond",
+      "kind": "ODBC",
+      "source": "public.contract_cond",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_conv",
+      "kind": "ODBC",
+      "source": "public.contract_conv",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_details",
+      "kind": "ODBC",
+      "source": "public.contract_details",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_docs",
+      "kind": "ODBC",
+      "source": "public.contract_docs",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_groups",
+      "kind": "ODBC",
+      "source": "public.contract_groups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_out",
+      "kind": "ODBC",
+      "source": "public.contract_out",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_paym",
+      "kind": "ODBC",
+      "source": "public.contract_paym",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_saf",
+      "kind": "ODBC",
+      "source": "public.contract_saf",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_schet",
+      "kind": "ODBC",
+      "source": "public.contract_schet",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "contract_supp",
+      "kind": "ODBC",
+      "source": "public.contract_supp",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "country",
+      "kind": "ODBC",
+      "source": "public.country",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "cso",
+      "kind": "ODBC",
+      "source": "public.cso",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "cso_eng",
+      "kind": "ODBC",
+      "source": "public.cso_eng",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "cso_eq",
+      "kind": "ODBC",
+      "source": "public.cso_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "cso_sources",
+      "kind": "ODBC",
+      "source": "public.cso_sources",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "cso_visits",
+      "kind": "ODBC",
+      "source": "public.cso_visits",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "curr_names",
+      "kind": "ODBC",
+      "source": "public.curr_names",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "currency_rates",
+      "kind": "ODBC",
+      "source": "public.currency_rates",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "deleted_alarms",
+      "kind": "ODBC",
+      "source": "deleted.alarms",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "deleted_contacts_eq",
+      "kind": "ODBC",
+      "source": "deleted.contacts_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "dogovor",
+      "kind": "ODBC",
+      "source": "public.dogovor",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "eq_list",
+      "kind": "ODBC",
+      "source": "public.eq_list",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "facts",
+      "kind": "ODBC",
+      "source": "public.facts",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "fix_colors",
+      "kind": "ODBC",
+      "source": "public.fix_colors",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "funnel_q",
+      "kind": "ODBC",
+      "source": "public.funnel_q",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "funnel_q_det",
+      "kind": "ODBC",
+      "source": "public.funnel_q_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd",
+      "kind": "ODBC",
+      "source": "public.gtd",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_comp",
+      "kind": "ODBC",
+      "source": "public.gtd_comp",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_det",
+      "kind": "ODBC",
+      "source": "public.gtd_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_inv",
+      "kind": "ODBC",
+      "source": "public.gtd_inv",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_paym",
+      "kind": "ODBC",
+      "source": "public.gtd_paym",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_paym_det",
+      "kind": "ODBC",
+      "source": "public.gtd_paym_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_prepaym",
+      "kind": "ODBC",
+      "source": "public.gtd_prepaym",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "gtd_prepaym_det",
+      "kind": "ODBC",
+      "source": "public.gtd_prepaym_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "hotels",
+      "kind": "ODBC",
+      "source": "public.hotels",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "insteq_types",
+      "kind": "ODBC",
+      "source": "public.insteq_types",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "inv_det",
+      "kind": "ODBC",
+      "source": "public.inv_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "invoice",
+      "kind": "ODBC",
+      "source": "public.invoice",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "iso_docs",
+      "kind": "ODBC",
+      "source": "public.iso_docs",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "iso_folders",
+      "kind": "ODBC",
+      "source": "public.iso_folders",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "iso_users",
+      "kind": "ODBC",
+      "source": "public.iso_users",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "langs",
+      "kind": "ODBC",
+      "source": "public.langs",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "modules",
+      "kind": "ODBC",
+      "source": "public.modules",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "modules_rights",
+      "kind": "ODBC",
+      "source": "public.modules_rights",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer",
+      "kind": "ODBC",
+      "source": "public.offer",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer_details",
+      "kind": "ODBC",
+      "source": "public.offer_details",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer_groups",
+      "kind": "ODBC",
+      "source": "public.offer_groups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer_groups_pl_order",
+      "kind": "ODBC",
+      "source": "public.offer_groups_pl_order",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer_saf",
+      "kind": "ODBC",
+      "source": "public.offer_saf",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer_types",
+      "kind": "ODBC",
+      "source": "public.offer_types",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer2",
+      "kind": "ODBC",
+      "source": "public.offer2",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer2_details",
+      "kind": "ODBC",
+      "source": "public.offer2_details",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer2_groups",
+      "kind": "ODBC",
+      "source": "public.offer2_groups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "offer2_saf",
+      "kind": "ODBC",
+      "source": "public.offer2_saf",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "operation_log",
+      "kind": "ODBC",
+      "source": "public.operation_log",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "pl_groups",
+      "kind": "ODBC",
+      "source": "public.pl_groups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "po",
+      "kind": "ODBC",
+      "source": "public.po",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "po_atgroup",
+      "kind": "ODBC",
+      "source": "public.po_atgroup",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "po_det",
+      "kind": "ODBC",
+      "source": "public.po_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_backups",
+      "kind": "ODBC",
+      "source": "public.price_backups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_backups_prices",
+      "kind": "ODBC",
+      "source": "public.price_backups_prices",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_descr",
+      "kind": "ODBC",
+      "source": "public.price_descr",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_list",
+      "kind": "ODBC",
+      "source": "public.price_list",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_list_brokers",
+      "kind": "ODBC",
+      "source": "public.price_list_brokers",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_list_bundles",
+      "kind": "ODBC",
+      "source": "public.price_list_bundles",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "price_weights",
+      "kind": "ODBC",
+      "source": "public.price_weights",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects",
+      "kind": "ODBC",
+      "source": "public.projects",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_competitors",
+      "kind": "ODBC",
+      "source": "public.projects_competitors",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_customer_types",
+      "kind": "ODBC",
+      "source": "public.projects_customer_types",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_events",
+      "kind": "ODBC",
+      "source": "public.projects_events",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_market_codes",
+      "kind": "ODBC",
+      "source": "public.projects_market_codes",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_market_codes_2020",
+      "kind": "ODBC",
+      "source": "public.projects_market_codes_2020",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_solution_levels",
+      "kind": "ODBC",
+      "source": "public.projects_solution_levels",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_sources",
+      "kind": "ODBC",
+      "source": "public.projects_sources",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_status",
+      "kind": "ODBC",
+      "source": "public.projects_status",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "projects_status_change",
+      "kind": "ODBC",
+      "source": "public.projects_status_change",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "public_AspNetRoles",
+      "kind": "ODBC",
+      "source": "public.AspNetRoles",
+      "schemaDumpType": null,
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "public_AspNetUserRoles",
+      "kind": "ODBC",
+      "source": "public.AspNetUserRoles",
+      "schemaDumpType": null,
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "public_AspNetUsers",
+      "kind": "ODBC",
+      "source": "public.AspNetUsers",
+      "schemaDumpType": null,
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "region",
+      "kind": "ODBC",
+      "source": "public.region",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "req",
+      "kind": "ODBC",
+      "source": "public.req",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "req_details",
+      "kind": "ODBC",
+      "source": "public.req_details",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "schet",
+      "kind": "ODBC",
+      "source": "public.schet",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "schet_details",
+      "kind": "ODBC",
+      "source": "public.schet_details",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "schet_out_state",
+      "kind": "ODBC",
+      "source": "public.schet_out_state",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "schet_paym_state",
+      "kind": "ODBC",
+      "source": "public.schet_paym_state",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv",
+      "kind": "ODBC",
+      "source": "public.serv",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_eq",
+      "kind": "ODBC",
+      "source": "public.serv_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_handling",
+      "kind": "ODBC",
+      "source": "public.serv_handling",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_hist",
+      "kind": "ODBC",
+      "source": "public.serv_hist",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_hist_events",
+      "kind": "ODBC",
+      "source": "public.serv_hist_events",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_hist_status",
+      "kind": "ODBC",
+      "source": "public.serv_hist_status",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_ptoblrms",
+      "kind": "ODBC",
+      "source": "public.serv_ptoblrms",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_reply",
+      "kind": "ODBC",
+      "source": "public.serv_reply",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_type",
+      "kind": "ODBC",
+      "source": "public.serv_type",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "serv_users",
+      "kind": "ODBC",
+      "source": "public.serv_users",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "signatures",
+      "kind": "ODBC",
+      "source": "public.signatures",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "sold_eq",
+      "kind": "ODBC",
+      "source": "public.sold_eq",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "spec",
+      "kind": "ODBC",
+      "source": "public.spec",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "spec_det",
+      "kind": "ODBC",
+      "source": "public.spec_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "spec_groups",
+      "kind": "ODBC",
+      "source": "public.spec_groups",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "streets",
+      "kind": "ODBC",
+      "source": "public.streets",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "subscribe_types",
+      "kind": "ODBC",
+      "source": "public.subscribe_types",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "subscriptions",
+      "kind": "ODBC",
+      "source": "public.subscriptions",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "sup_paym",
+      "kind": "ODBC",
+      "source": "public.sup_paym",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "sup_paym_det",
+      "kind": "ODBC",
+      "source": "public.sup_paym_det",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "suppliers",
+      "kind": "ODBC",
+      "source": "public.suppliers",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "tables",
+      "kind": "ODBC",
+      "source": "public.tables",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "tax_codes",
+      "kind": "ODBC",
+      "source": "public.tax_codes",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "Tmp_acc_type_entry",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_ag_rep_det",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_ag_rep_prj",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_bill",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_bo",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_bookkeeper_list",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_bundle",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_colors",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contact_eq",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contact_facts",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contact_interests",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contacts_inst_eq",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_bill",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_conv",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_groups",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_out",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_paym",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_saf",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_schet",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_contract_supp",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_cso_eng",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_cso_eq",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_cso_visits",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_facts_marked",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_funnel",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_det",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_inv",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_list",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_paym",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_paym_det",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_prepaym",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_gtd_prepaym_det",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_invoice",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_invoice_list",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_iso_users",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer_groups",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer_import",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer_saf",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer2",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer2_groups",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_offer2_saf",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_po",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_po_list",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_price_descr",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_projects_competitors",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_projects_events",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_projects_instr",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_projects_sel_offers",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_req",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_schet",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_serv_eq",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_serv_hist_events",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_serv_users",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_spec",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_spec_groups",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_spec_list",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_Stock_dk",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_in",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_in_begin",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_in2",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_inv",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_list",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_log",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_out",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_srv",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_stock_tr",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_sup_paym_det",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_trip_contacts",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_trip_docs",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "Tmp_trip_hotels",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "TmpExportPL",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "TmpImport",
+      "kind": "TMP",
+      "source": ""
+    },
+    {
+      "name": "trip",
+      "kind": "ODBC",
+      "source": "public.trip",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_clients",
+      "kind": "ODBC",
+      "source": "public.trip_clients",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_contacts",
+      "kind": "ODBC",
+      "source": "public.trip_contacts",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_doc_types",
+      "kind": "ODBC",
+      "source": "public.trip_doc_types",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_docs",
+      "kind": "ODBC",
+      "source": "public.trip_docs",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_employee",
+      "kind": "ODBC",
+      "source": "public.trip_employee",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_grafik",
+      "kind": "ODBC",
+      "source": "public.trip_grafik",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "trip_hotels",
+      "kind": "ODBC",
+      "source": "public.trip_hotels",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "units",
+      "kind": "ODBC",
+      "source": "public.units",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "users",
+      "kind": "ODBC",
+      "source": "public.users",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "users_rights",
+      "kind": "ODBC",
+      "source": "public.users_rights",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "users_signs",
+      "kind": "ODBC",
+      "source": "public.users_signs",
+      "schemaDumpType": "TABLE"
+    },
+    {
+      "name": "v_bookkeeper_list",
+      "kind": "ODBC",
+      "source": "public.v_bookkeeper_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_client_contacts",
+      "kind": "ODBC",
+      "source": "public.v_client_contacts",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_client_history",
+      "kind": "ODBC",
+      "source": "public.v_client_history",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_client_history_all",
+      "kind": "ODBC",
+      "source": "public.v_client_history_all",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_client_history2",
+      "kind": "ODBC",
+      "source": "public.v_client_history2",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_client_list",
+      "kind": "ODBC",
+      "source": "public.v_client_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_contacts_full_names",
+      "kind": "ODBC",
+      "source": "public.v_contacts_full_names",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_invoice_last_price",
+      "kind": "ODBC",
+      "source": "public.v_invoice_last_price",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_invoice_list",
+      "kind": "ODBC",
+      "source": "public.v_invoice_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_list_mark_events",
+      "kind": "ODBC",
+      "source": "public.v_list_mark_events",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_offers_add_obligations",
+      "kind": "ODBC",
+      "source": "public.v_offers_add_obligations",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_offers_by_projectid",
+      "kind": "ODBC",
+      "source": "public.v_offers_by_projectid",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_offers_eq_types_by_projectid",
+      "kind": "ODBC",
+      "source": "public.v_offers_eq_types_by_projectid",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_offers_for_funnels",
+      "kind": "ODBC",
+      "source": "public.v_offers_for_funnels",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_po_contract_list",
+      "kind": "ODBC",
+      "source": "public.v_po_contract_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_po_contract_list_po",
+      "kind": "ODBC",
+      "source": "public.v_po_contract_list_po",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_po_list",
+      "kind": "ODBC",
+      "source": "public.v_po_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_po_req_details",
+      "kind": "ODBC",
+      "source": "public.v_po_req_details",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_price_list",
+      "kind": "ODBC",
+      "source": "public.v_price_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_product_history",
+      "kind": "ODBC",
+      "source": "public.v_product_history",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_proj_list",
+      "kind": "ODBC",
+      "source": "public.v_proj_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_proj_list2020",
+      "kind": "ODBC",
+      "source": "public.v_proj_list2020",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_project_list",
+      "kind": "ODBC",
+      "source": "public.v_project_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_req_list",
+      "kind": "ODBC",
+      "source": "public.v_req_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_schet_list",
+      "kind": "ODBC",
+      "source": "public.v_schet_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_serv_calls_list",
+      "kind": "ODBC",
+      "source": "public.v_serv_calls_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_serv_insteq_types",
+      "kind": "ODBC",
+      "source": "public.v_serv_insteq_types",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_serv_list",
+      "kind": "ODBC",
+      "source": "public.v_serv_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_stock_dk_contract_details",
+      "kind": "ODBC",
+      "source": "public.v_stock_dk_contract_details",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_stock_in_list",
+      "kind": "ODBC",
+      "source": "public.v_stock_in_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_stock_out_list",
+      "kind": "ODBC",
+      "source": "public.v_stock_out_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_stock_rq_list",
+      "kind": "ODBC",
+      "source": "public.v_stock_rq_list",
+      "schemaDumpType": "VIEW"
+    },
+    {
+      "name": "v_trip_list",
+      "kind": "ODBC",
+      "source": "public.v_trip_list",
+      "schemaDumpType": "VIEW"
+    }
+  ],
+  "queries": [
+    {
+      "name": "~sq_cAg report edit~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag report edit",
+      "sql": "Queries/0001.sql"
+    },
+    {
+      "name": "~sq_cAg report edit~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag report edit",
+      "sql": "Queries/0002.sql"
+    },
+    {
+      "name": "~sq_cAg report edit~sq_cList3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag report edit",
+      "sql": "Queries/0003.sql"
+    },
+    {
+      "name": "~sq_cAg reports~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag reports",
+      "sql": "Queries/0004.sql"
+    },
+    {
+      "name": "~sq_cAg reports~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag reports",
+      "sql": "Queries/0005.sql"
+    },
+    {
+      "name": "~sq_cAg reports~sq_cList3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag reports",
+      "sql": "Queries/0006.sql"
+    },
+    {
+      "name": "~sq_cAg reports1~sq_cList1",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Ag reports1",
+      "sql": "Queries/0007.sql"
+    },
+    {
+      "name": "~sq_cAg reports1~sq_cList2",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Ag reports1",
+      "sql": "Queries/0008.sql"
+    },
+    {
+      "name": "~sq_cAg reports1~sq_cList3",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Ag reports1",
+      "sql": "Queries/0009.sql"
+    },
+    {
+      "name": "~sq_calbase_params~sq_cparam_groupF",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "albase_params",
+      "sql": "Queries/0010.sql"
+    },
+    {
+      "name": "~sq_cBank Conpany Editor~sq_cbase_currencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Conpany Editor",
+      "sql": "Queries/0011.sql"
+    },
+    {
+      "name": "~sq_cBank Editor~sq_caccid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Editor",
+      "sql": "Queries/0012.sql"
+    },
+    {
+      "name": "~sq_cBank Editor~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Editor",
+      "sql": "Queries/0013.sql"
+    },
+    {
+      "name": "~sq_cBank Editor~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Editor",
+      "sql": "Queries/0014.sql"
+    },
+    {
+      "name": "~sq_cBank List~sq_cBanks",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank List",
+      "sql": "Queries/0015.sql"
+    },
+    {
+      "name": "~sq_cBank List~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank List",
+      "sql": "Queries/0016.sql"
+    },
+    {
+      "name": "~sq_cBank List~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank List",
+      "sql": "Queries/0017.sql"
+    },
+    {
+      "name": "~sq_cBank Operation groups~sq_clist",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation groups",
+      "sql": "Queries/0018.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types editor~sq_caccid_d",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types editor",
+      "sql": "Queries/0019.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types editor~sq_caccid_d2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types editor",
+      "sql": "Queries/0020.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types editor~sq_caccid_k",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types editor",
+      "sql": "Queries/0021.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types editor~sq_caccid_k2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types editor",
+      "sql": "Queries/0022.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types editor~sq_ctableid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types editor",
+      "sql": "Queries/0023.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types",
+      "sql": "Queries/0024.sql"
+    },
+    {
+      "name": "~sq_cBank Operation types~sq_coper_groupid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types",
+      "sql": "Queries/0025.sql"
+    },
+    {
+      "name": "~sq_cBank Select document~sq_ctableid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Select document",
+      "sql": "Queries/0026.sql"
+    },
+    {
+      "name": "~sq_cBank Statement editor~sq_coper_groupid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Statement editor",
+      "sql": "Queries/0027.sql"
+    },
+    {
+      "name": "~sq_cBank Statement editor~sq_coper_typeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Statement editor",
+      "sql": "Queries/0028.sql"
+    },
+    {
+      "name": "~sq_cBank Statement~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Statement",
+      "sql": "Queries/0029.sql"
+    },
+    {
+      "name": "~sq_cBill add to invoice~sq_cBillList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bill add to invoice",
+      "sql": "Queries/0030.sql"
+    },
+    {
+      "name": "~sq_cBill add to invoice~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bill add to invoice",
+      "sql": "Queries/0031.sql"
+    },
+    {
+      "name": "~sq_cBill~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bill",
+      "sql": "Queries/0032.sql"
+    },
+    {
+      "name": "~sq_cBill~sq_csold_toid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bill",
+      "sql": "Queries/0033.sql"
+    },
+    {
+      "name": "~sq_cBo~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bo",
+      "sql": "Queries/0034.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper menu~sq_cCEList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper menu",
+      "sql": "Queries/0035.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper menu~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper menu",
+      "sql": "Queries/0036.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card bill~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card bill",
+      "sql": "Queries/0037.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card supp~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card supp",
+      "sql": "Queries/0038.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_cAddExp",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0039.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_cbill",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0040.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_cConfigurations",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0041.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_ccontract_paym",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0042.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_cconv",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0043.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0044.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_cout",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0045.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_cSAF",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0046.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Project card~sq_csupp",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card",
+      "sql": "Queries/0047.sql"
+    },
+    {
+      "name": "~sq_cBookkeeper Projects subform~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Projects subform",
+      "sql": "Queries/0048.sql"
+    },
+    {
+      "name": "~sq_cBug Report subform1~sq_cbug_state",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform1",
+      "sql": "Queries/0049.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report subform1~sq_cbug_type",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform1",
+      "sql": "Queries/0050.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report subform1~sq_cform_name",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform1",
+      "sql": "Queries/0051.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report subform1~sq_cmodule_name",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform1",
+      "sql": "Queries/0052.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report subform1~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform1",
+      "sql": "Queries/0053.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report subform2~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform2",
+      "sql": "Queries/0054.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report",
+      "sql": "Queries/0055.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cBug Report~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report",
+      "sql": "Queries/0056.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_cClient Add City~sq_cprefix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add City",
+      "sql": "Queries/0057.sql"
+    },
+    {
+      "name": "~sq_cClient Add City~sq_cprefix2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add City",
+      "sql": "Queries/0058.sql"
+    },
+    {
+      "name": "~sq_cClient Add City~sq_cprefix3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add City",
+      "sql": "Queries/0059.sql"
+    },
+    {
+      "name": "~sq_cClient Add City~sq_cregionid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add City",
+      "sql": "Queries/0060.sql"
+    },
+    {
+      "name": "~sq_cClient Add Region~sq_ccountryid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add Region",
+      "sql": "Queries/0061.sql"
+    },
+    {
+      "name": "~sq_cClient Add Street~sq_ccityid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add Street",
+      "sql": "Queries/0062.sql"
+    },
+    {
+      "name": "~sq_cClient Add Street~sq_cprefix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add Street",
+      "sql": "Queries/0063.sql"
+    },
+    {
+      "name": "~sq_cClient Add Street~sq_cprefix2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add Street",
+      "sql": "Queries/0064.sql"
+    },
+    {
+      "name": "~sq_cClient Add Street~sq_cprefix3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add Street",
+      "sql": "Queries/0065.sql"
+    },
+    {
+      "name": "~sq_cClient Address~sq_cCityList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Address",
+      "sql": "Queries/0066.sql"
+    },
+    {
+      "name": "~sq_cClient Address~sq_cCountryList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Address",
+      "sql": "Queries/0067.sql"
+    },
+    {
+      "name": "~sq_cClient Address~sq_cRegionList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Address",
+      "sql": "Queries/0068.sql"
+    },
+    {
+      "name": "~sq_cClient Address~sq_cStreetList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Address",
+      "sql": "Queries/0069.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cClient Contacts Facts",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0070.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cClient Contscts Competitors",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0071.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cClient Contscts Complements",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0072.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cdepartment",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0073.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cDepList",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0074.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cList",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0075.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cprefix",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0076.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cprefix_eng",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0077.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts 123~sq_cprefix_ukr",
+      "kind": "unresolved-owner",
+      "daoType": 0,
+      "owner": "Client Contacts 123",
+      "sql": "Queries/0078.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts Interests~sq_cinterestid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Interests",
+      "sql": "Queries/0079.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cClient Contacts Facts",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0080.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cClient Contscts Competitors",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0081.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cClient Contscts Complements",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0082.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cdepartment",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0083.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cDepList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0084.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0085.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cprefix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0086.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cprefix_eng",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0087.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts new~sq_cprefix_ukr",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts new",
+      "sql": "Queries/0088.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts Select Event~sq_cfact_group",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Select Event",
+      "sql": "Queries/0089.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts Select Event~sq_cfactid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Select Event",
+      "sql": "Queries/0090.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts Select Event~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Select Event",
+      "sql": "Queries/0091.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cClient Contacts Facts",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0092.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cClient Contscts Competitors",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0093.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cClient Contscts Complements",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0094.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cdepartment",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0095.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cDepList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0096.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0097.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cprefix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0098.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cprefix_eng",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0099.sql"
+    },
+    {
+      "name": "~sq_cClient Contacts~sq_cprefix_ukr",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts",
+      "sql": "Queries/0100.sql"
+    },
+    {
+      "name": "~sq_cClient Contscts Competitors~sq_ceqid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contscts Competitors",
+      "sql": "Queries/0101.sql"
+    },
+    {
+      "name": "~sq_cClient Contscts Complements~sq_ceqid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contscts Complements",
+      "sql": "Queries/0102.sql"
+    },
+    {
+      "name": "~sq_cClient documents~sq_cauthorid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client documents",
+      "sql": "Queries/0103.sql"
+    },
+    {
+      "name": "~sq_cClient Editor~sq_cat_group",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Editor",
+      "sql": "Queries/0104.sql"
+    },
+    {
+      "name": "~sq_cClient Editor~sq_coccupationid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Editor",
+      "sql": "Queries/0105.sql"
+    },
+    {
+      "name": "~sq_cClients and Contacts Find~sq_cEquipment1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Clients and Contacts Find",
+      "sql": "Queries/0106.sql"
+    },
+    {
+      "name": "~sq_cClients and Contacts Find~sq_cEquipment2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Clients and Contacts Find",
+      "sql": "Queries/0107.sql"
+    },
+    {
+      "name": "~sq_cClients and Contacts Find~sq_cEquipment3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Clients and Contacts Find",
+      "sql": "Queries/0108.sql"
+    },
+    {
+      "name": "~sq_cClients and Contacts Find~sq_cministryid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Clients and Contacts Find",
+      "sql": "Queries/0109.sql"
+    },
+    {
+      "name": "~sq_cClients and Contacts Find~sq_coccupationid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Clients and Contacts Find",
+      "sql": "Queries/0110.sql"
+    },
+    {
+      "name": "~sq_cCompetitors~sq_cEqType1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Competitors",
+      "sql": "Queries/0111.sql"
+    },
+    {
+      "name": "~sq_cCompetitors~sq_cEqType2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Competitors",
+      "sql": "Queries/0112.sql"
+    },
+    {
+      "name": "~sq_cCompetitors~sq_cEqType3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Competitors",
+      "sql": "Queries/0113.sql"
+    },
+    {
+      "name": "~sq_cContacts Event Editor~sq_cfact_group",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Event Editor",
+      "sql": "Queries/0114.sql"
+    },
+    {
+      "name": "~sq_cContacts Event Editor~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Event Editor",
+      "sql": "Queries/0115.sql"
+    },
+    {
+      "name": "~sq_cContacts Events~sq_cfact_group",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Events",
+      "sql": "Queries/0116.sql"
+    },
+    {
+      "name": "~sq_cContacts Events~sq_cfactid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Events",
+      "sql": "Queries/0117.sql"
+    },
+    {
+      "name": "~sq_cContacts Events~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Events",
+      "sql": "Queries/0118.sql"
+    },
+    {
+      "name": "~sq_cContract_details~sq_cunit",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract_details",
+      "sql": "Queries/0119.sql"
+    },
+    {
+      "name": "~sq_cContract_grpups~sq_cunits",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract_grpups",
+      "sql": "Queries/0120.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_ccomp_accid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0121.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0122.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_cContract_grpups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0123.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0124.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_cInvoiceList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0125.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_clangid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0126.sql"
+    },
+    {
+      "name": "~sq_cContract~sq_cprint_currency",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract",
+      "sql": "Queries/0127.sql"
+    },
+    {
+      "name": "~sq_cCSO Changed~sq_csourceid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Changed",
+      "sql": "Queries/0128.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0129.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cCSO_EngList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0130.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cEngList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0131.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cevalid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0132.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_chandlingid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0133.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cListCh",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0134.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cListRec",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0135.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cListVisits",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0136.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_creviewid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0137.sql"
+    },
+    {
+      "name": "~sq_cCSO Editor~sq_cserv_typeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Editor",
+      "sql": "Queries/0138.sql"
+    },
+    {
+      "name": "~sq_cCurrency Rates~sq_ccurr_from",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Currency Rates",
+      "sql": "Queries/0139.sql"
+    },
+    {
+      "name": "~sq_cCurrency Rates~sq_ccurr_to",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Currency Rates",
+      "sql": "Queries/0140.sql"
+    },
+    {
+      "name": "~sq_cDelivery list subform~sq_cSuppliers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery list subform",
+      "sql": "Queries/0141.sql"
+    },
+    {
+      "name": "~sq_cDelivery list~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery list",
+      "sql": "Queries/0142.sql"
+    },
+    {
+      "name": "~sq_cDelivery list~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery list",
+      "sql": "Queries/0143.sql"
+    },
+    {
+      "name": "~sq_cDelivery~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery",
+      "sql": "Queries/0144.sql"
+    },
+    {
+      "name": "~sq_cDelivery~sq_cnotes",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery",
+      "sql": "Queries/0145.sql"
+    },
+    {
+      "name": "~sq_cDogovor~sq_ccomp_accid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor",
+      "sql": "Queries/0146.sql"
+    },
+    {
+      "name": "~sq_cDogovor~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor",
+      "sql": "Queries/0147.sql"
+    },
+    {
+      "name": "~sq_cDogovor~sq_cContract_grpups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor",
+      "sql": "Queries/0148.sql"
+    },
+    {
+      "name": "~sq_cDogovor~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor",
+      "sql": "Queries/0149.sql"
+    },
+    {
+      "name": "~sq_cDogovor~sq_cInvoiceList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor",
+      "sql": "Queries/0150.sql"
+    },
+    {
+      "name": "~sq_cDogovor~sq_cprint_currency",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor",
+      "sql": "Queries/0151.sql"
+    },
+    {
+      "name": "~sq_cFunnel quarters subform~sq_cproject_status1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel quarters subform",
+      "sql": "Queries/0152.sql"
+    },
+    {
+      "name": "~sq_cFunnel quarters subform~sq_cproject_status2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel quarters subform",
+      "sql": "Queries/0153.sql"
+    },
+    {
+      "name": "~sq_cFunnel quarters subform~sq_cproject_status3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel quarters subform",
+      "sql": "Queries/0154.sql"
+    },
+    {
+      "name": "~sq_cFunnel quarters subform~sq_csupplier",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel quarters subform",
+      "sql": "Queries/0155.sql"
+    },
+    {
+      "name": "~sq_cFunnel quarters~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel quarters",
+      "sql": "Queries/0156.sql"
+    },
+    {
+      "name": "~sq_cFunnel subform~sq_cproject_status1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel subform",
+      "sql": "Queries/0157.sql"
+    },
+    {
+      "name": "~sq_cFunnel subform~sq_cproject_status2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel subform",
+      "sql": "Queries/0158.sql"
+    },
+    {
+      "name": "~sq_cFunnel subform~sq_cproject_status3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel subform",
+      "sql": "Queries/0159.sql"
+    },
+    {
+      "name": "~sq_cFunnel subform~sq_csupplier",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel subform",
+      "sql": "Queries/0160.sql"
+    },
+    {
+      "name": "~sq_cGTD list subform~sq_cSuppliers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list subform",
+      "sql": "Queries/0161.sql"
+    },
+    {
+      "name": "~sq_cGTD list~sq_cinvoices",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list",
+      "sql": "Queries/0162.sql"
+    },
+    {
+      "name": "~sq_cGTD list~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list",
+      "sql": "Queries/0163.sql"
+    },
+    {
+      "name": "~sq_cGTD list~sq_cRequests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list",
+      "sql": "Queries/0164.sql"
+    },
+    {
+      "name": "~sq_cGTD new~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD new",
+      "sql": "Queries/0165.sql"
+    },
+    {
+      "name": "~sq_cGTD new~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD new",
+      "sql": "Queries/0166.sql"
+    },
+    {
+      "name": "~sq_cGTD paym details~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym details",
+      "sql": "Queries/0167.sql"
+    },
+    {
+      "name": "~sq_cGTD paym subform~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym subform",
+      "sql": "Queries/0168.sql"
+    },
+    {
+      "name": "~sq_cGTD paym subform~sq_cdescription",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym subform",
+      "sql": "Queries/0169.sql"
+    },
+    {
+      "name": "~sq_cGTD paym~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym",
+      "sql": "Queries/0170.sql"
+    },
+    {
+      "name": "~sq_cGTD paym2~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym2",
+      "sql": "Queries/0171.sql"
+    },
+    {
+      "name": "~sq_cGTD subform~sq_ctaxcodeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD subform",
+      "sql": "Queries/0172.sql"
+    },
+    {
+      "name": "~sq_cGTD~sq_cInvoices",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD",
+      "sql": "Queries/0173.sql"
+    },
+    {
+      "name": "~sq_cGTD~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD",
+      "sql": "Queries/0174.sql"
+    },
+    {
+      "name": "~sq_cGTD~sq_cRequests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD",
+      "sql": "Queries/0175.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_ccomplectid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0176.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_ccontractid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0177.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cinstalled_userid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0178.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cInstalledListProducts",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0179.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cinsteq_typeid1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0180.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cinsteq_typeid2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0181.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cinsteq_typeid3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0182.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cinsteq_typeid4",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0183.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_cprojectid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0184.sql"
+    },
+    {
+      "name": "~sq_cInstall base Editor~sq_csold_userid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install base Editor",
+      "sql": "Queries/0185.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_cat_gname",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0186.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_ccityid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0187.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_cInstalledBy",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0188.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_coccupationid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0189.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_cOldModel_name",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0190.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_cSoldBy",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0191.sql"
+    },
+    {
+      "name": "~sq_cInstall Base find~sq_cStreet",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Install Base find",
+      "sql": "Queries/0192.sql"
+    },
+    {
+      "name": "~sq_cInstalled Select Eq Type~sq_cEqType1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installed Select Eq Type",
+      "sql": "Queries/0193.sql"
+    },
+    {
+      "name": "~sq_cInstalled Select Eq Type~sq_cEqType2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installed Select Eq Type",
+      "sql": "Queries/0194.sql"
+    },
+    {
+      "name": "~sq_cInstalled Select Eq Type~sq_cEqType3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installed Select Eq Type",
+      "sql": "Queries/0195.sql"
+    },
+    {
+      "name": "~sq_cInstalled Select Eq Type~sq_cEqType4",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installed Select Eq Type",
+      "sql": "Queries/0196.sql"
+    },
+    {
+      "name": "~sq_cInstallrd List EditEqTypes~sq_cEqType1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installrd List EditEqTypes",
+      "sql": "Queries/0197.sql"
+    },
+    {
+      "name": "~sq_cInstallrd List EditEqTypes~sq_cEqType2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installrd List EditEqTypes",
+      "sql": "Queries/0198.sql"
+    },
+    {
+      "name": "~sq_cInstallrd List EditEqTypes~sq_cEqType3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installrd List EditEqTypes",
+      "sql": "Queries/0199.sql"
+    },
+    {
+      "name": "~sq_cInstallrd List EditEqTypes~sq_cEqType4",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installrd List EditEqTypes",
+      "sql": "Queries/0200.sql"
+    },
+    {
+      "name": "~sq_cInstallrd List EditEqTypes~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installrd List EditEqTypes",
+      "sql": "Queries/0201.sql"
+    },
+    {
+      "name": "~sq_cInvoice list subform~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice list subform",
+      "sql": "Queries/0202.sql"
+    },
+    {
+      "name": "~sq_cInvoice list subform~sq_cSuppliers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice list subform",
+      "sql": "Queries/0203.sql"
+    },
+    {
+      "name": "~sq_cInvoice~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice",
+      "sql": "Queries/0204.sql"
+    },
+    {
+      "name": "~sq_cInvoice~sq_ccountryid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice",
+      "sql": "Queries/0205.sql"
+    },
+    {
+      "name": "~sq_cInvoice~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice",
+      "sql": "Queries/0206.sql"
+    },
+    {
+      "name": "~sq_cInvoice~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice",
+      "sql": "Queries/0207.sql"
+    },
+    {
+      "name": "~sq_cInvoice~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice",
+      "sql": "Queries/0208.sql"
+    },
+    {
+      "name": "~sq_cInvoice~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice",
+      "sql": "Queries/0209.sql"
+    },
+    {
+      "name": "~sq_cISO Editor~sq_cISO_Users",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "ISO Editor",
+      "sql": "Queries/0210.sql"
+    },
+    {
+      "name": "~sq_cISO Editor~sq_cUsersList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "ISO Editor",
+      "sql": "Queries/0211.sql"
+    },
+    {
+      "name": "~sq_cLog Book Subform~sq_ctable_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Log Book Subform",
+      "sql": "Queries/0212.sql"
+    },
+    {
+      "name": "~sq_cLog Book Subform~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Log Book Subform",
+      "sql": "Queries/0213.sql"
+    },
+    {
+      "name": "~sq_cLog book~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Log book",
+      "sql": "Queries/0214.sql"
+    },
+    {
+      "name": "~sq_cOffer Import All pattern~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import All pattern",
+      "sql": "Queries/0215.sql"
+    },
+    {
+      "name": "~sq_cOffer Import All~sq_cdoc_no",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import All",
+      "sql": "Queries/0216.sql"
+    },
+    {
+      "name": "~sq_cOffer Import All~sq_cprefix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import All",
+      "sql": "Queries/0217.sql"
+    },
+    {
+      "name": "~sq_cOffer Import All~sq_csuffix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import All",
+      "sql": "Queries/0218.sql"
+    },
+    {
+      "name": "~sq_cOffer Import~sq_cdetails",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import",
+      "sql": "Queries/0219.sql"
+    },
+    {
+      "name": "~sq_cOffer Import~sq_cdoc_no",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import",
+      "sql": "Queries/0220.sql"
+    },
+    {
+      "name": "~sq_cOffer Import~sq_cprefix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import",
+      "sql": "Queries/0221.sql"
+    },
+    {
+      "name": "~sq_cOffer Import~sq_csuffix",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import",
+      "sql": "Queries/0222.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP_SR_Add~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP_SR_Add",
+      "sql": "Queries/0223.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP_SR_SAF~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP_SR_SAF",
+      "sql": "Queries/0224.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP_SR~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP_SR",
+      "sql": "Queries/0225.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP",
+      "sql": "Queries/0226.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP",
+      "sql": "Queries/0227.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP~sq_cdelivery_to",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP",
+      "sql": "Queries/0228.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP~sq_clogoid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP",
+      "sql": "Queries/0229.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP~sq_cOffer groгps",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP",
+      "sql": "Queries/0230.sql"
+    },
+    {
+      "name": "~sq_cOffer_CIP~sq_cOffer_CIP_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP",
+      "sql": "Queries/0231.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_SR_Add~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_SR_Add",
+      "sql": "Queries/0232.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_SR~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_SR",
+      "sql": "Queries/0233.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_subform~sq_cfooter_text",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_subform",
+      "sql": "Queries/0234.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_subform~sq_coff_groupid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_subform",
+      "sql": "Queries/0235.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_subform~sq_cpl_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_subform",
+      "sql": "Queries/0236.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_subform~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_subform",
+      "sql": "Queries/0237.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP_taxes~sq_ctaxcodeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_taxes",
+      "sql": "Queries/0238.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0239.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_cComplaints",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0240.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0241.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_cdelivery_to",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0242.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_clogoid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0243.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_cOffer groгps",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0244.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_cOffer_DDP_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0245.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP~sq_ctax_groups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP",
+      "sql": "Queries/0246.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2 complaints~sq_cdestid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2 complaints",
+      "sql": "Queries/0247.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2_SR~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2_SR",
+      "sql": "Queries/0248.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0249.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_cComplaints",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0250.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0251.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_cdelivery_to",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0252.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_clogoid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0253.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_cOffer groгps",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0254.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_cOffer_DDP_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0255.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP2~sq_ctax_groups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2",
+      "sql": "Queries/0256.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0257.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_cComplaints",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0258.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0259.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_cdelivery_to",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0260.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_clogoid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0261.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_cOffer groгps",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0262.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_cOffer_DDP_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0263.sql"
+    },
+    {
+      "name": "~sq_cOffer_DDP3~sq_ctax_groups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3",
+      "sql": "Queries/0264.sql"
+    },
+    {
+      "name": "~sq_cPO contracts conditions~sq_cdescr2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO contracts conditions",
+      "sql": "Queries/0265.sql"
+    },
+    {
+      "name": "~sq_cPO contracts docs~sq_cdescription",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO contracts docs",
+      "sql": "Queries/0266.sql"
+    },
+    {
+      "name": "~sq_cPO contracts~sq_cList3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO contracts",
+      "sql": "Queries/0267.sql"
+    },
+    {
+      "name": "~sq_cPO contracts~sq_cList4",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO contracts",
+      "sql": "Queries/0268.sql"
+    },
+    {
+      "name": "~sq_cPo list subform~sq_cSuppliers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Po list subform",
+      "sql": "Queries/0269.sql"
+    },
+    {
+      "name": "~sq_cPo list~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Po list",
+      "sql": "Queries/0270.sql"
+    },
+    {
+      "name": "~sq_cPo list~sq_crequests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Po list",
+      "sql": "Queries/0271.sql"
+    },
+    {
+      "name": "~sq_cpo requests~sq_csub2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "po requests",
+      "sql": "Queries/0272.sql"
+    },
+    {
+      "name": "~sq_cpo requests~sq_csub3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "po requests",
+      "sql": "Queries/0273.sql"
+    },
+    {
+      "name": "~sq_cpo requests~sq_cSuppliers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "po requests",
+      "sql": "Queries/0274.sql"
+    },
+    {
+      "name": "~sq_cPO~sq_cat_group",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO",
+      "sql": "Queries/0275.sql"
+    },
+    {
+      "name": "~sq_cPO~sq_cat_group2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO",
+      "sql": "Queries/0276.sql"
+    },
+    {
+      "name": "~sq_cPO~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO",
+      "sql": "Queries/0277.sql"
+    },
+    {
+      "name": "~sq_cPO~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO",
+      "sql": "Queries/0278.sql"
+    },
+    {
+      "name": "~sq_cPO~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO",
+      "sql": "Queries/0279.sql"
+    },
+    {
+      "name": "~sq_cprice editor bundle subform~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor bundle subform",
+      "sql": "Queries/0280.sql"
+    },
+    {
+      "name": "~sq_cprice editor bundle subform~sq_cpl_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor bundle subform",
+      "sql": "Queries/0281.sql"
+    },
+    {
+      "name": "~sq_cprice editor bundle subform~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor bundle subform",
+      "sql": "Queries/0282.sql"
+    },
+    {
+      "name": "~sq_cprice editor Bundle~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor Bundle",
+      "sql": "Queries/0283.sql"
+    },
+    {
+      "name": "~sq_cprice editor Bundle~sq_chist_list",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor Bundle",
+      "sql": "Queries/0284.sql"
+    },
+    {
+      "name": "~sq_cprice editor Bundle~sq_cpl_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor Bundle",
+      "sql": "Queries/0285.sql"
+    },
+    {
+      "name": "~sq_cprice editor Bundle~sq_cprice editor bundle subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor Bundle",
+      "sql": "Queries/0286.sql"
+    },
+    {
+      "name": "~sq_cprice editor Bundle~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor Bundle",
+      "sql": "Queries/0287.sql"
+    },
+    {
+      "name": "~sq_cprice editor DDP~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor DDP",
+      "sql": "Queries/0288.sql"
+    },
+    {
+      "name": "~sq_cprice editor DDP~sq_cpl_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor DDP",
+      "sql": "Queries/0289.sql"
+    },
+    {
+      "name": "~sq_cprice editor DDP~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor DDP",
+      "sql": "Queries/0290.sql"
+    },
+    {
+      "name": "~sq_cprice editor DDP~sq_cunitid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor DDP",
+      "sql": "Queries/0291.sql"
+    },
+    {
+      "name": "~sq_cprice editor NET~sq_ccoo",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor NET",
+      "sql": "Queries/0292.sql"
+    },
+    {
+      "name": "~sq_cprice editor NET~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor NET",
+      "sql": "Queries/0293.sql"
+    },
+    {
+      "name": "~sq_cprice editor NET~sq_cpl_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor NET",
+      "sql": "Queries/0294.sql"
+    },
+    {
+      "name": "~sq_cprice editor NET~sq_csupplierid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor NET",
+      "sql": "Queries/0295.sql"
+    },
+    {
+      "name": "~sq_cprice editor NET~sq_ctaxcodeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor NET",
+      "sql": "Queries/0296.sql"
+    },
+    {
+      "name": "~sq_cprice editor NET~sq_cunitid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor NET",
+      "sql": "Queries/0297.sql"
+    },
+    {
+      "name": "~sq_cPrice import~sq_cSupplier",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Price import",
+      "sql": "Queries/0298.sql"
+    },
+    {
+      "name": "~sq_cprice list control subform~sq_cbrokerid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price list control subform",
+      "sql": "Queries/0299.sql"
+    },
+    {
+      "name": "~sq_cprice list~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price list",
+      "sql": "Queries/0300.sql"
+    },
+    {
+      "name": "~sq_cProject competitors~sq_cListFrom",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project competitors",
+      "sql": "Queries/0301.sql"
+    },
+    {
+      "name": "~sq_cProject competitors~sq_cListTo",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project competitors",
+      "sql": "Queries/0302.sql"
+    },
+    {
+      "name": "~sq_cProject Editor~sq_cat_group",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project Editor",
+      "sql": "Queries/0303.sql"
+    },
+    {
+      "name": "~sq_cProject Editor~sq_csolution_level",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project Editor",
+      "sql": "Queries/0304.sql"
+    },
+    {
+      "name": "~sq_cProject List~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project List",
+      "sql": "Queries/0305.sql"
+    },
+    {
+      "name": "~sq_cProject SAF~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project SAF",
+      "sql": "Queries/0306.sql"
+    },
+    {
+      "name": "~sq_cProjects list subform~sq_cproject_status",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Projects list subform",
+      "sql": "Queries/0307.sql"
+    },
+    {
+      "name": "~sq_cProjects market codes 2020~sq_cL1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Projects market codes 2020",
+      "sql": "Queries/0308.sql"
+    },
+    {
+      "name": "~sq_cProjects market codes 2020~sq_cL2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Projects market codes 2020",
+      "sql": "Queries/0309.sql"
+    },
+    {
+      "name": "~sq_cRequest add to invoice~sq_cBillList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request add to invoice",
+      "sql": "Queries/0310.sql"
+    },
+    {
+      "name": "~sq_cRequest add to invoice~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request add to invoice",
+      "sql": "Queries/0311.sql"
+    },
+    {
+      "name": "~sq_cRequest list subform~sq_cCEList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request list subform",
+      "sql": "Queries/0312.sql"
+    },
+    {
+      "name": "~sq_cRequest~sq_ceq",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request",
+      "sql": "Queries/0313.sql"
+    },
+    {
+      "name": "~sq_cRequest~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request",
+      "sql": "Queries/0314.sql"
+    },
+    {
+      "name": "~sq_cRequest~sq_cSuppliers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request",
+      "sql": "Queries/0315.sql"
+    },
+    {
+      "name": "~sq_cServ Call Find Eq~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Call Find Eq",
+      "sql": "Queries/0316.sql"
+    },
+    {
+      "name": "~sq_cServ Calls Find~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Calls Find",
+      "sql": "Queries/0317.sql"
+    },
+    {
+      "name": "~sq_cServ Calls Find~sq_cengineerid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Calls Find",
+      "sql": "Queries/0318.sql"
+    },
+    {
+      "name": "~sq_cServ Calls Find~sq_chandlingid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Calls Find",
+      "sql": "Queries/0319.sql"
+    },
+    {
+      "name": "~sq_cServ Calls Find~sq_cproblemid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Calls Find",
+      "sql": "Queries/0320.sql"
+    },
+    {
+      "name": "~sq_cServ Calls Find~sq_creplyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Calls Find",
+      "sql": "Queries/0321.sql"
+    },
+    {
+      "name": "~sq_cServ Calls Find~sq_cserv_typeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Calls Find",
+      "sql": "Queries/0322.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0323.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_ccontractid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0324.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cdepartment",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0325.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cinstalled_userid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0326.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cinsteq_typeid1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0327.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cinsteq_typeid2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0328.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cinsteq_typeid3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0329.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cinsteq_typeid4",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0330.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0331.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_cprojectid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0332.sql"
+    },
+    {
+      "name": "~sq_cServ Editor~sq_csold_userid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor",
+      "sql": "Queries/0333.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_ccontactid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0334.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_cengineerid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0335.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_chandlingid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0336.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_cproblemid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0337.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_creplyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0338.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_cserial_no",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0339.sql"
+    },
+    {
+      "name": "~sq_cServ History Subform~sq_cserv_typeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0340.sql"
+    },
+    {
+      "name": "~sq_cServ History~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History",
+      "sql": "Queries/0341.sql"
+    },
+    {
+      "name": "~sq_cServ Users History~sq_cCustomers",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Users History",
+      "sql": "Queries/0342.sql"
+    },
+    {
+      "name": "~sq_cServ Users History~sq_cDepList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Users History",
+      "sql": "Queries/0343.sql"
+    },
+    {
+      "name": "~sq_cServ Users History~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Users History",
+      "sql": "Queries/0344.sql"
+    },
+    {
+      "name": "~sq_cSold equipment~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Sold equipment",
+      "sql": "Queries/0345.sql"
+    },
+    {
+      "name": "~sq_cSpec list subform~sq_cdelivery_over",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec list subform",
+      "sql": "Queries/0346.sql"
+    },
+    {
+      "name": "~sq_cSpec~sq_cinvoices",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec",
+      "sql": "Queries/0347.sql"
+    },
+    {
+      "name": "~sq_cSpec~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec",
+      "sql": "Queries/0348.sql"
+    },
+    {
+      "name": "~sq_cSpec~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec",
+      "sql": "Queries/0349.sql"
+    },
+    {
+      "name": "~sq_cSpec~sq_cListG_X",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec",
+      "sql": "Queries/0350.sql"
+    },
+    {
+      "name": "~sq_cSpec~sq_cListG_Y",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec",
+      "sql": "Queries/0351.sql"
+    },
+    {
+      "name": "~sq_cSpec~sq_cListY",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec",
+      "sql": "Queries/0352.sql"
+    },
+    {
+      "name": "~sq_cSubscribe editor~sq_csubscribe_type_id",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Subscribe editor",
+      "sql": "Queries/0353.sql"
+    },
+    {
+      "name": "~sq_cSubscribe editor~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Subscribe editor",
+      "sql": "Queries/0354.sql"
+    },
+    {
+      "name": "~sq_cSubscriptions~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Subscriptions",
+      "sql": "Queries/0355.sql"
+    },
+    {
+      "name": "~sq_cSubscriptions~sq_cuserid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Subscriptions",
+      "sql": "Queries/0356.sql"
+    },
+    {
+      "name": "~sq_cSuppliers Editor~sq_ccurrencyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers Editor",
+      "sql": "Queries/0357.sql"
+    },
+    {
+      "name": "~sq_cSuppliers paym editor~sq_cGTD",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym editor",
+      "sql": "Queries/0358.sql"
+    },
+    {
+      "name": "~sq_cSuppliers paym editor~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym editor",
+      "sql": "Queries/0359.sql"
+    },
+    {
+      "name": "~sq_cSuppliers paym editor~sq_cList2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym editor",
+      "sql": "Queries/0360.sql"
+    },
+    {
+      "name": "~sq_cSuppliers paym sel inv~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym sel inv",
+      "sql": "Queries/0361.sql"
+    },
+    {
+      "name": "~sq_cSuppliers paym sel spec~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym sel spec",
+      "sql": "Queries/0362.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor Docs~sq_ctrip_docid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor Docs",
+      "sql": "Queries/0363.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0364.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cContacts0",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0365.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cContacts1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0366.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cContacts2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0367.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cDocs0",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0368.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cDocs1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0369.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cDocs2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0370.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cemployeeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0371.sql"
+    },
+    {
+      "name": "~sq_cTrip Editor~sq_cHotels",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor",
+      "sql": "Queries/0372.sql"
+    },
+    {
+      "name": "~sq_cTrip Employee~sq_clist",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Employee",
+      "sql": "Queries/0373.sql"
+    },
+    {
+      "name": "~sq_cTrip Hotels~sq_chotelid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Hotels",
+      "sql": "Queries/0374.sql"
+    },
+    {
+      "name": "~sq_cTrips Find~sq_ccompanyid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trips Find",
+      "sql": "Queries/0375.sql"
+    },
+    {
+      "name": "~sq_cTrips Find~sq_cemployeeid",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trips Find",
+      "sql": "Queries/0376.sql"
+    },
+    {
+      "name": "~sq_cTrips~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trips",
+      "sql": "Queries/0377.sql"
+    },
+    {
+      "name": "~sq_cUnits~sq_cList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Units",
+      "sql": "Queries/0378.sql"
+    },
+    {
+      "name": "~sq_cUnits~sq_cUnitsEditor",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Units",
+      "sql": "Queries/0379.sql"
+    },
+    {
+      "name": "~sq_cUsers List~sq_cListUser",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Users List",
+      "sql": "Queries/0380.sql"
+    },
+    {
+      "name": "~sq_cUsers Rights Add~sq_cModuleList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Users Rights Add",
+      "sql": "Queries/0381.sql"
+    },
+    {
+      "name": "~sq_cUsers Rights Add~sq_cModuleRList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Users Rights Add",
+      "sql": "Queries/0382.sql"
+    },
+    {
+      "name": "~sq_cUsers Rights~sq_cRightsList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Users Rights",
+      "sql": "Queries/0383.sql"
+    },
+    {
+      "name": "~sq_cUsers Rights~sq_cUserList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Users Rights",
+      "sql": "Queries/0384.sql"
+    },
+    {
+      "name": "~sq_dOrder form~sq_dsub",
+      "kind": "internal",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0385.sql"
+    },
+    {
+      "name": "~sq_fAg report edit sub1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag report edit sub1",
+      "sql": "Queries/0386.sql"
+    },
+    {
+      "name": "~sq_fAg report edit sub2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag report edit sub2",
+      "sql": "Queries/0387.sql"
+    },
+    {
+      "name": "~sq_fAg report edit sub3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag report edit sub3",
+      "sql": "Queries/0388.sql"
+    },
+    {
+      "name": "~sq_fAg reports subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Ag reports subform",
+      "sql": "Queries/0389.sql"
+    },
+    {
+      "name": "~sq_falbase_params",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "albase_params",
+      "sql": "Queries/0390.sql"
+    },
+    {
+      "name": "~sq_fBank List subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank List subform",
+      "sql": "Queries/0391.sql"
+    },
+    {
+      "name": "~sq_fBank Operation groups subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation groups subform",
+      "sql": "Queries/0392.sql"
+    },
+    {
+      "name": "~sq_fBank Operation types subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Operation types subform",
+      "sql": "Queries/0393.sql"
+    },
+    {
+      "name": "~sq_fBank Statement subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bank Statement subform",
+      "sql": "Queries/0394.sql"
+    },
+    {
+      "name": "~sq_fBill add to invoice subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bill add to invoice subform",
+      "sql": "Queries/0395.sql"
+    },
+    {
+      "name": "~sq_fBill subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bill subform",
+      "sql": "Queries/0396.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card addexp",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card addexp",
+      "sql": "Queries/0397.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card bill",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card bill",
+      "sql": "Queries/0398.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card conv",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card conv",
+      "sql": "Queries/0399.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card out",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card out",
+      "sql": "Queries/0400.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card paym",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card paym",
+      "sql": "Queries/0401.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card saf",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card saf",
+      "sql": "Queries/0402.sql"
+    },
+    {
+      "name": "~sq_fBookkeeper Project card supp",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bookkeeper Project card supp",
+      "sql": "Queries/0403.sql"
+    },
+    {
+      "name": "~sq_fBug Report subform1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform1",
+      "sql": "Queries/0404.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_fBug Report subform2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Bug Report subform2",
+      "sql": "Queries/0405.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "~sq_fClient Add Country",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Add Country",
+      "sql": "Queries/0406.sql"
+    },
+    {
+      "name": "~sq_fClient Contacts Facts",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Facts",
+      "sql": "Queries/0407.sql"
+    },
+    {
+      "name": "~sq_fClient Contacts Interests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Interests",
+      "sql": "Queries/0408.sql"
+    },
+    {
+      "name": "~sq_fClient Contacts List",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts List",
+      "sql": "Queries/0409.sql"
+    },
+    {
+      "name": "~sq_fClient Contacts Select Event subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contacts Select Event subform",
+      "sql": "Queries/0410.sql"
+    },
+    {
+      "name": "~sq_fClient Contscts Competitors",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contscts Competitors",
+      "sql": "Queries/0411.sql"
+    },
+    {
+      "name": "~sq_fClient Contscts Complements",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client Contscts Complements",
+      "sql": "Queries/0412.sql"
+    },
+    {
+      "name": "~sq_fClient documents",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Client documents",
+      "sql": "Queries/0413.sql"
+    },
+    {
+      "name": "~sq_fContacts Event Editor",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Event Editor",
+      "sql": "Queries/0414.sql"
+    },
+    {
+      "name": "~sq_fContacts Events List",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Events List",
+      "sql": "Queries/0415.sql"
+    },
+    {
+      "name": "~sq_fContacts Events subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contacts Events subform",
+      "sql": "Queries/0416.sql"
+    },
+    {
+      "name": "~sq_fContract schet",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract schet",
+      "sql": "Queries/0417.sql"
+    },
+    {
+      "name": "~sq_fContract_details",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract_details",
+      "sql": "Queries/0418.sql"
+    },
+    {
+      "name": "~sq_fContract_grpups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contract_grpups",
+      "sql": "Queries/0419.sql"
+    },
+    {
+      "name": "~sq_fContracts List",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Contracts List",
+      "sql": "Queries/0420.sql"
+    },
+    {
+      "name": "~sq_fCSO Changed",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Changed",
+      "sql": "Queries/0421.sql"
+    },
+    {
+      "name": "~sq_fCSO Recommend",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Recommend",
+      "sql": "Queries/0422.sql"
+    },
+    {
+      "name": "~sq_fCSO Visits",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "CSO Visits",
+      "sql": "Queries/0423.sql"
+    },
+    {
+      "name": "~sq_fCurrency Rates",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Currency Rates",
+      "sql": "Queries/0424.sql"
+    },
+    {
+      "name": "~sq_fDelivery bundles",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery bundles",
+      "sql": "Queries/0425.sql"
+    },
+    {
+      "name": "~sq_fDelivery list details",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery list details",
+      "sql": "Queries/0426.sql"
+    },
+    {
+      "name": "~sq_fDelivery list subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery list subform",
+      "sql": "Queries/0427.sql"
+    },
+    {
+      "name": "~sq_fDelivery subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Delivery subform",
+      "sql": "Queries/0428.sql"
+    },
+    {
+      "name": "~sq_fDogovor List",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Dogovor List",
+      "sql": "Queries/0429.sql"
+    },
+    {
+      "name": "~sq_fFunnel quarters subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Funnel quarters subform",
+      "sql": "Queries/0430.sql"
+    },
+    {
+      "name": "~sq_fGTD complects",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD complects",
+      "sql": "Queries/0431.sql"
+    },
+    {
+      "name": "~sq_fGTD invoices",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD invoices",
+      "sql": "Queries/0432.sql"
+    },
+    {
+      "name": "~sq_fGTD list invoices",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list invoices",
+      "sql": "Queries/0433.sql"
+    },
+    {
+      "name": "~sq_fGTD list requests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list requests",
+      "sql": "Queries/0434.sql"
+    },
+    {
+      "name": "~sq_fGTD list subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD list subform",
+      "sql": "Queries/0435.sql"
+    },
+    {
+      "name": "~sq_fGTD new requests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD new requests",
+      "sql": "Queries/0436.sql"
+    },
+    {
+      "name": "~sq_fGTD paym details subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym details subform",
+      "sql": "Queries/0437.sql"
+    },
+    {
+      "name": "~sq_fGTD paym subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD paym subform",
+      "sql": "Queries/0438.sql"
+    },
+    {
+      "name": "~sq_fGTD requests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD requests",
+      "sql": "Queries/0439.sql"
+    },
+    {
+      "name": "~sq_fGTD subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "GTD subform",
+      "sql": "Queries/0440.sql"
+    },
+    {
+      "name": "~sq_fHotels",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Hotels",
+      "sql": "Queries/0441.sql"
+    },
+    {
+      "name": "~sq_fInstalled List Products",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Installed List Products",
+      "sql": "Queries/0442.sql"
+    },
+    {
+      "name": "~sq_fInvoice bundles",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice bundles",
+      "sql": "Queries/0443.sql"
+    },
+    {
+      "name": "~sq_fInvoice list details",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice list details",
+      "sql": "Queries/0444.sql"
+    },
+    {
+      "name": "~sq_fInvoice subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Invoice subform",
+      "sql": "Queries/0445.sql"
+    },
+    {
+      "name": "~sq_fISO Folders",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "ISO Folders",
+      "sql": "Queries/0446.sql"
+    },
+    {
+      "name": "~sq_fLog Book Subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Log Book Subform",
+      "sql": "Queries/0447.sql"
+    },
+    {
+      "name": "~sq_fOffer Import All patterns",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Import All patterns",
+      "sql": "Queries/0448.sql"
+    },
+    {
+      "name": "~sq_fOffer Imrort details",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer Imrort details",
+      "sql": "Queries/0449.sql"
+    },
+    {
+      "name": "~sq_fOffer_CIP_groгps",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP_groгps",
+      "sql": "Queries/0450.sql"
+    },
+    {
+      "name": "~sq_fOffer_CIP_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP_SR_Add",
+      "sql": "Queries/0451.sql"
+    },
+    {
+      "name": "~sq_fOffer_CIP_SR_SAF",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_CIP_SR_SAF",
+      "sql": "Queries/0452.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP_grpups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_grpups",
+      "sql": "Queries/0453.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP_grpups3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_grpups3",
+      "sql": "Queries/0454.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_SR_Add",
+      "sql": "Queries/0455.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP_SR_SAF",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_SR_SAF",
+      "sql": "Queries/0456.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP_subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_subform",
+      "sql": "Queries/0457.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP_taxes",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP_taxes",
+      "sql": "Queries/0458.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP2 complaints",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2 complaints",
+      "sql": "Queries/0459.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP2_grpups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2_grpups",
+      "sql": "Queries/0460.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP2_SR_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2_SR_Add",
+      "sql": "Queries/0461.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP2_SR_SAF",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP2_SR_SAF",
+      "sql": "Queries/0462.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP3_grpups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3_grpups",
+      "sql": "Queries/0463.sql"
+    },
+    {
+      "name": "~sq_fOffer_DDP3_subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Offer_DDP3_subform",
+      "sql": "Queries/0464.sql"
+    },
+    {
+      "name": "~sq_fPO contracts conditions",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO contracts conditions",
+      "sql": "Queries/0465.sql"
+    },
+    {
+      "name": "~sq_fPO contracts docs",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "PO contracts docs",
+      "sql": "Queries/0466.sql"
+    },
+    {
+      "name": "~sq_fpo list requests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "po list requests",
+      "sql": "Queries/0467.sql"
+    },
+    {
+      "name": "~sq_fpo requests sub2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "po requests sub2",
+      "sql": "Queries/0468.sql"
+    },
+    {
+      "name": "~sq_fpo requests sub3",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "po requests sub3",
+      "sql": "Queries/0469.sql"
+    },
+    {
+      "name": "~sq_fPo subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Po subform",
+      "sql": "Queries/0470.sql"
+    },
+    {
+      "name": "~sq_fprice editor bundle subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "price editor bundle subform",
+      "sql": "Queries/0471.sql"
+    },
+    {
+      "name": "~sq_fProject Details",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project Details",
+      "sql": "Queries/0472.sql"
+    },
+    {
+      "name": "~sq_fProject editor QList",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project editor QList",
+      "sql": "Queries/0473.sql"
+    },
+    {
+      "name": "~sq_fProject SAF_Add",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Project SAF_Add",
+      "sql": "Queries/0474.sql"
+    },
+    {
+      "name": "~sq_fRequest add to invoice subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request add to invoice subform",
+      "sql": "Queries/0475.sql"
+    },
+    {
+      "name": "~sq_fRequest add to invoice subform2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request add to invoice subform2",
+      "sql": "Queries/0476.sql"
+    },
+    {
+      "name": "~sq_fRequest eq",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request eq",
+      "sql": "Queries/0477.sql"
+    },
+    {
+      "name": "~sq_fRequest list subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request list subform",
+      "sql": "Queries/0478.sql"
+    },
+    {
+      "name": "~sq_fRequest PO List",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Request PO List",
+      "sql": "Queries/0479.sql"
+    },
+    {
+      "name": "~sq_fServ Call events",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Call events",
+      "sql": "Queries/0480.sql"
+    },
+    {
+      "name": "~sq_fServ Editor Products",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Editor Products",
+      "sql": "Queries/0481.sql"
+    },
+    {
+      "name": "~sq_fServ History Subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv History Subform",
+      "sql": "Queries/0482.sql"
+    },
+    {
+      "name": "~sq_fServ Users History subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Serv Users History subform",
+      "sql": "Queries/0483.sql"
+    },
+    {
+      "name": "~sq_fsignatures",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "signatures",
+      "sql": "Queries/0484.sql"
+    },
+    {
+      "name": "~sq_fSold equipment subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Sold equipment subform",
+      "sql": "Queries/0485.sql"
+    },
+    {
+      "name": "~sq_fSpec bundles",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec bundles",
+      "sql": "Queries/0486.sql"
+    },
+    {
+      "name": "~sq_fSpec groups",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec groups",
+      "sql": "Queries/0487.sql"
+    },
+    {
+      "name": "~sq_fSpec invoices",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec invoices",
+      "sql": "Queries/0488.sql"
+    },
+    {
+      "name": "~sq_fSpec list orders",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec list orders",
+      "sql": "Queries/0489.sql"
+    },
+    {
+      "name": "~sq_fSpec list requests",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec list requests",
+      "sql": "Queries/0490.sql"
+    },
+    {
+      "name": "~sq_fSpec subform",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Spec subform",
+      "sql": "Queries/0491.sql"
+    },
+    {
+      "name": "~sq_fSubscribe list",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Subscribe list",
+      "sql": "Queries/0492.sql"
+    },
+    {
+      "name": "~sq_fSuppliers Editor",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers Editor",
+      "sql": "Queries/0493.sql"
+    },
+    {
+      "name": "~sq_fSuppliers paym editor sub1",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym editor sub1",
+      "sql": "Queries/0494.sql"
+    },
+    {
+      "name": "~sq_fSuppliers paym editor sub2",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym editor sub2",
+      "sql": "Queries/0495.sql"
+    },
+    {
+      "name": "~sq_fSuppliers paym gtd",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym gtd",
+      "sql": "Queries/0496.sql"
+    },
+    {
+      "name": "~sq_fSuppliers paym sel inv sub",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym sel inv sub",
+      "sql": "Queries/0497.sql"
+    },
+    {
+      "name": "~sq_fSuppliers paym sel spec sub",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Suppliers paym sel spec sub",
+      "sql": "Queries/0498.sql"
+    },
+    {
+      "name": "~sq_fTax codes",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Tax codes",
+      "sql": "Queries/0499.sql"
+    },
+    {
+      "name": "~sq_fTrip Editor Contacts",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor Contacts",
+      "sql": "Queries/0500.sql"
+    },
+    {
+      "name": "~sq_fTrip Editor Docs",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Editor Docs",
+      "sql": "Queries/0501.sql"
+    },
+    {
+      "name": "~sq_fTrip Employee list",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Employee list",
+      "sql": "Queries/0502.sql"
+    },
+    {
+      "name": "~sq_fTrip Hotels",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trip Hotels",
+      "sql": "Queries/0503.sql"
+    },
+    {
+      "name": "~sq_ftrip_grafik",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "trip_grafik",
+      "sql": "Queries/0504.sql"
+    },
+    {
+      "name": "~sq_fTrips List",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Trips List",
+      "sql": "Queries/0505.sql"
+    },
+    {
+      "name": "~sq_fUnits editor",
+      "kind": "embedded",
+      "daoType": 0,
+      "owner": "Units editor",
+      "sql": "Queries/0506.sql"
+    },
+    {
+      "name": "1 Андрею (доля гос заказов)",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0507.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Для Андрея",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0508.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Для Лены LC users",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0509.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Исправление себестоимости в ГТД",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0510.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Саше КП 2019 е-мэйлы",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0511.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Саше проекты 2024",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0512.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Саше CROSS",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0513.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Саше req 2019 е-мэйлы",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0514.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Саше serv calls 2019 е-мэйлы",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0515.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Auto offer max fix",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0516.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 AutoOldPtojectsToCancel",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0517.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 AutoOldPtojectsToClose",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0518.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 C&S by quantity",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0519.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 Odders by sales and customers",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0520.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 pl",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0521.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1 q Контрагенты адреса",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0522.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "1Наташе",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0523.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Offers 18",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0524.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Offers 22-23",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0525.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Req 18",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0526.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Req 22-23",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0527.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Serv",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0528.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Summary",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0529.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Tickets 18",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0530.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "2 Саше Tickets 22 23",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0531.sql",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Автогенерация групп по PL",
+      "kind": "named",
+      "daoType": 64,
+      "owner": null,
+      "sql": "Queries/0532.sql"
+    },
+    {
+      "name": "Ведомость Д",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0533.sql"
+    },
+    {
+      "name": "Ведомость К",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0534.sql"
+    },
+    {
+      "name": "для 1с установленное оборудование",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0535.sql"
+    },
+    {
+      "name": "Для Ирины",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0536.sql"
+    },
+    {
+      "name": "Для Легы Контакты с почтой",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0537.sql"
+    },
+    {
+      "name": "Для Лены",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0538.sql"
+    },
+    {
+      "name": "Для Нийи",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0539.sql"
+    },
+    {
+      "name": "Запрос1",
+      "kind": "named",
+      "daoType": 32,
+      "owner": null,
+      "sql": "Queries/0540.sql"
+    },
+    {
+      "name": "Запрос2",
+      "kind": "named",
+      "daoType": 48,
+      "owner": null,
+      "sql": "Queries/0541.sql"
+    },
+    {
+      "name": "Запрос3",
+      "kind": "named",
+      "daoType": 48,
+      "owner": null,
+      "sql": "Queries/0542.sql"
+    },
+    {
+      "name": "Запрос4",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0543.sql"
+    },
+    {
+      "name": "Запрос5",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0544.sql"
+    },
+    {
+      "name": "Запрос6",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0545.sql"
+    },
+    {
+      "name": "Контроль проверки позиций в прайс-листе",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0546.sql"
+    },
+    {
+      "name": "Контроль проверки позиций в прайс-листе (Suppliers)",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0547.sql"
+    },
+    {
+      "name": "Начальные остатки - совпадения",
+      "kind": "named",
+      "daoType": 64,
+      "owner": null,
+      "sql": "Queries/0548.sql"
+    },
+    {
+      "name": "я Чего нет в прайс-листе",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0549.sql"
+    },
+    {
+      "name": "яяяя Закупки по организациям",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0550.sql"
+    },
+    {
+      "name": "q Clients Contacts with e-mails",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0551.sql"
+    },
+    {
+      "name": "q Contacts Events",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0552.sql"
+    },
+    {
+      "name": "q Contacts Events is mark",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0553.sql"
+    },
+    {
+      "name": "q Contacts Labels print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0554.sql"
+    },
+    {
+      "name": "q Cross users - rights",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0555.sql"
+    },
+    {
+      "name": "q Find Installed Equipment",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0556.sql"
+    },
+    {
+      "name": "q Invoice - Price analytic",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0557.sql"
+    },
+    {
+      "name": "q Invoice - Price analytic add",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0558.sql"
+    },
+    {
+      "name": "q Invoice - Price analytic add2",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0559.sql"
+    },
+    {
+      "name": "q Invoice - Price check",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0560.sql"
+    },
+    {
+      "name": "q Invoice add print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0561.sql"
+    },
+    {
+      "name": "q Invoice BALI print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0562.sql"
+    },
+    {
+      "name": "q Invoice BALI print repeated",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0563.sql"
+    },
+    {
+      "name": "q Invoice List",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0564.sql"
+    },
+    {
+      "name": "q Invoice print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0565.sql"
+    },
+    {
+      "name": "q LoginUserList",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0566.sql"
+    },
+    {
+      "name": "q Offer CIP print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0567.sql"
+    },
+    {
+      "name": "q Offer DDP print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0568.sql"
+    },
+    {
+      "name": "q Offer DDP2 print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0569.sql"
+    },
+    {
+      "name": "q Operation log для Саши",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0570.sql"
+    },
+    {
+      "name": "q Order form print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0571.sql"
+    },
+    {
+      "name": "q Order form specification print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0572.sql"
+    },
+    {
+      "name": "q Order request Instruments",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0573.sql"
+    },
+    {
+      "name": "q PO contracts",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0574.sql"
+    },
+    {
+      "name": "q PO contracts orders",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0575.sql"
+    },
+    {
+      "name": "q PO contracts orders add",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0576.sql"
+    },
+    {
+      "name": "q PO LIst report",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0577.sql"
+    },
+    {
+      "name": "q Po requests",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0578.sql"
+    },
+    {
+      "name": "q Po requests currency",
+      "kind": "named",
+      "daoType": 128,
+      "owner": null,
+      "sql": "Queries/0579.sql"
+    },
+    {
+      "name": "q Price difference",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0580.sql"
+    },
+    {
+      "name": "q Proforma print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0581.sql"
+    },
+    {
+      "name": "q Project states",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0582.sql"
+    },
+    {
+      "name": "q Project states bookkeeper",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0583.sql"
+    },
+    {
+      "name": "q Project status change",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0584.sql"
+    },
+    {
+      "name": "q Spec List",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0585.sql"
+    },
+    {
+      "name": "q Spec magic list",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0586.sql"
+    },
+    {
+      "name": "q Specification CIP print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0587.sql"
+    },
+    {
+      "name": "q Specification DDP print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0588.sql"
+    },
+    {
+      "name": "q Specification print",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0589.sql"
+    },
+    {
+      "name": "q Stock full log",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0590.sql"
+    },
+    {
+      "name": "q Stock_remains_list",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0591.sql"
+    },
+    {
+      "name": "q Suppliers paym list",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0592.sql"
+    },
+    {
+      "name": "Query1",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0593.sql"
+    },
+    {
+      "name": "Query2 for tsyc",
+      "kind": "named",
+      "daoType": 0,
+      "owner": null,
+      "sql": "Queries/0594.sql"
+    },
+    {
+      "name": "Temp_обнуление export to shark",
+      "kind": "named",
+      "daoType": 48,
+      "owner": null,
+      "sql": "Queries/0595.sql"
+    },
+    {
+      "name": "tmp Проба сделать шахматку",
+      "kind": "named",
+      "daoType": 16,
+      "owner": null,
+      "sql": "Queries/0596.sql"
+    }
+  ],
+  "forms": [
+    {
+      "name": "Ag report edit",
+      "definition": "Forms/0001.txt",
+      "code": "VBA/0001.form.cls",
+      "subforms": [
+        "Form.Ag report edit sub1",
+        "Form.Ag report edit sub2",
+        "Form.Ag report edit sub3"
+      ]
+    },
+    {
+      "name": "Ag report edit sub1",
+      "definition": "Forms/0002.txt",
+      "code": "VBA/0002.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Ag report edit sub2",
+      "definition": "Forms/0003.txt",
+      "code": "VBA/0003.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Ag report edit sub3",
+      "definition": "Forms/0004.txt",
+      "code": "VBA/0004.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Ag reports",
+      "definition": "Forms/0005.txt",
+      "code": "VBA/0005.form.cls",
+      "subforms": [
+        "Form.Ag reports subform"
+      ]
+    },
+    {
+      "name": "Ag reports subform",
+      "definition": "Forms/0006.txt",
+      "code": "VBA/0006.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Alarm",
+      "definition": "Forms/0007.txt",
+      "code": "VBA/0007.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Alarm List",
+      "definition": "Forms/0008.txt",
+      "code": "VBA/0008.form.cls",
+      "subforms": [
+        "Form.Alarm"
+      ]
+    },
+    {
+      "name": "albase_params",
+      "definition": "Forms/0009.txt",
+      "code": "VBA/0009.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Conpany Editor",
+      "definition": "Forms/0010.txt",
+      "code": "VBA/0010.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Editor",
+      "definition": "Forms/0011.txt",
+      "code": "VBA/0011.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank List",
+      "definition": "Forms/0012.txt",
+      "code": "VBA/0012.form.cls",
+      "subforms": [
+        "Form.Bank List subform"
+      ]
+    },
+    {
+      "name": "Bank List subform",
+      "definition": "Forms/0013.txt",
+      "code": "VBA/0013.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Operation groups",
+      "definition": "Forms/0014.txt",
+      "code": "VBA/0014.form.cls",
+      "subforms": [
+        "Form.Bank Operation groups subform"
+      ]
+    },
+    {
+      "name": "Bank Operation groups subform",
+      "definition": "Forms/0015.txt",
+      "code": "VBA/0015.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Operation types",
+      "definition": "Forms/0016.txt",
+      "code": "VBA/0016.form.cls",
+      "subforms": [
+        "Form.Bank Operation types subform"
+      ]
+    },
+    {
+      "name": "Bank Operation types editor",
+      "definition": "Forms/0017.txt",
+      "code": "VBA/0017.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Operation types subform",
+      "definition": "Forms/0018.txt",
+      "code": "VBA/0018.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Select document",
+      "definition": "Forms/0019.txt",
+      "code": "VBA/0019.form.cls",
+      "subforms": [
+        "Form.Bank Select document subform"
+      ]
+    },
+    {
+      "name": "Bank Select document subform",
+      "definition": "Forms/0020.txt",
+      "code": "VBA/0020.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Statement",
+      "definition": "Forms/0021.txt",
+      "code": "VBA/0021.form.cls",
+      "subforms": [
+        "Form.Bank Statement subform"
+      ]
+    },
+    {
+      "name": "Bank Statement editor",
+      "definition": "Forms/0022.txt",
+      "code": "VBA/0022.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bank Statement subform",
+      "definition": "Forms/0023.txt",
+      "code": "VBA/0023.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bill",
+      "definition": "Forms/0024.txt",
+      "code": "VBA/0024.form.cls",
+      "subforms": [
+        "Form.Bill subform"
+      ]
+    },
+    {
+      "name": "Bill add to invoice",
+      "definition": "Forms/0025.txt",
+      "code": "VBA/0025.form.cls",
+      "subforms": [
+        "Form.Bill add to invoice subform2",
+        "Form.Bill add to invoice subform"
+      ]
+    },
+    {
+      "name": "Bill add to invoice subform",
+      "definition": "Forms/0026.txt",
+      "code": "VBA/0026.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bill add to invoice subform2",
+      "definition": "Forms/0027.txt",
+      "code": "VBA/0027.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bill subform",
+      "definition": "Forms/0028.txt",
+      "code": "VBA/0028.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bo",
+      "definition": "Forms/0029.txt",
+      "code": "VBA/0029.form.cls",
+      "subforms": [
+        "Form.Bo subform"
+      ]
+    },
+    {
+      "name": "Bo subform",
+      "definition": "Forms/0030.txt",
+      "code": "VBA/0030.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper menu",
+      "definition": "Forms/0031.txt",
+      "code": "VBA/0031.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card",
+      "definition": "Forms/0032.txt",
+      "code": "VBA/0032.form.cls",
+      "subforms": [
+        "Form.Bookkeeper Project card paym",
+        "Form.Bookkeeper Project card supp",
+        "Form.Bookkeeper Project card bill",
+        "Form.Bookkeeper Project card conv",
+        "Form.Bookkeeper Project card out",
+        "Form.Bookkeeper Project card saf",
+        "Form.Bookkeeper Project card addexp"
+      ]
+    },
+    {
+      "name": "Bookkeeper Project card addexp",
+      "definition": "Forms/0033.txt",
+      "code": "VBA/0033.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card bill",
+      "definition": "Forms/0034.txt",
+      "code": "VBA/0034.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card conv",
+      "definition": "Forms/0035.txt",
+      "code": "VBA/0035.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card out",
+      "definition": "Forms/0036.txt",
+      "code": "VBA/0036.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card paym",
+      "definition": "Forms/0037.txt",
+      "code": "VBA/0037.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card saf",
+      "definition": "Forms/0038.txt",
+      "code": "VBA/0038.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Project card supp",
+      "definition": "Forms/0039.txt",
+      "code": "VBA/0039.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bookkeeper Projects",
+      "definition": "Forms/0040.txt",
+      "code": "VBA/0040.form.cls",
+      "subforms": [
+        "Form.Bookkeeper Projects subform"
+      ]
+    },
+    {
+      "name": "Bookkeeper Projects subform",
+      "definition": "Forms/0041.txt",
+      "code": "VBA/0041.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Bug Report",
+      "definition": "Forms/0042.txt",
+      "code": "VBA/0042.form.cls",
+      "subforms": [
+        "Form.Bug Report subform1",
+        "Form.Bug Report subform2"
+      ],
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Bug Report subform1",
+      "definition": "Forms/0043.txt",
+      "code": "VBA/0043.form.cls",
+      "subforms": [],
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Bug Report subform2",
+      "definition": "Forms/0044.txt",
+      "code": "VBA/0044.form.cls",
+      "subforms": [],
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Client Add City",
+      "definition": "Forms/0045.txt",
+      "code": "VBA/0045.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Add Country",
+      "definition": "Forms/0046.txt",
+      "code": "VBA/0046.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Add Region",
+      "definition": "Forms/0047.txt",
+      "code": "VBA/0047.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Add Street",
+      "definition": "Forms/0048.txt",
+      "code": "VBA/0048.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Address",
+      "definition": "Forms/0049.txt",
+      "code": "VBA/0049.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Contacts",
+      "definition": "Forms/0050.txt",
+      "code": "VBA/0050.form.cls",
+      "subforms": [
+        "Form.Client Contacts Facts",
+        "Form.Client Contscts Competitors",
+        "Form.Client Contscts Complements"
+      ]
+    },
+    {
+      "name": "Client Contacts Facts",
+      "definition": "Forms/0051.txt",
+      "code": "VBA/0051.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Contacts Interests",
+      "definition": "Forms/0052.txt",
+      "code": "VBA/0052.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Contacts List",
+      "definition": "Forms/0053.txt",
+      "code": "VBA/0053.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Contacts new",
+      "definition": "Forms/0054.txt",
+      "code": "VBA/0054.form.cls",
+      "subforms": [
+        "Form.Client Contacts Facts",
+        "Form.Client Contscts Competitors",
+        "Form.Client Contscts Complements",
+        "Form.Client Contacts List"
+      ]
+    },
+    {
+      "name": "Client Contacts Select Event",
+      "definition": "Forms/0055.txt",
+      "code": "VBA/0055.form.cls",
+      "subforms": [
+        "Form.Client Contacts Select Event subform"
+      ]
+    },
+    {
+      "name": "Client Contacts Select Event subform",
+      "definition": "Forms/0056.txt",
+      "code": "VBA/0056.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Contscts Competitors",
+      "definition": "Forms/0057.txt",
+      "code": "VBA/0057.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Contscts Complements",
+      "definition": "Forms/0058.txt",
+      "code": "VBA/0058.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client documents",
+      "definition": "Forms/0059.txt",
+      "code": "VBA/0059.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Client Editor",
+      "definition": "Forms/0060.txt",
+      "code": "VBA/0060.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Clients and Contacts Find",
+      "definition": "Forms/0061.txt",
+      "code": "VBA/0061.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Clients List",
+      "definition": "Forms/0062.txt",
+      "code": "VBA/0062.form.cls",
+      "subforms": [
+        "Form.Clients List subform"
+      ]
+    },
+    {
+      "name": "Clients List subform",
+      "definition": "Forms/0063.txt",
+      "code": "VBA/0063.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Competitors",
+      "definition": "Forms/0064.txt",
+      "code": "VBA/0064.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Competitors equipment",
+      "definition": "Forms/0065.txt",
+      "code": "VBA/0065.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Competitors equipment 3",
+      "definition": "Forms/0066.txt",
+      "code": "VBA/0066.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contacts Event Editor",
+      "definition": "Forms/0067.txt",
+      "code": "VBA/0067.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contacts Events",
+      "definition": "Forms/0068.txt",
+      "code": "VBA/0068.form.cls",
+      "subforms": [
+        "Form.Contacts Events subform"
+      ]
+    },
+    {
+      "name": "Contacts Events List",
+      "definition": "Forms/0069.txt",
+      "code": "VBA/0069.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contacts Events subform",
+      "definition": "Forms/0070.txt",
+      "code": "VBA/0070.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contacts List",
+      "definition": "Forms/0071.txt",
+      "code": "VBA/0071.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contract",
+      "definition": "Forms/0072.txt",
+      "code": "VBA/0072.form.cls",
+      "subforms": [
+        "Form.Contract_grpups",
+        "Form.Contract schet"
+      ]
+    },
+    {
+      "name": "Contract schet",
+      "definition": "Forms/0073.txt",
+      "code": "VBA/0073.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contract_details",
+      "definition": "Forms/0074.txt",
+      "code": "VBA/0074.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contract_grpups",
+      "definition": "Forms/0075.txt",
+      "code": "VBA/0075.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Contracts List",
+      "definition": "Forms/0076.txt",
+      "code": "VBA/0076.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "CSO Changed",
+      "definition": "Forms/0077.txt",
+      "code": "VBA/0077.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "CSO Editor",
+      "definition": "Forms/0078.txt",
+      "code": "VBA/0078.form.cls",
+      "subforms": [
+        "Form.CSO Changed",
+        "Form.CSO Recommend",
+        "Form.CSO Visits"
+      ]
+    },
+    {
+      "name": "CSO Recommend",
+      "definition": "Forms/0079.txt",
+      "code": "VBA/0079.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "CSO Visits",
+      "definition": "Forms/0080.txt",
+      "code": "VBA/0080.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Currency Rates",
+      "definition": "Forms/0081.txt",
+      "code": "VBA/0081.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Date select",
+      "definition": "Forms/0082.txt",
+      "code": "VBA/0082.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "DatePicker",
+      "definition": "Forms/0083.txt",
+      "code": "VBA/0083.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Delivery",
+      "definition": "Forms/0084.txt",
+      "code": "VBA/0084.form.cls",
+      "subforms": [
+        "Form.Delivery subform"
+      ]
+    },
+    {
+      "name": "Delivery bundles",
+      "definition": "Forms/0085.txt",
+      "code": "VBA/0085.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Delivery list",
+      "definition": "Forms/0086.txt",
+      "code": "VBA/0086.form.cls",
+      "subforms": [
+        "Form.delivery list subform",
+        "Form.delivery list details"
+      ]
+    },
+    {
+      "name": "Delivery list details",
+      "definition": "Forms/0087.txt",
+      "code": "VBA/0087.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Delivery list subform",
+      "definition": "Forms/0088.txt",
+      "code": "VBA/0088.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Delivery subform",
+      "definition": "Forms/0089.txt",
+      "code": "VBA/0089.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Dogovor",
+      "definition": "Forms/0090.txt",
+      "code": "VBA/0090.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Dogovor List",
+      "definition": "Forms/0091.txt",
+      "code": "VBA/0091.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Enter password",
+      "definition": "Forms/0092.txt",
+      "code": "VBA/0092.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Funnel",
+      "definition": "Forms/0093.txt",
+      "code": "VBA/0093.form.cls",
+      "subforms": [
+        "Form.Funnel subform"
+      ]
+    },
+    {
+      "name": "Funnel quarters",
+      "definition": "Forms/0094.txt",
+      "code": "VBA/0094.form.cls",
+      "subforms": [
+        "Form.Funnel quarters subform"
+      ]
+    },
+    {
+      "name": "Funnel quarters subform",
+      "definition": "Forms/0095.txt",
+      "code": "VBA/0095.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Funnel subform",
+      "definition": "Forms/0096.txt",
+      "code": "VBA/0096.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD",
+      "definition": "Forms/0097.txt",
+      "code": "VBA/0097.form.cls",
+      "subforms": [
+        "Form.GTD subform",
+        "Form.GTD invoices",
+        "Form.GTD requests"
+      ]
+    },
+    {
+      "name": "GTD complects",
+      "definition": "Forms/0098.txt",
+      "code": "VBA/0098.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD invoices",
+      "definition": "Forms/0099.txt",
+      "code": "VBA/0099.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD list",
+      "definition": "Forms/0100.txt",
+      "code": "VBA/0100.form.cls",
+      "subforms": [
+        "Form.GTD list subform",
+        "Form.GTD list invoices",
+        "Form.GTD list requests"
+      ]
+    },
+    {
+      "name": "GTD list invoices",
+      "definition": "Forms/0101.txt",
+      "code": "VBA/0101.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD list requests",
+      "definition": "Forms/0102.txt",
+      "code": "VBA/0102.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD list subform",
+      "definition": "Forms/0103.txt",
+      "code": "VBA/0103.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD new",
+      "definition": "Forms/0104.txt",
+      "code": "VBA/0104.form.cls",
+      "subforms": [
+        "Form.GTD new invoices",
+        "Form.GTD new requests"
+      ]
+    },
+    {
+      "name": "GTD new invoices",
+      "definition": "Forms/0105.txt",
+      "code": "VBA/0105.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD new requests",
+      "definition": "Forms/0106.txt",
+      "code": "VBA/0106.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD paym",
+      "definition": "Forms/0107.txt",
+      "code": "VBA/0107.form.cls",
+      "subforms": [
+        "Form.GTD paym subform"
+      ]
+    },
+    {
+      "name": "GTD paym details",
+      "definition": "Forms/0108.txt",
+      "code": "VBA/0108.form.cls",
+      "subforms": [
+        "Form.GTD paym details subform"
+      ]
+    },
+    {
+      "name": "GTD paym details subform",
+      "definition": "Forms/0109.txt",
+      "code": "VBA/0109.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD paym subform",
+      "definition": "Forms/0110.txt",
+      "code": "VBA/0110.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD paym2",
+      "definition": "Forms/0111.txt",
+      "code": "VBA/0111.form.cls",
+      "subforms": [
+        "Form.GTD paym subform"
+      ]
+    },
+    {
+      "name": "GTD requests",
+      "definition": "Forms/0112.txt",
+      "code": "VBA/0112.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "GTD subform",
+      "definition": "Forms/0113.txt",
+      "code": "VBA/0113.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Hotels",
+      "definition": "Forms/0114.txt",
+      "code": "VBA/0114.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Input date",
+      "definition": "Forms/0115.txt",
+      "code": "VBA/0115.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Input form",
+      "definition": "Forms/0116.txt",
+      "code": "VBA/0116.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Install base Editor",
+      "definition": "Forms/0117.txt",
+      "code": "VBA/0117.form.cls",
+      "subforms": [
+        "Form.Installed List Products"
+      ]
+    },
+    {
+      "name": "Install Base find",
+      "definition": "Forms/0118.txt",
+      "code": "VBA/0118.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Installed List",
+      "definition": "Forms/0119.txt",
+      "code": "VBA/0119.form.cls",
+      "subforms": [
+        "Form.Installed List Subform"
+      ]
+    },
+    {
+      "name": "Installed List Products",
+      "definition": "Forms/0120.txt",
+      "code": "VBA/0120.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Installed List Subform",
+      "definition": "Forms/0121.txt",
+      "code": "VBA/0121.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Installed Select Eq Type",
+      "definition": "Forms/0122.txt",
+      "code": "VBA/0122.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Installrd List EditEqTypes",
+      "definition": "Forms/0123.txt",
+      "code": "VBA/0123.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Invoice",
+      "definition": "Forms/0124.txt",
+      "code": "VBA/0124.form.cls",
+      "subforms": [
+        "Form.Invoice bundles",
+        "Form.Invoice subform"
+      ]
+    },
+    {
+      "name": "Invoice bundles",
+      "definition": "Forms/0125.txt",
+      "code": "VBA/0125.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Invoice list",
+      "definition": "Forms/0126.txt",
+      "code": "VBA/0126.form.cls",
+      "subforms": [
+        "Form.Invoice list subform",
+        "Form.Invoice list details"
+      ]
+    },
+    {
+      "name": "Invoice list details",
+      "definition": "Forms/0127.txt",
+      "code": "VBA/0127.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Invoice list subform",
+      "definition": "Forms/0128.txt",
+      "code": "VBA/0128.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Invoice subform",
+      "definition": "Forms/0129.txt",
+      "code": "VBA/0129.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "ISO docs",
+      "definition": "Forms/0130.txt",
+      "code": "VBA/0130.form.cls",
+      "subforms": [
+        "Form.ISO docs list"
+      ]
+    },
+    {
+      "name": "ISO docs list",
+      "definition": "Forms/0131.txt",
+      "code": "VBA/0131.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "ISO docs list old",
+      "definition": "Forms/0132.txt",
+      "code": "VBA/0132.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "ISO Editor",
+      "definition": "Forms/0133.txt",
+      "code": "VBA/0133.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "ISO Folders",
+      "definition": "Forms/0134.txt",
+      "code": "VBA/0134.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Log book",
+      "definition": "Forms/0135.txt",
+      "code": "VBA/0135.form.cls",
+      "subforms": [
+        "Form.Log Book Subform"
+      ]
+    },
+    {
+      "name": "Log Book Subform",
+      "definition": "Forms/0136.txt",
+      "code": "VBA/0136.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Login Form",
+      "definition": "Forms/0137.txt",
+      "code": "VBA/0137.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Main menu",
+      "definition": "Forms/0138.txt",
+      "code": "VBA/0138.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Msgbox",
+      "definition": "Forms/0139.txt",
+      "code": "VBA/0139.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer Find product",
+      "definition": "Forms/0140.txt",
+      "code": "VBA/0140.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer Import",
+      "definition": "Forms/0141.txt",
+      "code": "VBA/0141.form.cls",
+      "subforms": [
+        "Form.Offer Imrort details"
+      ]
+    },
+    {
+      "name": "Offer Import All",
+      "definition": "Forms/0142.txt",
+      "code": "VBA/0142.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer Import All pattern",
+      "definition": "Forms/0143.txt",
+      "code": "VBA/0143.form.cls",
+      "subforms": [
+        "Form.Offer Import All patterns"
+      ]
+    },
+    {
+      "name": "Offer Import All patterns",
+      "definition": "Forms/0144.txt",
+      "code": "VBA/0144.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer Imrort details",
+      "definition": "Forms/0145.txt",
+      "code": "VBA/0145.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_CIP",
+      "definition": "Forms/0146.txt",
+      "code": "VBA/0146.form.cls",
+      "subforms": [
+        "Form.Offer_CIP_groгps",
+        "Form.Offer_CIP_SR_Add",
+        "Form.DatePicker"
+      ]
+    },
+    {
+      "name": "Offer_CIP_groгps",
+      "definition": "Forms/0147.txt",
+      "code": "VBA/0147.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_CIP_SR",
+      "definition": "Forms/0148.txt",
+      "code": "VBA/0148.form.cls",
+      "subforms": [
+        "Form.Offer_CIP_SR_SAF"
+      ]
+    },
+    {
+      "name": "Offer_CIP_SR_Add",
+      "definition": "Forms/0149.txt",
+      "code": "VBA/0149.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_CIP_SR_SAF",
+      "definition": "Forms/0150.txt",
+      "code": "VBA/0150.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_CIP_subform",
+      "definition": "Forms/0151.txt",
+      "code": "VBA/0151.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP",
+      "definition": "Forms/0152.txt",
+      "code": "VBA/0152.form.cls",
+      "subforms": [
+        "Form.Offer_DDP_grpups",
+        "Form.Offer_DDP2 complaints",
+        "Form.Offer_DDP_SR_Add",
+        "Form.DatePicker"
+      ]
+    },
+    {
+      "name": "Offer_DDP_cont",
+      "definition": "Forms/0153.txt",
+      "code": "VBA/0153.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP_grpups",
+      "definition": "Forms/0154.txt",
+      "code": "VBA/0154.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP_grpups3",
+      "definition": "Forms/0155.txt",
+      "code": "VBA/0155.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP_SR",
+      "definition": "Forms/0156.txt",
+      "code": "VBA/0156.form.cls",
+      "subforms": [
+        "Form.Offer_DDP_SR_SAF"
+      ]
+    },
+    {
+      "name": "Offer_DDP_SR_Add",
+      "definition": "Forms/0157.txt",
+      "code": "VBA/0157.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP_SR_SAF",
+      "definition": "Forms/0158.txt",
+      "code": "VBA/0158.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP_subform",
+      "definition": "Forms/0159.txt",
+      "code": "VBA/0159.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP_taxes",
+      "definition": "Forms/0160.txt",
+      "code": "VBA/0160.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP2",
+      "definition": "Forms/0161.txt",
+      "code": "VBA/0161.form.cls",
+      "subforms": [
+        "Form.Offer_DDP2_grpups",
+        "Form.Offer_DDP2 complaints",
+        "Form.Offer_DDP2_SR_Add",
+        "Form.DatePicker"
+      ]
+    },
+    {
+      "name": "Offer_DDP2 complaints",
+      "definition": "Forms/0162.txt",
+      "code": "VBA/0162.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP2_grpups",
+      "definition": "Forms/0163.txt",
+      "code": "VBA/0163.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP2_SR",
+      "definition": "Forms/0164.txt",
+      "code": "VBA/0164.form.cls",
+      "subforms": [
+        "Form.Offer_DDP2_SR_SAF"
+      ]
+    },
+    {
+      "name": "Offer_DDP2_SR_Add",
+      "definition": "Forms/0165.txt",
+      "code": "VBA/0165.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP2_SR_SAF",
+      "definition": "Forms/0166.txt",
+      "code": "VBA/0166.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP2_subform",
+      "definition": "Forms/0167.txt",
+      "code": "VBA/0167.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP3",
+      "definition": "Forms/0168.txt",
+      "code": "VBA/0168.form.cls",
+      "subforms": [
+        "Form.Offer_DDP3_grpups",
+        "Form.Offer_DDP2 complaints",
+        "Form.Offer_DDP2_SR_Add",
+        "Form.DatePicker"
+      ]
+    },
+    {
+      "name": "Offer_DDP3_grpups",
+      "definition": "Forms/0169.txt",
+      "code": "VBA/0169.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Offer_DDP3_subform",
+      "definition": "Forms/0170.txt",
+      "code": "VBA/0170.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "pl_groups",
+      "definition": "Forms/0171.txt",
+      "code": "VBA/0171.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Po",
+      "definition": "Forms/0172.txt",
+      "code": "VBA/0172.form.cls",
+      "subforms": [
+        "Form.PO subform"
+      ]
+    },
+    {
+      "name": "PO contracts",
+      "definition": "Forms/0173.txt",
+      "code": "VBA/0173.form.cls",
+      "subforms": [
+        "Form.PO contracts subform",
+        "Form.Po contracts orders",
+        "Form.PO contracts conditions",
+        "Form.PO contracts docs"
+      ]
+    },
+    {
+      "name": "PO contracts conditions",
+      "definition": "Forms/0174.txt",
+      "code": "VBA/0174.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "PO contracts DataPicker",
+      "definition": "Forms/0175.txt",
+      "code": "VBA/0175.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "PO contracts docs",
+      "definition": "Forms/0176.txt",
+      "code": "VBA/0176.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Po contracts orders",
+      "definition": "Forms/0177.txt",
+      "code": "VBA/0177.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Po contracts subform",
+      "definition": "Forms/0178.txt",
+      "code": "VBA/0178.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Po list",
+      "definition": "Forms/0179.txt",
+      "code": "VBA/0179.form.cls",
+      "subforms": [
+        "Form.Po list subform",
+        "Form.po list requests"
+      ]
+    },
+    {
+      "name": "po list requests",
+      "definition": "Forms/0180.txt",
+      "code": "VBA/0180.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Po list subform",
+      "definition": "Forms/0181.txt",
+      "code": "VBA/0181.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "PO menu",
+      "definition": "Forms/0182.txt",
+      "code": "VBA/0182.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "po requests",
+      "definition": "Forms/0183.txt",
+      "code": "VBA/0183.form.cls",
+      "subforms": [
+        "Form.po requests sub2",
+        "Form.po requests sub3",
+        "Form.po requests sub1"
+      ]
+    },
+    {
+      "name": "po requests sub1",
+      "definition": "Forms/0184.txt",
+      "code": "VBA/0184.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "po requests sub2",
+      "definition": "Forms/0185.txt",
+      "code": "VBA/0185.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "po requests sub3",
+      "definition": "Forms/0186.txt",
+      "code": "VBA/0186.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Po subform",
+      "definition": "Forms/0187.txt",
+      "code": "VBA/0187.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "price editor Bundle",
+      "definition": "Forms/0188.txt",
+      "code": "VBA/0188.form.cls",
+      "subforms": [
+        "Form.price editor bundle subform",
+        "Form.Wait please"
+      ]
+    },
+    {
+      "name": "price editor bundle subform",
+      "definition": "Forms/0189.txt",
+      "code": "VBA/0189.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "price editor DDP",
+      "definition": "Forms/0190.txt",
+      "code": "VBA/0190.form.cls",
+      "subforms": [
+        "Form.Wait please"
+      ]
+    },
+    {
+      "name": "price editor NET",
+      "definition": "Forms/0191.txt",
+      "code": "VBA/0191.form.cls",
+      "subforms": [
+        "Form.Wait please"
+      ]
+    },
+    {
+      "name": "price editor select",
+      "definition": "Forms/0192.txt",
+      "code": "VBA/0192.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Price import",
+      "definition": "Forms/0193.txt",
+      "code": "VBA/0193.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Price list",
+      "definition": "Forms/0194.txt",
+      "code": "VBA/0194.form.cls",
+      "subforms": [
+        "Form.price list subform"
+      ]
+    },
+    {
+      "name": "Price list control",
+      "definition": "Forms/0195.txt",
+      "code": "VBA/0195.form.cls",
+      "subforms": [
+        "Form.price list control subform"
+      ]
+    },
+    {
+      "name": "price list control subform",
+      "definition": "Forms/0196.txt",
+      "code": "VBA/0196.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "price list subform",
+      "definition": "Forms/0197.txt",
+      "code": "VBA/0197.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Product hist",
+      "definition": "Forms/0198.txt",
+      "code": "VBA/0198.form.cls",
+      "subforms": [
+        "Form.Product hist subform",
+        "Form.Wait please"
+      ]
+    },
+    {
+      "name": "Product hist subform",
+      "definition": "Forms/0199.txt",
+      "code": "VBA/0199.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Product hist2",
+      "definition": "Forms/0200.txt",
+      "code": "VBA/0200.form.cls",
+      "subforms": [
+        "Form.Product hist2 subform"
+      ]
+    },
+    {
+      "name": "Product hist2 subform",
+      "definition": "Forms/0201.txt",
+      "code": "VBA/0201.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project check",
+      "definition": "Forms/0202.txt",
+      "code": "VBA/0202.form.cls",
+      "subforms": [
+        "Form.Project check subform"
+      ]
+    },
+    {
+      "name": "Project check subform",
+      "definition": "Forms/0203.txt",
+      "code": "VBA/0203.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project check subform2",
+      "definition": "Forms/0204.txt",
+      "code": "VBA/0204.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project check2",
+      "definition": "Forms/0205.txt",
+      "code": "VBA/0205.form.cls",
+      "subforms": [
+        "Form.Project check subform"
+      ]
+    },
+    {
+      "name": "Project competitors",
+      "definition": "Forms/0206.txt",
+      "code": "VBA/0206.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project details",
+      "definition": "Forms/0207.txt",
+      "code": "VBA/0207.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project Editor",
+      "definition": "Forms/0208.txt",
+      "code": "VBA/0208.form.cls",
+      "subforms": [
+        "Form.Project Details",
+        "Form.Project editor QList"
+      ]
+    },
+    {
+      "name": "Project editor QList",
+      "definition": "Forms/0209.txt",
+      "code": "VBA/0209.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project List",
+      "definition": "Forms/0210.txt",
+      "code": "VBA/0210.form.cls",
+      "subforms": [
+        "Form.Projects list subform"
+      ]
+    },
+    {
+      "name": "Project SAF",
+      "definition": "Forms/0211.txt",
+      "code": "VBA/0211.form.cls",
+      "subforms": [
+        "Form.Project SAF_Add"
+      ]
+    },
+    {
+      "name": "Project SAF_Add",
+      "definition": "Forms/0212.txt",
+      "code": "VBA/0212.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project Shark IDs",
+      "definition": "Forms/0213.txt",
+      "code": "VBA/0213.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Project SR",
+      "definition": "Forms/0214.txt",
+      "code": "VBA/0214.form.cls",
+      "subforms": [
+        "Form.Project SAF"
+      ]
+    },
+    {
+      "name": "Projects list subform",
+      "definition": "Forms/0215.txt",
+      "code": "VBA/0215.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Projects market codes",
+      "definition": "Forms/0216.txt",
+      "code": "VBA/0216.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Projects market codes 2020",
+      "definition": "Forms/0217.txt",
+      "code": "VBA/0217.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Projects Menu",
+      "definition": "Forms/0218.txt",
+      "code": "VBA/0218.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Request",
+      "definition": "Forms/0219.txt",
+      "code": "VBA/0219.form.cls",
+      "subforms": [
+        "Form.Request subform",
+        "Form.Request eq"
+      ]
+    },
+    {
+      "name": "Request add to invoice",
+      "definition": "Forms/0220.txt",
+      "code": "VBA/0220.form.cls",
+      "subforms": [
+        "Form.Request add to invoice subform2",
+        "Form.Request add to invoice subform"
+      ]
+    },
+    {
+      "name": "Request add to invoice subform",
+      "definition": "Forms/0221.txt",
+      "code": "VBA/0221.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Request add to invoice subform2",
+      "definition": "Forms/0222.txt",
+      "code": "VBA/0222.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Request eq",
+      "definition": "Forms/0223.txt",
+      "code": null,
+      "subforms": []
+    },
+    {
+      "name": "Request list",
+      "definition": "Forms/0224.txt",
+      "code": "VBA/0224.form.cls",
+      "subforms": [
+        "Form.Request list subform",
+        "Form.Request PO List"
+      ]
+    },
+    {
+      "name": "Request list subform",
+      "definition": "Forms/0225.txt",
+      "code": "VBA/0225.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Request PO List",
+      "definition": "Forms/0226.txt",
+      "code": "VBA/0226.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Request subform",
+      "definition": "Forms/0227.txt",
+      "code": "VBA/0227.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Call Editor",
+      "definition": "Forms/0228.txt",
+      "code": "VBA/0228.form.cls",
+      "subforms": [
+        "Form.Serv Call Events"
+      ]
+    },
+    {
+      "name": "Serv Call events",
+      "definition": "Forms/0229.txt",
+      "code": "VBA/0229.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Call Find Eq",
+      "definition": "Forms/0230.txt",
+      "code": "VBA/0230.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Calls",
+      "definition": "Forms/0231.txt",
+      "code": "VBA/0231.form.cls",
+      "subforms": [
+        "Form.Serv Calls List"
+      ]
+    },
+    {
+      "name": "Serv Calls Find",
+      "definition": "Forms/0232.txt",
+      "code": "VBA/0232.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Calls List",
+      "definition": "Forms/0233.txt",
+      "code": "VBA/0233.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Editor",
+      "definition": "Forms/0234.txt",
+      "code": "VBA/0234.form.cls",
+      "subforms": [
+        "Form.Serv Editor Products"
+      ]
+    },
+    {
+      "name": "Serv Editor Products",
+      "definition": "Forms/0235.txt",
+      "code": "VBA/0235.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv find",
+      "definition": "Forms/0236.txt",
+      "code": "VBA/0236.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv History",
+      "definition": "Forms/0237.txt",
+      "code": "VBA/0237.form.cls",
+      "subforms": [
+        "Form.Serv History Subform"
+      ]
+    },
+    {
+      "name": "Serv History Subform",
+      "definition": "Forms/0238.txt",
+      "code": "VBA/0238.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv List",
+      "definition": "Forms/0239.txt",
+      "code": "VBA/0239.form.cls",
+      "subforms": [
+        "Form.Serv List Subform"
+      ]
+    },
+    {
+      "name": "Serv List EditEqTypes",
+      "definition": "Forms/0240.txt",
+      "code": "VBA/0240.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv List Subform",
+      "definition": "Forms/0241.txt",
+      "code": "VBA/0241.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Select Eq Type",
+      "definition": "Forms/0242.txt",
+      "code": "VBA/0242.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Serv Users History",
+      "definition": "Forms/0243.txt",
+      "code": "VBA/0243.form.cls",
+      "subforms": [
+        "Form.Serv Users History subform"
+      ]
+    },
+    {
+      "name": "Serv Users History subform",
+      "definition": "Forms/0244.txt",
+      "code": "VBA/0244.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "signatures",
+      "definition": "Forms/0245.txt",
+      "code": null,
+      "subforms": []
+    },
+    {
+      "name": "Sold equipment",
+      "definition": "Forms/0246.txt",
+      "code": "VBA/0246.form.cls",
+      "subforms": [
+        "Form.Sold equipment subform"
+      ]
+    },
+    {
+      "name": "Sold equipment subform",
+      "definition": "Forms/0247.txt",
+      "code": "VBA/0247.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec",
+      "definition": "Forms/0248.txt",
+      "code": "VBA/0248.form.cls",
+      "subforms": [
+        "Form.Spec bundles",
+        "Form.Spec groups",
+        "Form.Spec subform",
+        "Form.Spec groups",
+        "Form.Spec subform",
+        "Form.Spec invoices"
+      ]
+    },
+    {
+      "name": "Spec bundles",
+      "definition": "Forms/0249.txt",
+      "code": "VBA/0249.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec groups",
+      "definition": "Forms/0250.txt",
+      "code": "VBA/0250.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec invoices",
+      "definition": "Forms/0251.txt",
+      "code": "VBA/0251.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec list",
+      "definition": "Forms/0252.txt",
+      "code": "VBA/0252.form.cls",
+      "subforms": [
+        "Form.Spec list subform",
+        "Form.Spec list requests",
+        "Form.Spec list orders"
+      ]
+    },
+    {
+      "name": "Spec list orders",
+      "definition": "Forms/0253.txt",
+      "code": "VBA/0253.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec list requests",
+      "definition": "Forms/0254.txt",
+      "code": "VBA/0254.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec list subform",
+      "definition": "Forms/0255.txt",
+      "code": "VBA/0255.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec subform",
+      "definition": "Forms/0256.txt",
+      "code": "VBA/0256.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Spec subform magic",
+      "definition": "Forms/0257.txt",
+      "code": "VBA/0257.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Subscribe editor",
+      "definition": "Forms/0258.txt",
+      "code": "VBA/0258.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Subscribe list",
+      "definition": "Forms/0259.txt",
+      "code": "VBA/0259.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Subscriptions",
+      "definition": "Forms/0260.txt",
+      "code": "VBA/0260.form.cls",
+      "subforms": [
+        "Form.Subscribe list"
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "definition": "Forms/0261.txt",
+      "code": "VBA/0261.form.cls",
+      "subforms": [
+        "Form.Suppliers Editor"
+      ]
+    },
+    {
+      "name": "Suppliers Editor",
+      "definition": "Forms/0262.txt",
+      "code": "VBA/0262.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Suppliers paym",
+      "definition": "Forms/0263.txt",
+      "code": "VBA/0263.form.cls",
+      "subforms": [
+        "Form.Suppliers paym subform"
+      ]
+    },
+    {
+      "name": "Suppliers paym editor",
+      "definition": "Forms/0264.txt",
+      "code": "VBA/0264.form.cls",
+      "subforms": [
+        "Form.Suppliers paym editor sub1",
+        "Form.Suppliers paym editor sub2",
+        "Form.Suppliers paym gtd"
+      ]
+    },
+    {
+      "name": "Suppliers paym editor sub1",
+      "definition": "Forms/0265.txt",
+      "code": "VBA/0265.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Suppliers paym editor sub2",
+      "definition": "Forms/0266.txt",
+      "code": "VBA/0266.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Suppliers paym gtd",
+      "definition": "Forms/0267.txt",
+      "code": "VBA/0267.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Suppliers paym sel inv",
+      "definition": "Forms/0268.txt",
+      "code": "VBA/0268.form.cls",
+      "subforms": [
+        "Form.Suppliers paym sel inv sub"
+      ]
+    },
+    {
+      "name": "Suppliers paym sel inv sub",
+      "definition": "Forms/0269.txt",
+      "code": "VBA/0269.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Suppliers paym sel spec",
+      "definition": "Forms/0270.txt",
+      "code": "VBA/0270.form.cls",
+      "subforms": [
+        "Form.Suppliers paym sel spec sub"
+      ]
+    },
+    {
+      "name": "Suppliers paym sel spec sub",
+      "definition": "Forms/0271.txt",
+      "code": "VBA/0271.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Suppliers paym subform",
+      "definition": "Forms/0272.txt",
+      "code": "VBA/0272.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Tax codes",
+      "definition": "Forms/0273.txt",
+      "code": "VBA/0273.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Trip Editor",
+      "definition": "Forms/0274.txt",
+      "code": "VBA/0274.form.cls",
+      "subforms": [
+        "Form.Trip Editor Contacts",
+        "Form.Trip Editor Docs",
+        "Form.Trip Editor Contacts",
+        "Form.Trip Editor Docs",
+        "Form.Trip Editor Contacts",
+        "Form.Trip Editor Docs",
+        "Form.Trip Hotels"
+      ]
+    },
+    {
+      "name": "Trip Editor Contacts",
+      "definition": "Forms/0275.txt",
+      "code": "VBA/0275.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Trip Editor Docs",
+      "definition": "Forms/0276.txt",
+      "code": "VBA/0276.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Trip Employee",
+      "definition": "Forms/0277.txt",
+      "code": "VBA/0277.form.cls",
+      "subforms": [
+        "Form.Trip Employee list"
+      ]
+    },
+    {
+      "name": "Trip Employee list",
+      "definition": "Forms/0278.txt",
+      "code": "VBA/0278.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Trip Hotels",
+      "definition": "Forms/0279.txt",
+      "code": "VBA/0279.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "trip_grafik",
+      "definition": "Forms/0280.txt",
+      "code": "VBA/0280.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Trips",
+      "definition": "Forms/0281.txt",
+      "code": "VBA/0281.form.cls",
+      "subforms": [
+        "Form.Trips List"
+      ]
+    },
+    {
+      "name": "Trips Find",
+      "definition": "Forms/0282.txt",
+      "code": "VBA/0282.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Trips List",
+      "definition": "Forms/0283.txt",
+      "code": "VBA/0283.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Units",
+      "definition": "Forms/0284.txt",
+      "code": "VBA/0284.form.cls",
+      "subforms": [
+        "Form.Units editor"
+      ]
+    },
+    {
+      "name": "Units editor",
+      "definition": "Forms/0285.txt",
+      "code": "VBA/0285.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Users Editor",
+      "definition": "Forms/0286.txt",
+      "code": "VBA/0286.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Users List",
+      "definition": "Forms/0287.txt",
+      "code": "VBA/0287.form.cls",
+      "subforms": [
+        "Form.Users Editor"
+      ]
+    },
+    {
+      "name": "Users password",
+      "definition": "Forms/0288.txt",
+      "code": "VBA/0288.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Users Rights",
+      "definition": "Forms/0289.txt",
+      "code": "VBA/0289.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Users Rights Add",
+      "definition": "Forms/0290.txt",
+      "code": "VBA/0290.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Wait please",
+      "definition": "Forms/0291.txt",
+      "code": "VBA/0291.form.cls",
+      "subforms": []
+    },
+    {
+      "name": "Wait please lonely",
+      "definition": "Forms/0292.txt",
+      "code": "VBA/0292.form.cls",
+      "subforms": []
+    }
+  ],
+  "modules": [
+    {
+      "name": "Сумма прописью",
+      "definition": "VBA/0001.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "basRegistry",
+      "definition": "VBA/0002.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "basReportStringLast",
+      "definition": "VBA/0003.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Check_Attach_Table",
+      "definition": "VBA/0004.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Clients",
+      "definition": "VBA/0005.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Clipboard",
+      "definition": "VBA/0006.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "CloseButton",
+      "definition": "VBA/0007.cls",
+      "kind": "class"
+    },
+    {
+      "name": "Contacts",
+      "definition": "VBA/0008.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Contracts",
+      "definition": "VBA/0009.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "DialogsFiles",
+      "definition": "VBA/0010.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Events",
+      "definition": "VBA/0011.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Ext FunctionLibacc++",
+      "definition": "VBA/0012.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "FileHandler",
+      "definition": "VBA/0013.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "FormsLibrary",
+      "definition": "VBA/0014.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "FormTransrorm",
+      "definition": "VBA/0015.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Global_Var",
+      "definition": "VBA/0016.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "iAcc",
+      "definition": "VBA/0017.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iAddress",
+      "definition": "VBA/0018.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iAlarm",
+      "definition": "VBA/0019.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iClient",
+      "definition": "VBA/0020.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iCn",
+      "definition": "VBA/0021.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iCompany",
+      "definition": "VBA/0022.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iCompany_acc",
+      "definition": "VBA/0023.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iContact",
+      "definition": "VBA/0024.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iCurrency",
+      "definition": "VBA/0025.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iEntry",
+      "definition": "VBA/0026.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iFormat",
+      "definition": "VBA/0027.cls",
+      "kind": "class"
+    },
+    {
+      "name": "ImportPrice",
+      "definition": "VBA/0028.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "InstalldBase",
+      "definition": "VBA/0029.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Invoices",
+      "definition": "VBA/0030.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "iParam",
+      "definition": "VBA/0031.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iProduct",
+      "definition": "VBA/0032.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iRate",
+      "definition": "VBA/0033.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iSupplier",
+      "definition": "VBA/0034.cls",
+      "kind": "class"
+    },
+    {
+      "name": "iUser",
+      "definition": "VBA/0035.cls",
+      "kind": "class"
+    },
+    {
+      "name": "Offers",
+      "definition": "VBA/0036.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Po",
+      "definition": "VBA/0037.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Print Report",
+      "definition": "VBA/0038.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Product",
+      "definition": "VBA/0039.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "ServBase",
+      "definition": "VBA/0040.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "SQL_tools",
+      "definition": "VBA/0041.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "Stock_remains",
+      "definition": "VBA/0042.bas",
+      "kind": "standard",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Stock_reserves",
+      "definition": "VBA/0043.bas",
+      "kind": "standard",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Stock_user_funcs",
+      "definition": "VBA/0044.bas",
+      "kind": "standard",
+      "excludedFromAnalysis": true
+    },
+    {
+      "name": "Units",
+      "definition": "VBA/0045.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "UserLib",
+      "definition": "VBA/0046.bas",
+      "kind": "standard"
+    },
+    {
+      "name": "WindowsAPI",
+      "definition": "VBA/0047.bas",
+      "kind": "standard"
+    }
+  ],
+  "references": [
+    {
+      "broken": false,
+      "name": "VBA",
+      "guid": "{000204EF-0000-0000-C000-000000000046}",
+      "major": 4,
+      "minor": 2
+    },
+    {
+      "broken": false,
+      "name": "Access",
+      "guid": "{4AFFC9A0-5F99-101B-AF4E-00AA003F0F07}",
+      "major": 9,
+      "minor": 0
+    },
+    {
+      "broken": false,
+      "name": "stdole",
+      "guid": "{00020430-0000-0000-C000-000000000046}",
+      "major": 2,
+      "minor": 0
+    },
+    {
+      "broken": true
+    },
+    {
+      "broken": false,
+      "name": "ADODB",
+      "guid": "{00000205-0000-0010-8000-00AA006D2EA4}",
+      "major": 2,
+      "minor": 5
+    },
+    {
+      "broken": false,
+      "name": "Excel",
+      "guid": "{00020813-0000-0000-C000-000000000046}",
+      "major": 1,
+      "minor": 9
+    },
+    {
+      "broken": false,
+      "name": "Word",
+      "guid": "{00020905-0000-0000-C000-000000000046}",
+      "major": 8,
+      "minor": 7
+    },
+    {
+      "broken": true
+    },
+    {
+      "broken": false,
+      "name": "MSComctlLib",
+      "guid": "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}",
+      "major": 2,
+      "minor": 2
+    },
+    {
+      "broken": false,
+      "name": "Scripting",
+      "guid": "{420B2830-E718-11CF-893D-00A0C9054228}",
+      "major": 1,
+      "minor": 0
+    }
+  ],
+  "failures": [],
+  "schemaDump": {
+    "file": "albase_schema.backup",
+    "matchedOdbcObjects": 190,
+    "unmatchedOdbcObjects": 3
+  },
+  "analysisExclusions": {
+    "NumberedQueries": 25,
+    "PublicTables": 3,
+    "StockModules": 3,
+    "BugReportForms": 3,
+    "BugReportQueries": 10
+  }
+}

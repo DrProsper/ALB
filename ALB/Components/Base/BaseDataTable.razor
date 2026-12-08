@@ -1,0 +1,96 @@
+﻿@typeparam TItem
+
+<MudPaper MaxWidth="@MaxWidth">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <MudStack Row>
+            <MudText Align="Align.Left" Typo="Typo.h5">
+                @Title
+            </MudText>
+            @if (!HideCloseButton)
+            {
+                <ButtonX />
+            }
+        </MudStack>
+    }
+
+    <MudTable T="TItem" ServerData="ServerData" @ref="MudTableRef"
+              FixedHeader Striped Dense ReadOnly Hover
+              Breakpoint="Breakpoint.Sm"
+              Height="@MaxHeight" Elevation="@Elevation"
+              Loading="@Loading"
+              LoadingProgressColor="Color.Info"
+              SelectedItem="@SelectedRow"
+              SelectedItemChanged="@SelectedItemChanged"
+              RowClassFunc="RowClassFunc"
+              OnRowClick="RowClick"
+              HeaderContent="@HeaderContent"
+              RowTemplate="RowTemplate">
+        <ToolBarContent>
+            <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.Center">
+                @if (ShowButtons)
+                {
+                    <MudTooltip Text="@MainResources.New">
+                        <MudIconButton Class="b-new" Size="Size.Small"
+                                       Icon="@Icons.Material.Filled.AddCircle"
+                                       Title="@MainResources.Add"
+                                       OnClick="@AddRow" />
+                    </MudTooltip>
+                    <MudTooltip Text="@MainResources.Edit">
+                        <MudIconButton Class="b-main" Size="Size.Small"
+                                       Icon="@Icons.Material.Filled.EditNote"
+                                       Disabled="@(SelectedRow is null)"
+                                       Title="@MainResources.Edit"
+                                       OnClick="@EditRow" />
+                    </MudTooltip>
+                    <MudTooltip Text="@MainResources.Delete">
+                        <MudIconButton Class="b-delete" Size="Size.Small"
+                                       Icon="@Icons.Material.Filled.Delete"
+                                       Disabled="@(SelectedRow is null)"
+                                       Title="@MainResources.Delete"
+                                       OnClick="@DeleteRow" />
+                    </MudTooltip>
+                }
+                @ButtonRowAddTemplate
+                <MudSpacer />
+            </MudStack>
+            <MudTextField T="string" Value="@ListOptions.SearchString"
+                          ValueChanged="@SearchChanged" FullWidth
+                          Placeholder="Search"
+                          Variant="Variant.Filled"
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"
+                          Clearable
+                          IconSize="Size.Medium"
+                          Class="field-compact">
+            </MudTextField>
+        </ToolBarContent>
+        <LoadingContent><Loading /></LoadingContent>
+        <NoRecordsContent><MudIcon Icon="@Icons.Material.Filled.HourglassEmpty" /></NoRecordsContent>
+        @*<PagerContent>
+            <MudPagination Style="align-content: center"
+                           Count="@PagesCount" Selected="@ListOptions.PageIndex"
+                           BoundaryCount="1" ShowFirstButton="true" ShowLastButton="true"
+                           Size="Size.Small" MiddleCount="1"
+                           SelectedChanged="PageChanged" />
+        </PagerContent>*@
+    </MudTable>
+</MudPaper>
+
+<style>
+    .selected {
+        background-color: @SelectedBgColor !important;
+    }
+
+        .selected > td {
+            color: @SelectedTextColor !important;
+        }
+
+            .selected > td .mud-input {
+                color: @SelectedTextColor !important;
+            }
+
+    .blured {
+        backdrop-filter: blur(10px);
+    }
+</style>

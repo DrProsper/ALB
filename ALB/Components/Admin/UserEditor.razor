@@ -1,0 +1,77 @@
+﻿<CascadingValue Value="@(this)" IsFixed="true">
+    <MudDialog>
+        <TitleContent>
+            User editor
+        </TitleContent>
+        <DialogContent>
+            <EditForm Model="@Input">
+                <DataAnnotationsValidator  />
+                <ValidationSummary>
+                    <ErrorBoundary>@Message</ErrorBoundary>
+                </ValidationSummary>
+                <MudContainer Style="max-height: 800px; overflow-y: scroll">
+                    <MudStack Row>
+                        <MudItem xs="6" sm="12">
+                            <MudStack Row AlignItems="AlignItems.Start">
+                                <MudItem xs="6">
+                                    <MudTextField Label="@MainResources.UserName"
+                                                  Variant="Variant.Filled" Margin="Margin.Dense"
+                                                  @bind-Value="@Input.UserName"
+                                                  For="() => Input.UserName" />
+                                </MudItem>
+                                <MudItem xs="6">
+                                    <MudTextField Label="@MainResources.Email"
+                                                  Variant="Variant.Filled" Margin="Margin.Dense"
+                                                  @bind-Value="@Input.Email"
+                                                  For="() => Input.Email" />
+                                </MudItem>
+                            </MudStack>
+                            <MudItem xs="6">
+                                <MudTextField Label="@MainResources.Password"
+                                              Variant="Variant.Filled" Margin="Margin.Dense"
+                                              InputType="InputType.Password"
+                                              @bind-Value="@Input.Password"
+                                              For="() => Input.Password" />
+                            </MudItem>
+                        </MudItem>
+                    </MudStack>
+                    <MudStack Row>
+                        <MudItem xs="12">
+                            <MudList T="string" @bind-SelectedValues="@SelectedRoles"
+                                     SelectionMode="SelectionMode.MultiSelection"
+                                     CheckBoxColor="Color.Primary">
+                                <MudListSubheader>
+                                    Select roles:
+                                </MudListSubheader>
+                                @foreach (var role in RolesList)
+                                {
+                                    <MudListItem Text="@role" Value="@role" />
+                                }
+                            </MudList>
+                        </MudItem>
+                    </MudStack>
+                </MudContainer>
+            </EditForm>
+        </DialogContent>
+        <DialogActions>
+            <MudStack Row>
+                <MudButton Color="@Color.Primary" Variant="Variant.Filled"
+                           OnClick="@SaveDataClickAsync">
+                    @MainResources.Save
+                </MudButton>
+                <MudButton Color="@Color.Secondary" Variant="Variant.Filled"
+                           OnClick="@ChangePassword">
+                    @MainResources.Change @MainResources.Password
+                </MudButton>
+                <MudButton Color="@Color.Secondary" Variant="Variant.Filled"
+                           OnClick="@CreateUserInAlbDatabase">
+                    Create in DB
+                </MudButton>
+                <MudButton OnClick="@CancelOnClickAsync">
+                    @MainResources.Cancel
+                </MudButton>
+            </MudStack>
+        </DialogActions>
+    </MudDialog>
+</CascadingValue>
+

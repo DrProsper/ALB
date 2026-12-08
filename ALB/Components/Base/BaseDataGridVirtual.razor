@@ -1,0 +1,101 @@
+﻿@typeparam TItem
+
+<MudPaper>
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <MudText Align="Align.Left" Typo="Typo.h5">@Title</MudText>
+    }
+
+    <MudStack Row AlignItems="AlignItems.Start">
+        @if (DataGridLabel != null)
+        {
+            <MudText Align="Align.Left" Typo="Typo.body1">
+                @DataGridLabel
+            </MudText>
+        }
+    </MudStack>
+    <MudStack Style="@GridWidth">
+        <MudDataGrid T="TItem" @ref="DtGrid" Hover Elevation="5" Height="@GridHeight"
+                     Virtualize VirtualizeServerData="ServerData"
+                     Columns="DataGridColumns" ColumnResizeMode="ResizeMode.Column"
+                     SortMode="@SortMode" AllowUnsorted
+                     SelectedItem="@SelectedRow"
+                     SelectedItemChanged="SelectedItemChanged"
+                     RowClassFunc="@RowClassFunction"
+                     RowContextMenuClick="@ContextMenuClick"
+                     Bordered Striped Dense FixedHeader>
+            <ToolBarContent>
+                <MudStack Row Class="d-flex justify-space-between flex-grow-1 ">
+                    @if (ShowButtons)
+                    {
+                        <MudTooltip Text="@MainResources.New">
+                            <MudIconButton Class="b-new" Size="Size.Small"
+                                           Icon="@Icons.Material.Filled.AddCircle"
+                                           OnClick="@AddRow" />
+                        </MudTooltip>
+                        <MudTooltip Text="@MainResources.Edit">
+                            <MudIconButton Class="b-main" Size="Size.Small"
+                                           Icon="@Icons.Material.Filled.EditNote"
+                                           Disabled="@(SelectedRow is null)"
+                                           OnClick="@EditRow" />
+                        </MudTooltip>
+                        <MudTooltip Text="@MainResources.Delete">
+                            <MudIconButton Class="b-delete" Size="Size.Small"
+                                           Icon="@Icons.Material.Filled.Delete"
+                                           Disabled="@(SelectedRow is null)"
+                                           OnClick="@DeleteRow" />
+                        </MudTooltip>
+                    }
+                    @AddButtonsTemplate
+                    <MudSpacer />
+                    @if (AddSearchString)
+                    {
+                        <MudItem>
+                            <MudTextField T="string" Clearable Immediate TextChanged="OnSearch" Margin="Margin.Dense"
+                                          Adornment="Adornment.Start" HelperTextOnFocus InputMode="InputMode.search"
+                                          AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0 field-compact" />
+                        </MudItem>
+                    }
+                </MudStack>
+            </ToolBarContent>
+            <LoadingContent><Loading /></LoadingContent>
+            <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+            <LoadingContent>@MainResources.Loading</LoadingContent>
+            <PagerContent>
+                @GridFooter
+            </PagerContent>
+        </MudDataGrid>
+        <MudText Align="Align.End" Typo="Typo.body1">
+            @TotalItems @MainResources.items
+        </MudText>
+    </MudStack>
+</MudPaper>
+<MudMenu PositionAtCursor="true" @ref="ContextMenu" id="_contextMenu">
+    <MudMenuItem Icon="@Icons.Material.Filled.Block" OnClick="AddRow">
+        @MainResources.New
+    </MudMenuItem>
+    <MudMenuItem Icon="@Icons.Material.Filled.Info" OnClick="@EditRow">
+        @MainResources.Edit
+    </MudMenuItem>
+    <MudMenuItem Icon="@Icons.Material.Filled.Info" OnClick="@DeleteRow">
+        @MainResources.Delete
+    </MudMenuItem>
+</MudMenu>
+
+<style>
+    .selected {
+        background-color: @SelectedBgColor !important;
+    }
+
+        .selected > td {
+            color: @SelectedTextColor !important;
+        }
+
+            .selected > td .mud-input {
+                color: @SelectedTextColor !important;
+            }
+
+    .blured {
+        backdrop-filter: blur(10px);
+    }
+</style>

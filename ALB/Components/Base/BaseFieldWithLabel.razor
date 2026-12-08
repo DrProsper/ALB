@@ -1,0 +1,21 @@
+﻿<MudPaper Width="100%" Elevation="0">
+    <MudStack Row="Horizontal" Spacing="0" Class="px-6">
+        @if (!NoLabel)
+        {
+            <MudItem sm="@LabelWidth" md="@LabelWidth">
+                <MudText Class="@LabelClass" Style="@labelStyle" Align="Align.Start" Typo="Typo.body1">
+                    @Label
+                </MudText>
+            </MudItem>
+        }
+        <MudItem sm="@BodyWidth" md="@BodyWidth">
+            <MudPaper Width="100%">
+                @if (ChildContent != null)
+                {
+                    @ChildContent
+                }
+            </MudPaper>
+        </MudItem>
+
+    </MudStack>
+</MudPaper>

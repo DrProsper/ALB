@@ -1,0 +1,58 @@
+﻿<MudNavMenu>
+    <MudNavLink Href="/" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
+    <AuthorizeView>
+        <Authorized>
+            <MudNavGroup Title="Address" @bind-Expanded="@expanded"
+                         ExpandIcon="@Icons.Material.Filled.ExpandMore">
+                <MudNavLink Href="AddressCatalog" Match="NavLinkMatch.All"
+                            Icon="@Icons.Material.Filled.SettingsBrightness">
+                    @AddressResources.AddressRegionCityETC
+                </MudNavLink>
+                <MudNavLink Href="CountryList" Match="NavLinkMatch.All"
+                            Icon="@Icons.Material.Filled.SettingsBrightness">
+                    Cities
+                </MudNavLink>
+                <MudNavLink Href="ClientsFind" Match="NavLinkMatch.All"
+                            Icon="@Icons.Material.Filled.SettingsBrightness">
+                    ClientsResources.Find_customers
+                </MudNavLink>
+            </MudNavGroup>
+            <MudNavGroup Title="Account" Expanded="@(_section == "Account")" ExpandIcon="@Icons.Material.Filled.ExpandMore">
+                <MudNavLink Href="Account/Manage" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.List">
+                    Manage
+                </MudNavLink>
+                <div class="mud-nav-item mud-ripple align-self-end">
+                    <form action="Account/Logout" method="post">
+                        <AntiforgeryToken/>
+                        <input type="hidden" name="ReturnUrl" value=""/>
+                        <MudButton ButtonType="ButtonType.Submit"
+                                   StartIcon="@Icons.Material.Filled.Logout">
+                            Logout
+                        </MudButton>
+                    </form>
+                </div>
+            </MudNavGroup>
+            <MudNavGroup Title="Guru functions" Expanded="@(_section == "Guru")"
+                         ExpandIcon="@Icons.Material.Filled.ExpandMore">
+                <MudNavLink Href="AdminRoles" Icon="@Icons.Material.Filled.Garage">
+                    RoleIds and users manager
+                </MudNavLink>
+
+                <MudDivider DividerType="DividerType.FullWidth"/>
+                <MudNavLink Href="Admin/ImportClients" Match="NavLinkMatch.All"
+                            Icon="@Icons.Material.Filled.ImportContacts">
+                    Import clients from old database
+                </MudNavLink>
+            </MudNavGroup>
+        </Authorized>
+
+        <NotAuthorized>
+            <MudNavLink Href="Account/Login" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Login">Log in</MudNavLink>
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="Account/Login">
+                    <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> Login
+                </NavLink>
+            </div>
+        </NotAuthorized>
+    </AuthorizeView>
+</MudNavMenu>

@@ -1,0 +1,55 @@
+﻿@using ALB.DataModel.AddressModels
+
+<BaseEditorModal TValue="Country" @ref="BaseModal"
+                 HideAuthorOwnerBlock
+                 EditModel="@EditModel"
+                 SetPropertyChanged="SetPropertyChanged"
+                 EditId="@Id">
+    <MudStack Row>
+        <MudItem xs="6" sm="5">
+            <MudText>@AddressResources.CountryName</MudText>
+            <MudSimpleTable Dense>
+                <tbody>
+                    @foreach (var c in Model.Names.OrderBy(x => x.LanguageId))
+                    {
+                        <tr>
+                            <td>
+                                <MudTextField T="string"
+                                              Label="@Languages.Name(c.LanguageId)"
+                                              Variant="Variant.Filled"
+                                              @bind-Value="@c.Name"
+                                              For="() => c.Name" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+        </MudItem>
+        <MudItem xs="12" sm="7">
+            <MudStack Row AlignItems="AlignItems.Start">
+                <MudItem xs="4">
+                    <MudTextField Label="@AddressResources.ShortName"
+                                  Variant="Variant.Filled" Margin="Margin.Dense"
+                                  @bind-Value="@Model.CountryShort"
+                                  For="() => Model.CountryShort" />
+                </MudItem>
+                <MudItem xs="4">
+                    <MudTextField Label="@AddressResources.PhoneCode"
+                                  Variant="Variant.Filled" Margin="Margin.Dense"
+                                  @bind-Value="@Model.PhoneCode"
+                                  For="() => Model.PhoneCode" />
+                </MudItem>
+                <MudItem xs="4">
+                    <MudIcon Icon="@Model.Flag" Size="Size.Large" />
+                </MudItem>
+            </MudStack>
+            <MudTextField Label="@AddressResources.Flag"
+                          AutoGrow FullWidth Class="pt-4"
+                          MaxLines="7" Lines="7"
+                          Variant="Variant.Filled"
+                          Margin="Margin.Dense"
+                          @bind-Value="@Model.Flag" />
+        </MudItem>
+    </MudStack>
+</BaseEditorModal>
+

@@ -1,0 +1,59 @@
+﻿@page "/"
+@rendermode InteractiveAuto
+@using System.Globalization
+@using System.Security.Claims
+@using ALB.IdentityModel.Data
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Home</PageTitle>
+@if (Loading)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <h1>@MainResources.Warning, @userName()</h1>
+    <h2>RoleId @Roles</h2>
+
+    <H3>CultureInfo - @CultureInfo.CurrentCulture</H3>
+
+}
+Welcome to your new app.
+
+
+@code {
+    private bool Loading { get; set; } = true;
+    private string Roles { get; set; } = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Loading = false;
+        Roles = await UserInRole();
+        await base.OnInitializedAsync();
+    }
+
+    private string userName()
+    {
+        ClaimsPrincipal userState = AuthStateProvider.GetAuthenticationStateAsync().Result.User;
+        if (!(userState.Identity?.IsAuthenticated ?? false))
+        {
+            return "Not Logged";
+        }
+        else
+        {
+            return userState.Identity.Name ?? "Empty";
+        }
+    }
+
+    private async Task<string> UserInRole()
+    {
+        var user = UserManager.FindByNameAsync(userName()).Result;
+        if (user is null) return "No RoleId";
+        var t = new CancellationToken(false);
+        var roles = string.Join(",", await UserManager.GetRolesAsync(user));
+        return roles;
+    }
+
+}

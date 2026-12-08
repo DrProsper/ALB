@@ -1,0 +1,20 @@
+﻿@inherits BaseButton
+
+<BaseButton ToolTips="@MainResources.Select"
+            Text="@MainResources.Select"
+            Clicked="@Clicked"
+            Disabled="@Disabled"
+            Class="@Class"
+            Size="@Size"
+            Icon="@Icon"
+            IconSize="@IconSize" />
+
+@code {
+    protected override Task OnInitializedAsync()
+    {
+        Class ??= "b-ok";
+        Icon ??= Icons.Material.Filled.Save;
+
+        return base.OnInitializedAsync();
+    }
+}
