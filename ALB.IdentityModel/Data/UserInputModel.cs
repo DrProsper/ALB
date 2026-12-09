@@ -1,34 +1,29 @@
-﻿using ALB.CommonLibrary.Attributes;
-using ALB.Resources;
+﻿using ALB.Resources;
 using System.ComponentModel.DataAnnotations;
 
 namespace ALB.IdentityModel.Data
 {
     public sealed class UserInputModel
     {
-        [Required]
-        public string? Id { get; set; } = string.Empty;
+        public string? Id { get; set; }
 
-        [Required]
-        [Display(Name = "UserName", ResourceType = typeof(MainResources))]
-        [MaxStringLengh(100)]
+        [Required(ErrorMessageResourceType = typeof(ErrorMessagesResources),
+            ErrorMessageResourceName = nameof(ErrorMessagesResources.Required))]
+        [Display(Name = nameof(MainResources.UserName), ResourceType = typeof(MainResources))]
+        [StringLength(256)]
         public string? UserName { get; set; } = string.Empty;
 
-        [Required]
-        [EmailAddress]
-        [Display(Name = "Email", ResourceType = typeof(MainResources))]
+        [Required(ErrorMessageResourceType = typeof(ErrorMessagesResources),
+            ErrorMessageResourceName = nameof(ErrorMessagesResources.Required))]
+        [EmailAddress(ErrorMessageResourceType = typeof(ErrorMessagesResources),
+            ErrorMessageResourceName = nameof(ErrorMessagesResources.InvalidEmailAddress))]
+        [Display(Name = nameof(MainResources.Email), ResourceType = typeof(MainResources))]
+        [StringLength(256)]
         public string? Email { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
         [DataType(DataType.Password)]
-        [Display(Name = "Password")]
+        [Display(Name = nameof(MainResources.Password), ResourceType = typeof(MainResources))]
         public string Password { get; set; } = string.Empty;
-
-        [DataType(DataType.Password)]
-        [Display(Name = "Confirm password")]
-        [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
-        public string ConfirmPassword { get; set; } = string.Empty;
 
         // Additional optional fields for future use
         [Phone]

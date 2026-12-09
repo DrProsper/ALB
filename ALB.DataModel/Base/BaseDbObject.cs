@@ -30,13 +30,13 @@ public abstract partial class BaseDbObject: IHasConcurrencyToken
     /// <summary>
     /// Время создания объекта и дата
     /// </summary>
-    [NotEmpty, DefaultValue("now()")]
+    [NotEmpty, DefaultValue(PostgreSqlDefaults.Now)]
     public DateTime CreateTime { get; set; } = DateTime.UtcNow;
 
     /// <summary>
     /// Время модификации объекта и дата
     /// </summary>
-    [NotEmpty, DefaultValue("now()")]
+    [NotEmpty, DefaultValue(PostgreSqlDefaults.Now)]
     public DateTime ModifyTime { get; set; } = DateTime.UtcNow;
 
     /// <summary>

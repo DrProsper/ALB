@@ -47,6 +47,7 @@ builder.Services.AddScoped<IDialogEditorService, DialogEditorService>();
 builder.Services.AddScoped<ICultureService, CultureService>();
 builder.Services.AddScoped<LayoutService>();
 builder.Services.AddScoped<IUserPreferencesService, UserPreferencesService>();
+builder.Services.AddHostedService<DirectoryReviewWorker>();
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -57,7 +58,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     })
     .AddRoles<IdentityRole>()
     .AddUserManager<AspNetUserManager<ApplicationUser>>()
-    .AddSignInManager()
+    .AddSignInManager<AlbSignInManager>()
     .AddDefaultTokenProviders()
     .AddEntityFrameworkStores<IdentityDbContext>();
     
@@ -131,27 +132,6 @@ app.MapRazorComponents<App>()
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();
 
-// Создание начального администратора и роли
-using (var scope = app.Services.CreateScope())
-{
-    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-    const string roleName = AppOptions.AdminRole;
-    
-    // Создаём роль "Admin", если её нет
-    if (!await roleManager.RoleExistsAsync(roleName))
-    {
-        await roleManager.CreateAsync(new IdentityRole(roleName));
-    }
-
-    // Создаём пользователя-администратора, временно.
-    var adminUser = await userManager.FindByNameAsync("Guru@site.com");
-    if (adminUser == null)
-    {
-        adminUser = new ApplicationUser() { UserName = "Guru", Email = "Guru@site.com" };
-        await userManager.CreateAsync(adminUser, "!@#QWE123qwe");
-        await userManager.AddToRoleAsync(adminUser, roleName);
-    }
-}
+await AdminBootstrap.InitializeAsync(app.Services, app.Configuration.GetSection(AdminBootstrap.SectionName));
 
 app.Run();

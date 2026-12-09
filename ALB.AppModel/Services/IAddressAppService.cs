@@ -1,5 +1,6 @@
 ﻿using ALB.AppModel.Models.AddressModels;
 using ALB.CommonLibrary;
+using ALB.DataModel.AddressModels;
 
 namespace ALB.AppModel.Services
 {
@@ -13,5 +14,23 @@ namespace ALB.AppModel.Services
         Task<ListData<CountryListModel>> GetCountryListAsync(ListOptions options);
 
         Task<ListData<ListItem<Guid>>> GetRegionsListAsync(Guid? countryId, ListOptions options);
+
+        Task<ListData<StreetListRow>> GetStreetsAsync(Guid cityId, string? search, bool showDeleted,
+            ListOptions options, CancellationToken cancellationToken = default);
+
+        Task<StreetDraft?> LoadStreetAsync(Guid cityId, Guid? streetId, CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyList<ListItem<Guid>>> GetStreetTypesAsync(CancellationToken cancellationToken = default);
+
+        Task<Guid> SaveStreetAsync(StreetDraft draft, CancellationToken cancellationToken = default);
+
+        Task SetStreetDeletedAsync(Guid id, bool deleted, CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyList<AddressChoice>> FindAddressChoicesAsync(AddressObjectType kind, string? search,
+            Guid? countryId, Guid? regionId, Guid? cityId, string? postcode, CancellationToken cancellationToken);
+
+        Task<AddressChoice?> GetAddressChoiceAsync(AddressObjectType kind, Guid? id, CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyList<AddressText>> BuildAddressTextsAsync(Address address);
     }
 }

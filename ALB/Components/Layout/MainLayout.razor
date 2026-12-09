@@ -1,7 +1,6 @@
 ﻿@using ALB.DataModel.Enums
 @using ALB.DataModel.Users
 @inherits LayoutComponentBase
-@rendermode InteractiveAuto
 
 <CascadingValue Name="UserSettings" TValue="UserSettings"
     Value="@UserSettingsService.Settings">
@@ -43,7 +42,7 @@
 
         <MudMainContent>
             <CascadingValue Value="@(this)" IsFixed>
-                <MudContainer MaxWidth="MaxWidth.Large" Class="m-2 p-2">
+                <MudContainer MaxWidth="MaxWidth.Large" Class="m-2 p-2 alb-page">
                     @Body
                 </MudContainer>
             </CascadingValue>

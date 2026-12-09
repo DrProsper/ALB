@@ -1,5 +1,7 @@
 ﻿namespace ALB.DataModel.Services;
 
+using Npgsql;
+
 public class UsersService(IDbContextFactory<AlbDbContext> contextFactory) : IUsersService
 {
     private UserName userNameCached = new();
@@ -32,7 +34,7 @@ public class UsersService(IDbContextFactory<AlbDbContext> contextFactory) : IUse
 
         if (result is null)
         {
-            return String.Format(MainResources._0__not_found_,"Id");
+            return ErrorMessagesResources.RecordNotFound;
         }
 
         userNameCached = result;
@@ -60,6 +62,77 @@ public class UsersService(IDbContextFactory<AlbDbContext> contextFactory) : IUse
 
         return await q.FirstOrDefaultAsync();
     }
+
+    public async Task<User?> GetUserByIdentityIdAsync(string identityUserId, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
+        await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
+        return await db.Users.AsNoTracking().SingleOrDefaultAsync(
+            user => user.IdentityUserId == identityUserId, cancellationToken);
+    }
+
+    public async Task<User?> LinkLegacyIdentityProfileAsync(string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        if (!Guid.TryParse(identityUserId, out var legacyUserId)) return null;
+
+        await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
+        try
+        {
+            // Прежний Admin сохранял Id аккаунта в UserId. Перенесённые из ALBASE профили
+            // имеют UserIdOld и требуют отдельного подтверждения соответствия.
+            await db.Users
+                .Where(user => user.UserId == legacyUserId && user.UserIdOld == null && user.IdentityUserId == null)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(user => user.IdentityUserId, identityUserId),
+                    cancellationToken);
+        }
+        catch (PostgresException exception) when (IsIdentityLinkConflict(exception))
+        {
+            // Параллельная операция уже создала связь. Читаем профиль, которому принадлежит ключ.
+        }
+
+        return await db.Users.AsNoTracking().SingleOrDefaultAsync(
+            user => user.IdentityUserId == identityUserId, cancellationToken);
+    }
+
+    public async Task<User> EnsureIdentityProfileAsync(string identityUserId, string userName, string? email,
+        CancellationToken cancellationToken = default)
+    {
+        var existing = await GetUserByIdentityIdAsync(identityUserId, cancellationToken)
+            ?? await LinkLegacyIdentityProfileAsync(identityUserId, cancellationToken);
+        if (existing is not null) return existing;
+
+        ArgumentException.ThrowIfNullOrWhiteSpace(userName);
+        var profile = new User
+        {
+            IdentityUserId = identityUserId,
+            UserName = userName,
+            EMail = email ?? string.Empty
+        };
+
+        await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
+        db.Users.Add(profile);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsIdentityLinkConflict(exception.InnerException))
+        {
+            // Индекс делает повторное создание безопасным при одновременных запросах.
+            var linkedProfile = await GetUserByIdentityIdAsync(identityUserId, cancellationToken);
+            if (linkedProfile is not null) return linkedProfile;
+            throw;
+        }
+
+        return profile;
+    }
+
+    private static bool IsIdentityLinkConflict(Exception? exception) =>
+        exception is PostgresException
+        {
+            SqlState: PostgresErrorCodes.UniqueViolation,
+            ConstraintName: AlbDbContext.IdentityUserIdIndex
+        };
 
     /*public async Task<IEnumerable<ListItem<int>>> ListAsync(Rights rightsId, LanguageId lang = LanguageId.None)
     {

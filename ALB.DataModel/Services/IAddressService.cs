@@ -157,7 +157,7 @@ public interface IAddressService
 
     Task<int> DeleteCityAsync(Guid id, bool forceDelete = false);
 
-    Task<IEnumerable<ListItem<Guid>>> CityTypesList();
+    Task<IEnumerable<ListItem<Guid>>> CityTypesList(Guid selectedTypeId = default);
 
     #endregion City
     

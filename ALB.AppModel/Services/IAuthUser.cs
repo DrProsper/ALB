@@ -4,8 +4,8 @@ namespace ALB.AppModel.Services;
 
 public interface IAuthUser
 {
-    public User User { get; set; }
+    Task<User?> GetUserAsync();
 
-    public Task SetCultureAsync(string newculture);
+    Task SetCultureAsync(string culture);
 
 }

@@ -1,0 +1,23 @@
+@inherits DirectoryDialogBase
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.ProjectDraft</TitleContent>
+    <DialogContent>
+        @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+        <MudText>@Organization</MudText>
+        <MudTextField T="string" @bind-Value="Title" Immediate Label="@DirectoryResources.Name" />
+        <MudTextField T="string" @bind-Value="Notes" Immediate Lines="3" Label="@MainResources.Notes" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Disabled="@(Busy || string.IsNullOrWhiteSpace(Title))" OnClick="SaveAsync">@MainResources.Save</MudButton>
+        <MudButton OnClick="Close">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>
+@code {
+    [Parameter, EditorRequired] public ClientContactSelection Selection { get; set; } = null!;
+    [Parameter] public string? Organization { get; set; }
+    private string Title = string.Empty;
+    private string? Notes;
+    protected override Task LoadAsync() => Task.CompletedTask;
+    private Task SaveAsync() => RunAsync(async () => Dialog.Close(DialogResult.Ok(await Directory.StartProjectAsync(Selection,Title,Notes))));
+}

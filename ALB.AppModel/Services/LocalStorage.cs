@@ -17,15 +17,13 @@ public struct LocalStorageResult<TValue>
 
 /// <summary>
 /// Сервис предназначен для чтения и записи информации в локальное хранилище пользователя.
-/// Пользователь всегда берется от CurrentUser.Id.
-/// Чтение обеспечивает кеширование по словарю.
+/// Настройки хранятся по прикладному UserId, который сохраняется при смене логина.
 /// В базе данных создана таблица <see cref="UserStorage"/>
 /// </summary>
 public class LocalStorageService(IDbContextFactory<LocalStorageContext> contextFactory, IAuthUser currentUser)
     : ILocalStorage
 {
-    private Dictionary<string, string> CachedValues { get; set; } = new();
-    private IAuthUser CurrentUser { get; set; } = currentUser;
+    private readonly Dictionary<(Guid UserId, string Key), string> cachedValues = new();
 
     public async Task<TValue> GetAsync<TValue>() where TValue : new()
     {
@@ -35,26 +33,32 @@ public class LocalStorageService(IDbContextFactory<LocalStorageContext> contextF
 
     public async Task<LocalStorageResult<TValue>> GetAsync<TValue>(string key, bool useCache = true) where TValue : new()
     {
-        var result = new LocalStorageResult<TValue>();
-        if (CachedValues.TryGetValue(key, out var value))
+        var userId = (await currentUser.GetUserAsync())?.UserId ?? Guid.Empty;
+        var cacheKey = (userId, key);
+        if ((useCache || userId == Guid.Empty) && cachedValues.TryGetValue(cacheKey, out var value))
         {
-            result.Value = JsonSerializer.Deserialize<TValue>(value) ?? new TValue();
-            result.Success = true;
-            return result;
+            return new LocalStorageResult<TValue>
+            {
+                Value = JsonSerializer.Deserialize<TValue>(value) ?? new TValue(),
+                Success = true
+            };
         }
 
+        // У сеанса без профиля могут быть временные настройки. Общей записи с пустым Id в базе нет.
+        var result = new LocalStorageResult<TValue> { Value = new TValue() };
+        if (userId == Guid.Empty) return result;
+
         await using var db = await contextFactory.CreateDbContextAsync();
-        var rec = await db.UserStorages.FindAsync(CurrentUser.User.UserId, key);
+        var rec = await db.UserStorages.FindAsync(userId, key);
 
         if (rec?.Value is null)
         {
-            result.Value = new TValue();
+            cachedValues.Remove(cacheKey);
             return result;
         }
 
         result.Value = JsonSerializer.Deserialize<TValue>(rec.Value) ?? new TValue();
-        CachedValues.Remove(key);
-        CachedValues[key] = rec.Value;
+        cachedValues[cacheKey] = rec.Value;
         result.Success = true;
 
         return result;
@@ -64,36 +68,44 @@ public class LocalStorageService(IDbContextFactory<LocalStorageContext> contextF
 
     public async Task SetAsync<TValue>(string key, TValue value)
     {
+        var userId = (await currentUser.GetUserAsync())?.UserId ?? Guid.Empty;
+        var json = JsonSerializer.Serialize(value);
+        var cacheKey = (userId, key);
+        if (userId == Guid.Empty)
+        {
+            cachedValues[cacheKey] = json;
+            return;
+        }
+
         await using var db = await contextFactory.CreateDbContextAsync();
 
-        UserStorage? rec = await db.UserStorages.FindAsync(CurrentUser.User.UserId, key);
+        UserStorage? rec = await db.UserStorages.FindAsync(userId, key);
 
         if (rec is null)
         {
             rec = new UserStorage
             {
-                UserId = CurrentUser.User.UserId,
+                UserId = userId,
                 Key = key
             };
             db.UserStorages.Add(rec);
         }
 
-        rec.Value = JsonSerializer.Serialize(value);
-
-        CachedValues[key] = rec.Value;
-
+        rec.Value = json;
         await db.SaveChangesAsync();
-
+        cachedValues[cacheKey] = json;
     }
 
     public async Task DeleteAsync(string key)
     {
-        await using var db = await contextFactory.CreateDbContextAsync();
+        var userId = (await currentUser.GetUserAsync())?.UserId ?? Guid.Empty;
+        if (userId != Guid.Empty)
+        {
+            await using var db = await contextFactory.CreateDbContextAsync();
+            await db.UserStorages.Where(x => x.UserId == userId && x.Key == key)
+                .ExecuteDeleteAsync();
+        }
 
-        await db.UserStorages.Where(x => (x.UserId == CurrentUser.User.UserId) && (x.Key == key))
-            .ExecuteDeleteAsync();
-
-        // Не забудим про кэш
-        CachedValues.Remove(key);
+        cachedValues.Remove((userId, key));
     }
 }

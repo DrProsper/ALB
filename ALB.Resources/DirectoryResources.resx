@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Street" xml:space="preserve"><value>Street</value></data>
+  <data name="Streets" xml:space="preserve"><value>Streets</value></data>
+  <data name="StreetType" xml:space="preserve"><value>Street type</value></data>
+  <data name="NewStreetType" xml:space="preserve"><value>New street type</value></data>
+  <data name="StreetEditor" xml:space="preserve"><value>Street editor</value></data>
+  <data name="SelectCityForStreets" xml:space="preserve"><value>Select a city to view its streets.</value></data>
+  <data name="PrimaryLanguage" xml:space="preserve"><value>Primary language</value></data>
+  <data name="AllCities" xml:space="preserve"><value>All cities</value></data>
+  <data name="DuplicateStreet" xml:space="preserve"><value>This city already has a street with this name and type.</value></data>
+  <data name="StreetMainNameRequired" xml:space="preserve"><value>Enter the street name in its primary language.</value></data>
+  <data name="StreetTypeNameRequired" xml:space="preserve"><value>Enter at least one translation for the street type.</value></data>
+  <data name="RecordChanged" xml:space="preserve"><value>The record has changed. Reopen it and try again.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="ConfirmRestore" xml:space="preserve"><value>Restore {0}?</value></data>
+  <data name="NameTooLong" xml:space="preserve"><value>A name is limited to {0} characters.</value></data>
+  <data name="AddressCatalog" xml:space="preserve"><value>Address catalog</value></data>
+  <data name="ClientsAndContacts" xml:space="preserve"><value>Clients and Contacts</value></data>
+  <data name="Clients" xml:space="preserve"><value>Clients</value></data>
+  <data name="Contacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="AddressMissingTranslation" xml:space="preserve"><value>A translation is missing for {0}.</value></data>
+  <data name="AddressLinkConflict" xml:space="preserve"><value>The selected country, region, city and street must belong to one address.</value></data>
+  <data name="Organization" xml:space="preserve"><value>Organization</value></data>
+  <data name="OrganizationEditor" xml:space="preserve"><value>Organization editor</value></data>
+  <data name="ContactEditor" xml:space="preserve"><value>Contact editor</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="FirstName" xml:space="preserve"><value>First name</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>Middle name</value></data>
+  <data name="LastName" xml:space="preserve"><value>Last name</value></data>
+  <data name="Salutation" xml:space="preserve"><value>Salutation</value></data>
+  <data name="JobTitle" xml:space="preserve"><value>Job title</value></data>
+  <data name="ExtendedName" xml:space="preserve"><value>Full organization name</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="FilterResults" xml:space="preserve"><value>Filter results</value></data>
+  <data name="FindByName" xml:space="preserve"><value>Name or name fragment</value></data>
+  <data name="OnlyWithEmail" xml:space="preserve"><value>With email</value></data>
+  <data name="CreatedAfter" xml:space="preserve"><value>Created after</value></data>
+  <data name="ClientCode" xml:space="preserve"><value>Code</value></data>
+  <data name="VatNumber" xml:space="preserve"><value>VAT number</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Tax number</value></data>
+  <data name="RegistrationNumber" xml:space="preserve"><value>Registration number</value></data>
+  <data name="AlternatePhone" xml:space="preserve"><value>Alternate phone</value></data>
+  <data name="AlternateFax" xml:space="preserve"><value>Alternate fax</value></data>
+  <data name="CountryPhoneCode" xml:space="preserve"><value>Country calling code</value></data>
+  <data name="AreaPhoneCode" xml:space="preserve"><value>Area code</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Mobile phone</value></data>
+  <data name="AlternateMobilePhone" xml:space="preserve"><value>Alternate mobile phone</value></data>
+  <data name="HomePhone" xml:space="preserve"><value>Home phone</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Birth date</value></data>
+  <data name="Website" xml:space="preserve"><value>Website</value></data>
+  <data name="PreferredLanguage" xml:space="preserve"><value>Card language</value></data>
+  <data name="PrintLanguage" xml:space="preserve"><value>Print language</value></data>
+  <data name="ParentOrganization" xml:space="preserve"><value>Parent organization</value></data>
+  <data name="Profile" xml:space="preserve"><value>Business profile</value></data>
+  <data name="Ministry" xml:space="preserve"><value>Ministry</value></data>
+  <data name="ApplicationGroup" xml:space="preserve"><value>Application group</value></data>
+  <data name="ClientFlags" xml:space="preserve"><value>Organization flags</value></data>
+  <data name="Vip" xml:space="preserve"><value>VIP</value></data>
+  <data name="Blacklisted" xml:space="preserve"><value>Blacklisted</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Dealer" xml:space="preserve"><value>Dealer</value></data>
+  <data name="Competitor" xml:space="preserve"><value>Competitor</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Verified fields locked</value></data>
+  <data name="Iso17025" xml:space="preserve"><value>ISO 17025</value></data>
+  <data name="SanctionsChecked" xml:space="preserve"><value>Sanctions checked</value></data>
+  <data name="SanctionsReview" xml:space="preserve"><value>Sanctions review</value></data>
+  <data name="SanctionsReviewUnmarked" xml:space="preserve"><value>Not marked as checked</value></data>
+  <data name="HasParentOrganization" xml:space="preserve"><value>Has a parent organization</value></data>
+  <data name="MainAddress" xml:space="preserve"><value>Primary address</value></data>
+  <data name="LegalAddress" xml:space="preserve"><value>Registered address</value></data>
+  <data name="SameAddress" xml:space="preserve"><value>Same as the primary address</value></data>
+  <data name="ChooseAddress" xml:space="preserve"><value>Choose address components</value></data>
+  <data name="GenerateAddress" xml:space="preserve"><value>Generate address text</value></data>
+  <data name="House" xml:space="preserve"><value>House number</value></data>
+  <data name="AddressDetails" xml:space="preserve"><value>Address details</value></data>
+  <data name="FindByPostcode" xml:space="preserve"><value>Find city by postcode</value></data>
+  <data name="SeveralCitiesForPostcode" xml:space="preserve"><value>Several cities have this postcode. Choose the city.</value></data>
+  <data name="PostcodeNotFound" xml:space="preserve"><value>No city was found for this postcode.</value></data>
+  <data name="ConfirmReplacePostcode" xml:space="preserve"><value>Replace the address postcode with {0}?</value></data>
+  <data name="CopyRussianToUkrainian" xml:space="preserve"><value>Copy RU address to UK</value></data>
+  <data name="CopyUkrainianToRussian" xml:space="preserve"><value>Copy UK address to RU</value></data>
+  <data name="ReplaceAddressText" xml:space="preserve"><value>Replace the existing address text?</value></data>
+  <data name="RussianNameRequired" xml:space="preserve"><value>Enter the organization name in Russian.</value></data>
+  <data name="ContactNamesRequired" xml:space="preserve"><value>Enter the salutation, first name and last name in {0}.</value></data>
+  <data name="ClientCodeInvalid" xml:space="preserve"><value>The code accepts up to four Latin letters or digits.</value></data>
+  <data name="ClientCodeDuplicate" xml:space="preserve"><value>This organization code already exists.</value></data>
+  <data name="ParentCycle" xml:space="preserve"><value>Select a parent outside this organization's descendants.</value></data>
+  <data name="ClientRequired" xml:space="preserve"><value>Select an organization for the contact.</value></data>
+  <data name="DirectoryAccessDenied" xml:space="preserve"><value>This operation requires an assigned permission.</value></data>
+  <data name="CheckedFieldsLocked" xml:space="preserve"><value>Changing verified organization fields requires a separate permission.</value></data>
+  <data name="CopyAsParent" xml:space="preserve"><value>Copy as parent</value></data>
+  <data name="SetAsChild" xml:space="preserve"><value>Set as child</value></data>
+  <data name="ParentSelected" xml:space="preserve"><value>The parent organization is selected.</value></data>
+  <data name="ExportSpreadsheet" xml:space="preserve"><value>Export to Excel</value></data>
+  <data name="ExportMailing" xml:space="preserve"><value>Export mail list</value></data>
+  <data name="ExcludeRu" xml:space="preserve"><value>Exclude Russian email domains and region</value></data>
+  <data name="SelectProfileForExport" xml:space="preserve"><value>Select a business profile for the export.</value></data>
+  <data name="ContactList" xml:space="preserve"><value>Organization contacts</value></data>
+  <data name="CreateClient" xml:space="preserve"><value>New organization</value></data>
+  <data name="CreateContact" xml:space="preserve"><value>New contact</value></data>
+  <data name="ChooseClientOnly" xml:space="preserve"><value>Select organization without a contact</value></data>
+  <data name="CancelEditor" xml:space="preserve"><value>Discard the unsaved changes?</value></data>
+  <data name="Documents" xml:space="preserve"><value>Documents</value></data>
+  <data name="DocumentDate" xml:space="preserve"><value>Document date</value></data>
+  <data name="DocumentNumber" xml:space="preserve"><value>Document number</value></data>
+  <data name="DocumentLocation" xml:space="preserve"><value>Document link</value></data>
+  <data name="Events" xml:space="preserve"><value>Events</value></data>
+  <data name="EventName" xml:space="preserve"><value>Event name</value></data>
+  <data name="EventDate" xml:space="preserve"><value>Event date</value></data>
+  <data name="EventGroup" xml:space="preserve"><value>Event group</value></data>
+  <data name="ActiveEvent" xml:space="preserve"><value>Active event</value></data>
+  <data name="AddToEvent" xml:space="preserve"><value>Add to event</value></data>
+  <data name="Participants" xml:space="preserve"><value>Participants</value></data>
+  <data name="Complete" xml:space="preserve"><value>Complete</value></data>
+  <data name="Printed" xml:space="preserve"><value>Printed</value></data>
+  <data name="Exported" xml:space="preserve"><value>Exported</value></data>
+  <data name="ExportToShark" xml:space="preserve"><value>Export to Shark</value></data>
+  <data name="PrintLabels" xml:space="preserve"><value>Print labels</value></data>
+  <data name="RemoveMarked" xml:space="preserve"><value>Remove marked participants</value></data>
+  <data name="ClearMarks" xml:space="preserve"><value>Clear marks</value></data>
+  <data name="Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="EquipmentType" xml:space="preserve"><value>Equipment type</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="CompetitorEquipment" xml:space="preserve"><value>Competitor equipment</value></data>
+  <data name="ComplementaryEquipment" xml:space="preserve"><value>Complementary equipment</value></data>
+  <data name="InstalledEquipment" xml:space="preserve"><value>Installed equipment</value></data>
+  <data name="Subscriptions" xml:space="preserve"><value>Subscriptions</value></data>
+  <data name="SubscriptionType" xml:space="preserve"><value>Subscription type</value></data>
+  <data name="Recipient" xml:space="preserve"><value>Recipient</value></data>
+  <data name="ReviewQueue" xml:space="preserve"><value>Organization review queue</value></data>
+  <data name="RequestReview" xml:space="preserve"><value>Request an organization review</value></data>
+  <data name="CompleteReview" xml:space="preserve"><value>Complete review</value></data>
+  <data name="ReviewPending" xml:space="preserve"><value>Review pending</value></data>
+  <data name="ReviewResult" xml:space="preserve"><value>Review result</value></data>
+  <data name="DocumentsUndated" xml:space="preserve"><value>Some documents have no date.</value></data>
+  <data name="DocumentsOutdated" xml:space="preserve"><value>The latest dated document is over one year old.</value></data>
+  <data name="MissingDocuments" xml:space="preserve"><value>Add a document before marking sanctions as checked.</value></data>
+  <data name="CreateProject" xml:space="preserve"><value>New project</value></data>
+  <data name="MarkedCount" xml:space="preserve"><value>Marked: {0}</value></data>
+  <data name="AlreadySubscribed" xml:space="preserve"><value>The recipient is already subscribed to this event.</value></data>
+  <data name="DocumentTooLarge" xml:space="preserve"><value>The attachment must be at most {0} bytes.</value></data>
+  <data name="AddDocument" xml:space="preserve"><value>Add document</value></data>
+  <data name="DownloadDocument" xml:space="preserve"><value>Download document</value></data>
+  <data name="SearchLanguage" xml:space="preserve"><value>Search language</value></data>
+  <data name="ReviewRequested" xml:space="preserve"><value>Review requested.</value></data>
+  <data name="OpenOrganization" xml:space="preserve"><value>Open organization</value></data>
+  <data name="OpenContact" xml:space="preserve"><value>Open contact</value></data>
+  <data name="CodeFormat" xml:space="preserve"><value>Use up to four ASCII characters for the code.</value></data>
+  <data name="CityList" xml:space="preserve"><value>Cities</value></data>
+  <data name="ConfirmLabelsPrinted" xml:space="preserve"><value>Confirm that the labels were printed.</value></data>
+  <data name="NoSelection" xml:space="preserve"><value>Select at least one contact.</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="MyNotifications" xml:space="preserve"><value>My notifications</value></data>
+  <data name="Archived" xml:space="preserve"><value>Archived</value></data>
+  <data name="Responsible" xml:space="preserve"><value>Responsible person</value></data>
+  <data name="Unprinted" xml:space="preserve"><value>Unprinted</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Incomplete</value></data>
+  <data name="ClearActiveEvent" xml:space="preserve"><value>Clear active event</value></data>
+  <data name="ConfirmRemoveParticipants" xml:space="preserve"><value>Remove the selected contacts from this event?</value></data>
+  <data name="NoLabels" xml:space="preserve"><value>There are no unprinted labels for the selected contacts.</value></data>
+  <data name="CompletedOn" xml:space="preserve"><value>Completed on</value></data>
+  <data name="MarkRead" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="SubscriptionNewProject" xml:space="preserve"><value>Project created</value></data>
+  <data name="SubscriptionOfferFixed" xml:space="preserve"><value>Offer printed</value></data>
+  <data name="SubscriptionRequestConfirmed" xml:space="preserve"><value>Order placed</value></data>
+  <data name="SubscriptionServiceAdded" xml:space="preserve"><value>Service ticket created</value></data>
+  <data name="SubscriptionServiceChanged" xml:space="preserve"><value>Service ticket changed</value></data>
+  <data name="SubscriptionEquipmentChanged" xml:space="preserve"><value>Installed equipment changed</value></data>
+  <data name="SubscriptionClientRenamed" xml:space="preserve"><value>Organization renamed</value></data>
+  <data name="SubscriptionContactChanged" xml:space="preserve"><value>Contact added or changed</value></data>
+  <data name="EquipmentOther" xml:space="preserve"><value>Other</value></data>
+  <data name="EquipmentTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="DepartmentLab" xml:space="preserve"><value>Department / lab</value></data>
+  <data name="OtherManufacturer" xml:space="preserve"><value>Other manufacturer {0}</value></data>
+  <data name="CorrespondenceAddress" xml:space="preserve"><value>Mailing address</value></data>
+  <data name="ReferencedInDocuments" xml:space="preserve"><value>The record is used in documents or service history.</value></data>
+  <data name="RelatedRecords" xml:space="preserve"><value>Related records</value></data>
+  <data name="ProjectHistory" xml:space="preserve"><value>Project history</value></data>
+  <data name="ContractList" xml:space="preserve"><value>Contracts</value></data>
+  <data name="ServiceCalls" xml:space="preserve"><value>Service calls</value></data>
+  <data name="ProjectDraft" xml:space="preserve"><value>Project draft</value></data>
+  <data name="HistoricalInstallations" xml:space="preserve"><value>Historical installations</value></data>
+  <data name="MatrixSetup" xml:space="preserve"><value>Matrix headings</value></data>
+  <data name="RecordNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="HasCompetitorEquipment" xml:space="preserve"><value>Competitor equipment present</value></data>
+  <data name="UnknownApplicationGroup" xml:space="preserve"><value>Legacy application group</value></data>
+  <data name="ServiceWarning" xml:space="preserve"><value>Service warning</value></data>
+  <data name="LabelRecipient" xml:space="preserve"><value>To:</value></data>
+  <data name="LabelDestination" xml:space="preserve"><value>Address:</value></data>
+  <data name="OrganizationExportColumns" xml:space="preserve"><value>Наименование организации|Адрес|Телефон</value></data>
+  <data name="ContactExportColumns" xml:space="preserve"><value>Contact|Person|Phone|Fax|E-mail|Organization|Address</value></data>
+  <data name="MarkAll" xml:space="preserve"><value>Mark all</value></data>
+  <data name="MailingWithEmail" xml:space="preserve"><value>Mailing list with email only</value></data>
+  <data name="CityCountryRequired" xml:space="preserve"><value>A country is required for the city.</value></data>
+  <data name="CityTypeUnspecified" xml:space="preserve"><value>Type unspecified</value></data>
+</root>

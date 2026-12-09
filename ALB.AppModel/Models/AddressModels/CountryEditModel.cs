@@ -18,13 +18,15 @@ public class CountryEditModel : BaseEditModel<Country>
 
     protected override async Task SaveDataAsync()
     {
+        var user = await Service.AuthUser().GetUserAsync()
+            ?? throw new InvalidOperationException(AdminResources.UserProfileRequired);
         if (IsNewRecord)
         {
-            Data.AuthorId = Service.AuthUser().User.UserId;
+            Data.AuthorId = user.UserId;
             await Db.Countries.AddAsync(Data);
         }
 
-        Data.OwnerId = Service.AuthUser().User.UserId;
+        Data.OwnerId = user.UserId;
         await Db.SaveChangesAsync();
         /*await Logging.AddAsync(new LogRecord()
         {

@@ -75,6 +75,7 @@ public static class Config
             .AlbServicesCollection()
             .ConfigureIdentityDatabase()
             .AddScoped<IAuthUser, AuthUser>()
+            .AddScoped<ClientDirectoryService>()
             .AddScoped<IUserSettingsService,UserSettingsService>()
             .AddSingleton<IErrorService, ErrorService>() // при первом вызове
             .AddSingleton<ILangService, LangService>() // Языковая поддержка
@@ -199,9 +200,9 @@ public static class Config
         // Контекст для локального хранилища LocalStorageConnection
         var sqlStorageBuilder = new NpgsqlConnectionStringBuilder(config.GetConnectionString("LocalStorageConnection"))
         {
-            ApplicationName = "LocalStorage",
-            Username = config["MainDb:Username"],
-            Password = config["MainDb:Password"]
+            ApplicationName = "LocalStorageDb",
+            Username = config["LocalStorageDb:Username"],
+            Password = config["LocalStorageDb:Password"]
         };
         var storageConnection = sqlStorageBuilder.ConnectionString;
 

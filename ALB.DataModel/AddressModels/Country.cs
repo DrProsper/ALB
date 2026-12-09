@@ -5,25 +5,24 @@ namespace ALB.DataModel.AddressModels;
 /// <summary>
 /// Справочник стран
 /// </summary>
-[Table("Countries")]
+[Table(DatabaseTables.Countries)]
 [AddINotifyPropertyChangedInterface]
 public partial class Country() : AddressObject(AddressObjectType.Country), ICreatable<Country>
 {
-    [Obsolete("Remove this property after migration from old database.")]
-    public int CountryIdOld { get; set; }
+    public int? CountryIdOld { get; set; }
 
     /// <summary>
     /// Сокращение по международному классификатору
     /// </summary>
-    [Display(Name = "ShortName", ResourceType = typeof(AddressResources))]
-    [NotEmpty, MaxStringLengh(3)]
+    [Display(Name = nameof(AddressResources.ShortName), ResourceType = typeof(AddressResources))]
+    [MaxStringLengh(3)]
     public string CountryShort { get; set; } = string.Empty;
 
     /// <summary>
-    /// Телефонный код страны (3 цифры)
+    /// Телефонный код страны. Исходный справочник допускает до четырёх символов.
     /// </summary>
-    [Display(Name = "PhoneCode", ResourceType = typeof(AddressResources))]
-    [NotEmpty, MaxStringLengh(3)]
+    [Display(Name = nameof(AddressResources.PhoneCode), ResourceType = typeof(AddressResources))]
+    [MaxStringLengh(4)]
     public string PhoneCode { get; set; } = string.Empty;
 
     /// <summary>

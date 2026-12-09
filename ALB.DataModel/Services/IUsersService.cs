@@ -19,6 +19,16 @@ public interface IUsersService
     /// <returns></returns>
     Task<User?> GetUserAsync(Guid id, bool withNames = false);
 
+    /// <summary>Находит сотрудника по стабильному ApplicationUser.Id, который сохраняется при смене имени входа.</summary>
+    Task<User?> GetUserByIdentityIdAsync(string identityUserId, CancellationToken cancellationToken = default);
+
+    /// <summary>Восстанавливает связь профиля, созданного прежним Admin с общим идентификатором.</summary>
+    Task<User?> LinkLegacyIdentityProfileAsync(string identityUserId, CancellationToken cancellationToken = default);
+
+    /// <summary>Связывает подтверждённый аккаунт с профилем. Повторный вызов возвращает тот же профиль.</summary>
+    Task<User> EnsureIdentityProfileAsync(string identityUserId, string userName, string? email,
+        CancellationToken cancellationToken = default);
+
     //Task<List<ListItemChecked<Guid>>> ListCheckedAsync(Rights rightsId, LanguageId lang = LanguageId.None);
 
     /// <summary> Возвращает право пользователя на определенные действия<br/>

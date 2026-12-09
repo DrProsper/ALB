@@ -1,0 +1,147 @@
+@inherits DirectoryListBase
+
+<MudStack Spacing="3">
+    @if (!PickMode)
+    {
+        <MudStack Row Wrap="Wrap.Wrap">
+            @if (CanReview)
+            {
+                <MudButton OnClick="OpenReviewsAsync">@DirectoryResources.ReviewQueue</MudButton>
+            }
+            <MudButton OnClick="OpenNotificationsAsync">@DirectoryResources.MyNotifications</MudButton>
+        </MudStack>
+    }
+    @if (Error is not null)
+    {
+        <MudAlert Severity="Severity.Error">@Error</MudAlert>
+    }
+
+    <MudGrid Spacing="2">
+        <MudItem xs="12" sm="4">
+            <MudTextField T="string" Label="@DirectoryResources.Name" @bind-Value="ClientInput.Name"
+                          Clearable Immediate OnKeyDown="SearchOnEnterAsync" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudTextField T="string" Label="@MainResources.Address" @bind-Value="ClientInput.Address"
+                          Clearable Immediate OnKeyDown="SearchOnEnterAsync" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudTextField T="string" Label="@MainResources.Phone" @bind-Value="ClientInput.Phone"
+                          Clearable Immediate OnKeyDown="SearchOnEnterAsync" />
+        </MudItem>
+    </MudGrid>
+    <MudExpansionPanels Dense Elevation="0">
+        <MudExpansionPanel Text="@DirectoryResources.FilterResults">
+            <DirectoryTextFields Fields="ClientFields" />
+            <MudGrid Spacing="2" Class="mt-1">
+                <MudItem xs="12" sm="6" md="4">
+                    <MudSelect T="LanguageId" Label="@DirectoryResources.SearchLanguage" @bind-Value="ClientInput.Language">
+                        @foreach (var language in SearchLanguages)
+                        { <MudSelectItem Value="@language">@Languages.Name(language)</MudSelectItem> }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <DirectoryLookupSelect Label="@DirectoryResources.Profile" @bind-Value="ClientInput.ProfileId" Options="Profiles" />
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <DirectoryLookupSelect Label="@DirectoryResources.Ministry" @bind-Value="ClientInput.MinistryId" Options="Ministries" />
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <MudSelect T="string" Label="@DirectoryResources.Equipment" Value="ClientInput.EquipmentCategory"
+                               ValueChanged="ChangeEquipmentCategory" Clearable>
+                        @foreach (var category in EquipmentCategories)
+                        {
+                            <MudSelectItem T="string" Value="@category">@category</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                @if (ClientInput.EquipmentCategory is not null)
+                {
+                    <MudItem xs="12" sm="6" md="4">
+                        <MudSelect T="string" Label="@DirectoryResources.EquipmentType" Value="ClientInput.EquipmentSubcategory"
+                                   ValueChanged="ChangeEquipmentSubcategory" Clearable>
+                            @foreach (var category in EquipmentSubcategories)
+                            {
+                                <MudSelectItem T="string" Value="@category">@category</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                    <MudItem xs="12" sm="6" md="4">
+                        <DirectoryLookupSelect Label="@DirectoryResources.InstalledEquipment" @bind-Value="ClientInput.EquipmentId" Options="FilteredEquipment" />
+                    </MudItem>
+                }
+            </MudGrid>
+        </MudExpansionPanel>
+    </MudExpansionPanels>
+    <MudStack Row Wrap="Wrap.Wrap">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SearchAsync">@DirectoryResources.Search</MudButton>
+        <MudButton OnClick="@(() => OpenOrganizationAsync(Organization!.Id))"
+                   Disabled="@(Organization is null || Busy)">@DirectoryResources.OpenOrganization</MudButton>
+        <MudButton OnClick="ShowOrganizationContactsAsync" Disabled="@(Organization is null || Busy)">@DirectoryResources.ContactList</MudButton>
+        @if (!PickMode && CanCreateProject)
+        { <MudButton Disabled="@(Organization is not { IsDeleted: false })" OnClick="@(() => StartProjectAsync(Organization!.Id,null,Organization.Name))">@DirectoryResources.CreateProject</MudButton> }
+        @if (PickMode && AllowOrganizationOnly)
+        {
+            <MudButton OnClick="ChooseOrganizationAsync" Disabled="@(Organization is null || Organization.IsDeleted || Busy)">
+                @DirectoryResources.ChooseClientOnly
+            </MudButton>
+        }
+        @if (!PickMode && CanEdit)
+        {
+            <MudButton OnClick="@(() => OpenOrganizationAsync(null))" Disabled="Busy">@DirectoryResources.CreateClient</MudButton>
+            <MudButton OnClick="ChangeClientStateAsync" Disabled="@(Organization is null || Busy)">
+                @(Organization?.IsDeleted == true ? DirectoryResources.Restore : MainResources.Delete)
+            </MudButton>
+            <MudButton OnClick="CopyParent" Disabled="@(Organization is null || Organization.IsDeleted || Organization.ParentId.HasValue || Busy)">@DirectoryResources.CopyAsParent</MudButton>
+            <MudButton OnClick="SetAsChildAsync" Disabled="@(Organization is null || Organization.IsDeleted || Parent is null || Organization.Id == Parent.Id || Busy)">
+                @DirectoryResources.SetAsChild
+            </MudButton>
+        }
+        @if (!PickMode && CanExportList)
+        {
+            <MudButton OnClick="ExportClientsAsync" Disabled="Busy">@DirectoryResources.ExportSpreadsheet</MudButton>
+        }
+    </MudStack>
+    @if (Parent is not null)
+    {
+        <MudText Typo="Typo.body2">@string.Format(DirectoryResources.ParentSelected, Parent.Name)</MudText>
+    }
+    <div class="alb-client-list">
+        <BaseDataGridVirtual TItem="ClientRow" @key="ClientVersion" FullWidth UniformRows Height="@ListHeight" OverscanCount="DirectoryOverscanCount"
+                             ReadData="ReadClientsAsync" ShowButtons="false" SortMode="SortMode.None"
+                             SelectedRow="Organization" SelectedRowChanged="SelectOrganization" RowClassFunc="ClientRowClass"
+                             SelectedBgColor="@LayoutSrv.CurrentPalette.PrimaryDarken.ToString()"
+                             SelectedTextColor="@LayoutSrv.CurrentPalette.PrimaryContrastText.ToString()">
+            <DataGridColumns>
+                <PropertyColumn T="ClientRow" TProperty="string" Property="row => row.Name" Title="@DirectoryResources.Name" />
+                <PropertyColumn T="ClientRow" TProperty="string" Property="row => row.Address" Title="@MainResources.Address" />
+                <PropertyColumn T="ClientRow" TProperty="string" Property="row => row.Phone!" Title="@MainResources.Phone" />
+                <PropertyColumn T="ClientRow" TProperty="string" Property="row => row.Fax!" Title="@MainResources.Fax" />
+                <PropertyColumn T="ClientRow" TProperty="string" Property="row => row.Code!" Title="@DirectoryResources.ClientCode" />
+                <TemplateColumn T="ClientRow" Title="@MainResources.Status" HeaderClass="alb-client-status-column">
+                    <CellTemplate Context="cell">
+                        <div class="alb-client-statuses">
+                            @if (cell.Item.IsDeleted)
+                            {
+                                <span>@DirectoryResources.Archived</span>
+                            }
+                            @if (cell.Item.IsBlacklisted)
+                            {
+                                <span>@DirectoryResources.Blacklisted</span>
+                            }
+                            @if (cell.Item.ParentId.HasValue)
+                            {
+                                <span class="alb-client-has-parent">@DirectoryResources.HasParentOrganization</span>
+                            }
+                        </div>
+                    </CellTemplate>
+                </TemplateColumn>
+                <TemplateColumn T="ClientRow" Title="@DirectoryResources.SanctionsReview" HeaderClass="alb-client-sanctions-column">
+                    <CellTemplate Context="cell">
+                        @(cell.Item.IsSanctionsChecked ? DirectoryResources.SanctionsChecked : DirectoryResources.SanctionsReviewUnmarked)
+                    </CellTemplate>
+                </TemplateColumn>
+            </DataGridColumns>
+        </BaseDataGridVirtual>
+    </div>
+</MudStack>

@@ -1,26 +1,33 @@
-﻿using ALB.DataModel.Data;
+﻿using ALB.DataModel;
+using ALB.DataModel.Data;
 
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 using System.Globalization;
+using System.Security.Claims;
 
 namespace ALB.AppModel.Services;
 
-public class CultureService(IDbContextFactory<AlbDbContext> dbFactory) : ICultureService
+public class CultureService(
+    IDbContextFactory<AlbDbContext> dbFactory,
+    IOptions<IdentityOptions> identityOptions) : ICultureService
 {
-    public string Culture { get; set; } = string.Empty;
+    public string Culture { get; set; } = AppOptions.DefaultCulture;
 
     public void SetCulture(HttpContext context)
     {
         if (Culture == String.Empty)
         {
-            if (context.User.Identity?.Name == null) return;
+            if (context.User.Identity?.IsAuthenticated != true) return;
+            var identityId = context.User.FindFirstValue(identityOptions.Value.ClaimsIdentity.UserIdClaimType);
+            if (string.IsNullOrWhiteSpace(identityId)) return;
 
             using var db = dbFactory.CreateDbContext();
-            var userName = context.User.Identity.Name;
             var userCulture = (from x in db.Users
-                               where x.UserName == userName
+                               where x.IdentityUserId == identityId
                                select x.Culture).FirstOrDefault();
 
             if (userCulture == null) return;

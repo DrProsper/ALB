@@ -1,0 +1,120 @@
+@inherits DirectoryDialogBase
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.CompetitorEquipment</TitleContent>
+    <DialogContent>
+        @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+        <MudSelect T="short" @bind-Value="Tab" Label="@DirectoryResources.Competitor">
+            <MudSelectItem T="short" Value="AllTabs">@DirectoryResources.EquipmentTotal</MudSelectItem>
+            @for (short i = 1; i <= Manufacturers.Length; i++)
+            { <MudSelectItem T="short" Value="@i">@Manufacturers[i - 1]</MudSelectItem> }
+        </MudSelect>
+        @if (Tab > 0)
+        {
+            <MudTextField T="string" Label="@DirectoryResources.DepartmentLab" Value="@Cell(Tab,0,0).Text"
+                          ValueChanged="@((string v) => Cell(Tab,0,0).Text = v)" ReadOnly="@(!CanEdit)" Immediate MaxLength="100" />
+            @if (Tab == Manufacturers.Length)
+            {
+                @foreach (short index in new short[] { 1, 2 })
+                {
+                    <MudTextField T="string" Label="@string.Format(DirectoryResources.OtherManufacturer,index)" Value="@Cell(Tab,index,0).Text"
+                                  ValueChanged="@((string v) => Cell(Tab,index,0).Text = v)" Immediate ReadOnly="@(!CanEdit)" MaxLength="100" />
+                }
+            }
+        }
+        @if (MayConfigure)
+        {
+            <MudExpansionPanels Dense><MudExpansionPanel Text="@DirectoryResources.MatrixSetup">
+                @foreach (var (axis, values) in Axes)
+                {
+                    @foreach (var position in Enumerable.Range(0,values.Length))
+                    {
+                        <MudTextField T="string" Label="@values[position]" Value="@values[position]"
+                                      ValueChanged="@((string v) => ChangeCaption(axis, position, v))" Immediate />
+                    }
+                }
+                <MudButton Disabled="@(Busy || Changes.Count == 0)" OnClick="SaveCaptionsAsync">@MainResources.Save</MudButton>
+            </MudExpansionPanel></MudExpansionPanels>
+        }
+        <MudSimpleTable Dense Hover>
+            <thead><tr><th>@DirectoryResources.EquipmentType</th>
+                @if (Tab > 0) { @foreach (var label in Categories) { <th>@label</th> } }
+                <th>@DirectoryResources.EquipmentTotal</th></tr></thead>
+            <tbody>
+                @foreach (var (label, index) in Instruments.Select((name, i) => (name, (short)(i + 1))))
+                {
+                    <tr><td>@label</td>
+                    @if (Tab > 0)
+                    {
+                        @foreach (short column in NumericColumns)
+                        {
+                            var cell = Cell(Tab,index,column);
+                            <td><MudNumericField T="int?" @bind-Value="cell.Quantity" aria-label="@($"{label} {Categories[column - 1]}")"
+                                                 HideSpinButtons ReadOnly="@(!CanEdit)" Immediate /></td>
+                        }
+                    }
+                    <td>@Total(Tab,index)</td></tr>
+                }
+            </tbody>
+        </MudSimpleTable>
+    </DialogContent>
+    <DialogActions>
+        @if (CanEdit) { <MudButton Disabled="Busy" OnClick="SaveAsync">@MainResources.Save</MudButton> }
+        <MudButton OnClick="Close">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter] public Guid ClientId { get; set; }
+    private const short AllTabs = 0;
+    private readonly string[] Manufacturers = ["SHIMADZU", "WATHERS", "THERMO", "PERKIN", "ABSciex", "OTHERS"];
+    private readonly string[] Instruments = ["GC", "GC/MS", "GC/MS/MS", "LC", "LC/MS SQ", "LC/MS QQQ", "LC/MS Q-TOF (TOF)", "Dissolution", "ICP-OES", "ICP-MS", "AAS", "UV-VIS", "FT-IR", "CE"];
+    private static readonly short[] NumericColumns = [1, 2, 3];
+    private readonly string[] Categories = ["R&D", "QC", DirectoryResources.EquipmentOther];
+    private const int ManufacturerAxis = 1, InstrumentAxis = 2, CategoryAxis = 3;
+    private Dictionary<int,string[]> Axes => new() { [ManufacturerAxis]=Manufacturers, [InstrumentAxis]=Instruments, [CategoryAxis]=Categories };
+    private readonly Dictionary<(int,int), CompetitorMatrixCaption> Changes = [];
+    private bool MayConfigure;
+    private short Tab = 1;
+    private Dictionary<(short Tab, short Row, short Column), ClientCompetitorCell> Cells = [];
+    private HashSet<MatrixValue> Original = [];
+    protected override async Task LoadAsync()
+    {
+        Cells = (await Directory.GetCompetitorCellsAsync(ClientId)).ToDictionary(c => (c.Tab, c.Row, c.Column));
+        Original = Cells.Values.Select(MatrixValue.From).ToHashSet();
+        var principal = await Directory.GetPrincipalAsync();
+        MayConfigure = principal.IsInRole(AppOptions.AdminRole) || principal.IsInRole(DirectoryRights.RootRole);
+        foreach (var caption in await Directory.GetMatrixCaptionsAsync())
+            if (Axes.TryGetValue(caption.Axis,out var values) && (uint)caption.Position < values.Length)
+                values[caption.Position] = caption.Caption;
+    }
+    private void ChangeCaption(int axis,int position,string value)
+    {
+        Axes[axis][position] = value;
+        Changes[(axis,position)] = new CompetitorMatrixCaption { Axis=axis,Position=position,Caption=value };
+    }
+    private Task SaveCaptionsAsync() => RunAsync(async () => { await Directory.SaveMatrixCaptionsAsync(Changes.Values.ToArray()); Changes.Clear(); });
+    private ClientCompetitorCell Cell(short tab, short row, short column)
+    {
+        var key = (tab, row, column);
+        if (!Cells.TryGetValue(key, out var item))
+            Cells[key] = item = new ClientCompetitorCell { ClientId = ClientId, Tab = tab, Row = row, Column = column };
+        return item;
+    }
+    private int? Total(short tab, short row)
+    {
+        var sum = Cells.Values.Where(c => c.Tab > 0 && (tab == AllTabs || c.Tab == tab) && c.Row == row && NumericColumns.Contains(c.Column)).Sum(c => c.Quantity ?? 0);
+        return sum == 0 ? null : sum;
+    }
+    private Task SaveAsync() => RunAsync(async () =>
+    {
+        // ALBASE хранила и итоги. Обновляем их из ввода по всем вкладкам в той же транзакции.
+        for (short row = 1; row <= Instruments.Length; row++)
+        {
+            for (short tab = 1; tab <= Manufacturers.Length; tab++) Cell(tab,row,4).Quantity = Total(tab,row);
+            Cell(AllTabs,row,1).Quantity = Total(AllTabs,row);
+        }
+        await Directory.SaveCompetitorCellsAsync(ClientId, Cells.Values.ToArray(), Original);
+        Dialog.Close(DialogResult.Ok(true));
+    });
+}

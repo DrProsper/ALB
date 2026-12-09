@@ -1,0 +1,14 @@
+@using ALB.AppModel.Models.AddressModels
+
+<BaseDataGridVirtual TItem="StreetListRow" @ref="Grid" Title="@DirectoryResources.Streets"
+                     Height="420" Width="350" ReadData="ReadAsync" ShowButtons="CanEdit" AddSearchString OnSearch="SearchAsync"
+                     SelectedRow="@Selected" SelectedRowChanged="Select"
+                     SortMode="SortMode.None" AddRow="AddAsync" EditRow="EditAsync"
+                     DeleteRow="ChangeStateAsync" DeleteText="@(Selected?.IsDeleted == true ? DirectoryResources.Restore : MainResources.Delete)"
+                     SelectedBgColor="@LayoutSrv.CurrentPalette.PrimaryDarken.ToString()"
+                     SelectedTextColor="@LayoutSrv.CurrentPalette.PrimaryContrastText.ToString()">
+    <DataGridColumns>
+        <PropertyColumn T="StreetListRow" TProperty="string" Property="street => street.Name" Title="@DirectoryResources.Street" />
+        <PropertyColumn T="StreetListRow" TProperty="string" Property="street => street.Type!" Title="@DirectoryResources.StreetType" />
+    </DataGridColumns>
+</BaseDataGridVirtual>

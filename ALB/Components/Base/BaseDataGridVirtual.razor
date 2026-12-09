@@ -16,7 +16,9 @@
     </MudStack>
     <MudStack Style="@GridWidth">
         <MudDataGrid T="TItem" @ref="DtGrid" Hover Elevation="5" Height="@GridHeight"
-                     Virtualize VirtualizeServerData="ServerData"
+                     Class="@(UniformRows ? "alb-uniform-grid" : null)" Style="@GridRowStyle"
+                     ItemSize="@(UniformRows ? UniformRowHeight : DefaultRowHeight)"
+                     Virtualize VirtualizeServerData="ServerData" OverscanCount="OverscanCount"
                      Columns="DataGridColumns" ColumnResizeMode="ResizeMode.Column"
                      SortMode="@SortMode" AllowUnsorted
                      SelectedItem="@SelectedRow"
@@ -31,17 +33,20 @@
                         <MudTooltip Text="@MainResources.New">
                             <MudIconButton Class="b-new" Size="Size.Small"
                                            Icon="@Icons.Material.Filled.AddCircle"
+                                           aria-label="@MainResources.New"
                                            OnClick="@AddRow" />
                         </MudTooltip>
                         <MudTooltip Text="@MainResources.Edit">
                             <MudIconButton Class="b-main" Size="Size.Small"
                                            Icon="@Icons.Material.Filled.EditNote"
+                                           aria-label="@MainResources.Edit"
                                            Disabled="@(SelectedRow is null)"
                                            OnClick="@EditRow" />
                         </MudTooltip>
-                        <MudTooltip Text="@MainResources.Delete">
+                        <MudTooltip Text="@DeleteText">
                             <MudIconButton Class="b-delete" Size="Size.Small"
                                            Icon="@Icons.Material.Filled.Delete"
+                                           aria-label="@DeleteText"
                                            Disabled="@(SelectedRow is null)"
                                            OnClick="@DeleteRow" />
                         </MudTooltip>
@@ -58,7 +63,6 @@
                     }
                 </MudStack>
             </ToolBarContent>
-            <LoadingContent><Loading /></LoadingContent>
             <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
             <LoadingContent>@MainResources.Loading</LoadingContent>
             <PagerContent>
@@ -78,7 +82,7 @@
         @MainResources.Edit
     </MudMenuItem>
     <MudMenuItem Icon="@Icons.Material.Filled.Info" OnClick="@DeleteRow">
-        @MainResources.Delete
+        @DeleteText
     </MudMenuItem>
 </MudMenu>
 

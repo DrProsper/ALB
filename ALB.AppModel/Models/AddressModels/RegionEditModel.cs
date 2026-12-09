@@ -20,14 +20,16 @@ public class RegionEditModel : BaseEditModel<Region>
 
     protected override async Task SaveDataAsync()
     {
+        var user = await Service.AuthUser().GetUserAsync()
+            ?? throw new InvalidOperationException(AdminResources.UserProfileRequired);
         if (IsNewRecord)
         {
             Data.CountryId = defaultCountryId;
-            Data.AuthorId = Service.AuthUser().User.UserId;
+            Data.AuthorId = user.UserId;
             await Db.Regions.AddAsync(Data);
         }
 
-        Data.OwnerId = Service.AuthUser().User.UserId;
+        Data.OwnerId = user.UserId;
         await Db.SaveChangesAsync();
         //TODO Наладить ведение журнала операций с записями в базу
 

@@ -6,12 +6,15 @@ namespace ALB.IdentityModel.Services;
 
 public interface IUsersRolesService
 {
-    Task<ListData<IdentityRole>> GetRolesAsync(ListOptions options);
+    Task<ListData<IdentityRole>> GetRolesAsync(ListOptions options, CancellationToken cancellationToken = default);
     Task<RoleInputModel?> GetRoleByNameAsync(string roleName);
-    Task<RoleInputModel> GetRoleByIdAsync(string roleId);
-    Task<ListData<ApplicationUser>> GetUsersAsync(string? roleId, ListOptions options);
-    Task<UsersRolesResult> DeleteRoleAsync(string roleId);
-    Task<UsersRolesResult> DeleteUserAsync(string userId);
+    Task<RoleInputModel> GetRoleByIdAsync(string? roleId);
+    Task<IdentityResult> SaveRoleAsync(string? roleId, string name, string requiredRoleName);
+    Task<ListData<ApplicationUser>> GetUsersAsync(string? roleId, ListOptions options,
+        CancellationToken cancellationToken = default);
+    Task<UserInputModel> GetUserByIdAsync(string? userId);
+    Task<UsersRolesResult> DeleteRoleAsync(string roleId, string requiredRoleName);
+    Task<UsersRolesResult> SetUserDisabledAsync(string userId, bool disabled);
 
     // UserManager / RoleManager related methods moved from UserEditor
     Task<IReadOnlyCollection<string>> GetAllRoleNamesAsync();

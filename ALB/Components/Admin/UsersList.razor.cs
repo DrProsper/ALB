@@ -4,115 +4,104 @@ using ALB.DataModel.Users;
 using ALB.IdentityModel.Data;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
-
-using Microsoft.AspNetCore.Authorization;
+using System.Text.Encodings.Web;
 
 namespace ALB.Components.Admin;
 
-[Authorize(Roles = AppOptions.AdminRole)]
-
 public partial class UsersList
 {
-    [CascadingParameter(Name = "UserSettings")] protected UserSettings Settings { get; set; }
+    private const string AccountStateErrorLog = "Admin could not change account status.";
+
+    [CascadingParameter(Name = nameof(UserSettings))] private UserSettings? Settings { get; set; }
     [Inject] private IUsersRolesService UsersRoles { get; set; } = null!;
-    //[Inject] public IUserSettingsService UserSettingsService { get; set; } = null!;
-    [Parameter] public string? RoleId { get; set;}
+    [Parameter] public string? RoleId { get; set; }
 
-    protected override async Task OnParametersSetAsync()
-    {
-        await DataGrid.ReloadServerData();
-        await base.OnParametersSetAsync();
-    }
-
+    private BaseDataGridVirtual<ApplicationUser> DataGrid { get; set; } = null!;
     private ApplicationUser? SelectedRow { get; set; }
-    private BaseDataGridVirtual<ApplicationUser> DataGrid { get; set; } = new();
-    
-    //private bool ShowDeleted { get; set; }
-    
-    private string? searchString = null;
+    private string? searchString;
+    private (string? RoleId, bool ShowDeleted)? lastFilter;
+    private bool reloadPending;
+    private string AccountAction => SelectedRow?.IsDeleted == true
+        ? AdminResources.EnableAccount
+        : AdminResources.DisableAccount;
 
-    private async Task AddRow()
+    protected override void OnParametersSet()
     {
-        SelectedRow = new();
-        await OpenEditor(SelectedRow, true);
-    }
-
-    private async Task EditRow()
-    {
-        if (SelectedRow != null)
+        var filter = (RoleId, Settings?.ShowDeletedRecords == true);
+        if (lastFilter is { } previous && previous != filter)
         {
-            await OpenEditor(SelectedRow, false);
+            SelectedRow = null;
+            reloadPending = true;
         }
+
+        lastFilter = filter;
     }
 
-    private async Task OpenEditor(ApplicationUser user, bool modeAdd)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        var param = new DialogParameters<UserEditor>
-        {
-            { x => x.User, user },
-            { x => x.ModeAdd, modeAdd}
-        };
-        var dialog = await DialogService.ShowAsync<UserEditor>(param);
+        // При первом рендере виртуальная таблица читает данные сама. Обновления идут после установки @ref.
+        if (!reloadPending) return;
 
-        var result = await dialog.Result;
-        if (!(result == null || result.Canceled || result.Data == null))
+        reloadPending = false;
+        await DataGrid.ReloadServerData();
+    }
+
+    private Task AddRow() => OpenEditorAsync(null);
+
+    private Task EditRow() => SelectedRow is { } user ? OpenEditorAsync(user.Id) : Task.CompletedTask;
+
+    private async Task OpenEditorAsync(string? userId)
+    {
+        var parameters = new DialogParameters<UserEditor> { { editor => editor.UserId, userId } };
+        var dialog = await DialogService.ShowAsync<UserEditor>(parameters);
+        await dialog.Result;
+
+        // Аккаунт может сохраниться до ошибки в другой базе при создании его профиля.
+        SelectedRow = null;
+        await DataGrid.ReloadServerData();
+    }
+
+    private async Task ChangeAccountStateAsync()
+    {
+        var user = SelectedRow;
+        if (user is null) return;
+        if (!await MessageService.Confirm(HtmlEncoder.Default.Encode(user.UserName ?? user.Id), AccountAction)) return;
+
+        try
         {
+            var result = await UsersRoles.SetUserDisabledAsync(user.Id, !user.IsDeleted);
+            if (!result.Succeeded)
+            {
+                await MessageService.Error(string.Join(Environment.NewLine, result.Errors));
+                return;
+            }
+
+            SelectedRow = null;
             await DataGrid.ReloadServerData();
         }
-    }
-
-    private async Task DeleteRow()
-    {
-        if (SelectedRow != null)
+        catch (Exception exception)
         {
-            if (await MessageService.Confirm(
-                    string.Format(MessagesResources.Confirm_to_delete__0_,
-                        $"user {SelectedRow.UserName}"), MainResources.Confirmation))
-            {
-                if (SelectedRow != null)
-                {
-                    var result = await UsersRoles.DeleteUserAsync(SelectedRow.Id);
-                    if (result.Succeeded)
-                    {
-                        await Refresh();
-                    }
-                    else
-                    {
-                        await MessageService.Error(result.ToString());
-                    }
-                }
-            }
+            Log.LogError(exception, AccountStateErrorLog);
+            await MessageService.Error(ErrorMessagesResources.Error_occured);
         }
-        await DataGrid.ReloadServerData();
     }
 
     private async Task<GridData<ApplicationUser>> ReadData(GridStateVirtualize<ApplicationUser> state,
-        CancellationToken token,
-        ListOptions listOptions)
+        CancellationToken token, ListOptions listOptions)
     {
-        if (token.IsCancellationRequested) return new GridData<ApplicationUser>();
+        listOptions.SetSearch([nameof(ApplicationUser.UserName), nameof(ApplicationUser.Email)], searchString)
+            .WithDeleted(Settings?.ShowDeletedRecords == true);
 
-        listOptions = listOptions.SetSearch(["UserName", "Email"], searchString)
-            .WithDeleted(Settings.ShowDeletedRecords);
-        
-        var result = await UsersRoles.GetUsersAsync(RoleId, listOptions);
-        
+        var result = await UsersRoles.GetUsersAsync(RoleId, listOptions, token);
         return new GridData<ApplicationUser> { Items = result.Items, TotalItems = result.TotalItems };
     }
 
     private async Task OnSearch(string text)
     {
         searchString = text;
-        await Refresh();
-    }
-
-    private void ChangeSelectedRow(ApplicationUser arg)
-    {
-        SelectedRow = arg;
-    }
-
-    private async Task Refresh()
-    {
+        SelectedRow = null;
         await DataGrid.ReloadServerData();
     }
+
+    private void ChangeSelectedRow(ApplicationUser? user) => SelectedRow = user;
 }

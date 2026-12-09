@@ -1,0 +1,132 @@
+@inherits DirectoryListBase
+
+<MudStack Spacing="3">
+    @if (!PickMode)
+    {
+        <MudStack Row Wrap="Wrap.Wrap">
+            <MudButton OnClick="OpenEventsAsync">@DirectoryResources.Events</MudButton>
+            <MudButton OnClick="OpenNotificationsAsync">@DirectoryResources.MyNotifications</MudButton>
+        </MudStack>
+    }
+    @if (Error is not null)
+    {
+        <MudAlert Severity="Severity.Error">@Error</MudAlert>
+    }
+
+    <MudGrid Spacing="2">
+        <MudItem xs="12" sm="4">
+            <DirectoryOrganizationSelect Label="@DirectoryResources.Organization" @bind-Value="ContactOrganization" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudTextField T="string" Label="@DirectoryResources.Name" @bind-Value="ContactInput.Name"
+                          Clearable Immediate OnKeyDown="SearchOnEnterAsync" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudTextField T="string" Label="@MainResources.Phone" @bind-Value="ContactInput.Phone"
+                          Clearable Immediate OnKeyDown="SearchOnEnterAsync" />
+        </MudItem>
+    </MudGrid>
+    <MudExpansionPanels Dense Elevation="0">
+        <MudExpansionPanel Text="@DirectoryResources.FilterResults">
+            <DirectoryTextFields Fields="ContactFields" />
+            <MudGrid Spacing="2" Class="mt-1">
+                <MudItem xs="12" sm="6" md="4">
+                    <MudAutocomplete T="string" Label="@MainResources.Department" @bind-Value="ContactInput.Department"
+                                     SearchFunc="FindDepartmentsAsync" Clearable CoerceValue ResetValueOnEmptyText />
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <DirectoryLookupSelect Label="@DirectoryResources.Profile" Options="Profiles" @bind-Value="ContactInput.ProfileId" />
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <MudDatePicker Label="@DirectoryResources.CreatedAfter" @bind-Date="CreatedAfter" Clearable Editable />
+                </MudItem>
+                <MudItem xs="12" sm="6" md="4">
+                    <MudSelect T="LanguageId" Label="@DirectoryResources.SearchLanguage" @bind-Value="ContactInput.Language">
+                        @foreach (var language in SearchLanguages)
+                        {
+                            <MudSelectItem T="LanguageId" Value="language">@Languages.Name(language)</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+            </MudGrid>
+            <MudStack Row Wrap="Wrap.Wrap">
+                <MudCheckBox T="bool" Label="@DirectoryResources.OnlyWithEmail" @bind-Value="ContactInput.OnlyWithEmail" />
+            </MudStack>
+        </MudExpansionPanel>
+    </MudExpansionPanels>
+    <MudStack Row Wrap="Wrap.Wrap">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SearchAsync">@DirectoryResources.Search</MudButton>
+        <MudButton OnClick="@(() => OpenContactAsync(Person!.Id))" Disabled="@(Person is null || Busy)">@DirectoryResources.OpenContact</MudButton>
+        @if (!PickMode && CanCreateProject)
+        { <MudButton Disabled="@(Person is not { IsDeleted: false })" OnClick="@(() => StartProjectAsync(Person!.ClientId,Person.Id,Person.ClientName))">@DirectoryResources.CreateProject</MudButton> }
+        @if (PickMode)
+        {
+            <MudButton OnClick="ChooseContactAsync" Disabled="@(Person is null || Person.IsDeleted || Busy)">@MainResources.Select</MudButton>
+        }
+        @if (!PickMode && CanEdit)
+        {
+            <MudButton OnClick="@(() => OpenContactAsync(null))" Disabled="Busy">@DirectoryResources.CreateContact</MudButton>
+            <MudButton OnClick="ChangeContactStateAsync" Disabled="@(Person is null || Busy)">
+                @(Person?.IsDeleted == true ? DirectoryResources.Restore : MainResources.Delete)
+            </MudButton>
+            <MudButton OnClick="AddMarkedToEventAsync" Disabled="@(ActiveEvent is null || Marked.Count == 0 || Busy)">@DirectoryResources.AddToEvent</MudButton>
+        }
+        @if (!PickMode)
+        {
+            <MudButton Disabled="Busy" OnClick="MarkResultsAsync">@DirectoryResources.MarkAll</MudButton>
+            <MudButton Disabled="@(Marked.Count == 0 || Busy)" OnClick="ClearMarksAsync">@DirectoryResources.ClearMarks</MudButton>
+        }
+        @if (!PickMode && CanExportList)
+        {
+            <MudButton OnClick="ExportContactsAsync" Disabled="Busy">@DirectoryResources.ExportSpreadsheet</MudButton>
+        }
+        @if (!PickMode && CanExportMailing)
+        {
+            <MudCheckBox T="bool" Label="@DirectoryResources.MailingWithEmail" @bind-Value="MailingOnlyWithEmail" />
+            <MudCheckBox T="bool" Label="@DirectoryResources.ExcludeRu" Disabled="@(!MailingOnlyWithEmail)" @bind-Value="MailingExcludeRu" />
+            <MudButton OnClick="ExportMailingAsync" Disabled="Busy">@DirectoryResources.ExportMailing</MudButton>
+        }
+    </MudStack>
+    @if (!PickMode)
+    {
+        <MudStack Row Wrap="Wrap.Wrap">
+            <MudText Typo="Typo.body2">@string.Format(DirectoryResources.MarkedCount, Marked.Count)</MudText>
+            @if (ActiveEvent is not null)
+            {
+                <MudText Typo="Typo.body2">@DirectoryResources.ActiveEvent @ActiveEvent.Name</MudText>
+            }
+        </MudStack>
+    }
+    <BaseDataGridVirtual TItem="ContactRow" @key="ContactVersion" FullWidth UniformRows Height="@ListHeight" OverscanCount="DirectoryOverscanCount"
+                         ReadData="ReadContactsAsync" ShowButtons="false"
+                         SortMode="SortMode.None" SelectedRow="Person" SelectedRowChanged="SelectContact" RowClassFunc="ContactRowClass"
+                         SelectedBgColor="@LayoutSrv.CurrentPalette.PrimaryDarken.ToString()"
+                         SelectedTextColor="@LayoutSrv.CurrentPalette.PrimaryContrastText.ToString()">
+        <DataGridColumns>
+            @if (!PickMode)
+            {
+                <TemplateColumn T="ContactRow" Title="@MainResources.Select">
+                    <CellTemplate Context="cell">
+                        <MudCheckBox T="bool" Dense Value="@Marked.Contains(cell.Item.Id)" Disabled="cell.Item.IsDeleted"
+                                     aria-label="@cell.Item.Name" ValueChanged="@((bool value) => MarkAsync(cell.Item.Id, value))" />
+                    </CellTemplate>
+                </TemplateColumn>
+            }
+            <PropertyColumn T="ContactRow" TProperty="string" Property="row => row.Name" Title="@DirectoryResources.Name" />
+            <PropertyColumn T="ContactRow" TProperty="string" Property="row => row.ClientName" Title="@DirectoryResources.Organization" />
+            <PropertyColumn T="ContactRow" TProperty="string" Property="row => row.JobTitle!" Title="@DirectoryResources.JobTitle" />
+            <PropertyColumn T="ContactRow" TProperty="string" Property="row => row.Department!" Title="@MainResources.Department" />
+            <PropertyColumn T="ContactRow" TProperty="string" Property="row => row.Phone!" Title="@MainResources.Phone" />
+            <PropertyColumn T="ContactRow" TProperty="string" Property="row => row.Email!" Title="@MainResources.Email" />
+            <TemplateColumn T="ContactRow" Title="@DirectoryResources.ClientFlags">
+                <CellTemplate Context="cell">
+                    @if (cell.Item.IsDeleted) { <MudIcon Icon="@Icons.Material.Filled.Delete" Title="@DirectoryResources.Archived" /> }
+                    @if (cell.Item.IsBlacklisted) { <MudIcon Icon="@Icons.Material.Filled.Block" Title="@DirectoryResources.Blacklisted" /> }
+                    @if (cell.Item.HasEvents) { <MudIcon Icon="@Icons.Material.Filled.Event" Title="@DirectoryResources.Events" /> }
+                    @if (cell.Item.HasEquipment) { <MudIcon Icon="@Icons.Material.Filled.Science" Title="@DirectoryResources.Equipment" /> }
+                    @if (cell.Item.IsExported) { <MudIcon Icon="@Icons.Material.Filled.FileDownloadDone" Title="@DirectoryResources.Exported" /> }
+                </CellTemplate>
+            </TemplateColumn>
+        </DataGridColumns>
+    </BaseDataGridVirtual>
+</MudStack>

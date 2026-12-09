@@ -1,0 +1,14 @@
+<MudSelect T="Guid?" Label="@Label" Value="@Value" ValueChanged="@ValueChanged" Clearable Disabled="Disabled">
+    @foreach (var option in Options)
+    {
+        <MudSelectItem T="Guid?" Value="@((Guid?)option.Id)">@option.Name</MudSelectItem>
+    }
+</MudSelect>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public Guid? Value { get; set; }
+    [Parameter] public EventCallback<Guid?> ValueChanged { get; set; }
+    [Parameter] public IReadOnlyList<LookupOption> Options { get; set; } = [];
+    [Parameter] public bool Disabled { get; set; }
+}

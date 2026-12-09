@@ -1,0 +1,70 @@
+@inherits DirectoryDialogBase
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.Subscriptions</TitleContent>
+    <DialogContent>
+        @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+        <MudTable T="SubscriptionRow" Items="Rows" Dense Hover>
+            <HeaderContent><MudTh>@DirectoryResources.Recipient</MudTh><MudTh>@DirectoryResources.SubscriptionType</MudTh><MudTh /></HeaderContent>
+            <RowTemplate Context="row">
+                <MudTd>@row.Recipient</MudTd><MudTd>@SubscriptionNames.Get(row.Kind)</MudTd>
+                <MudTd>@if (CanEdit) {
+                    <MudButton Disabled="Busy" OnClick="@(() => Edit(row))">@MainResources.Edit</MudButton>
+                    <MudButton Disabled="Busy" OnClick="@(() => DeleteAsync(row))">@MainResources.Delete</MudButton>
+                }</MudTd>
+            </RowTemplate>
+            <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
+        </MudTable>
+        @if (Editing)
+        {
+            <DirectoryLookupSelect Label="@DirectoryResources.Recipient" @bind-Value="Recipient" Options="Staff" Disabled="@(!CanAssign)" />
+            <MudSelect T="DirectorySubscriptionKind" @bind-Value="Kind" Label="@DirectoryResources.SubscriptionType">
+                @foreach (var value in Enum.GetValues<DirectorySubscriptionKind>())
+                { <MudSelectItem Value="@value">@SubscriptionNames.Get(value)</MudSelectItem> }
+            </MudSelect>
+            <MudButton OnClick="SaveAsync" Disabled="@(Busy || Recipient is null)">@MainResources.Save</MudButton>
+            <MudButton OnClick="@(() => Editing = false)">@MainResources.Cancel</MudButton>
+        }
+    </DialogContent>
+    <DialogActions>
+        @if (CanEdit) { <MudButton OnClick="@(() => Edit(null))">@MainResources.Add</MudButton> }
+        <MudButton OnClick="Close">@MainResources.Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter] public Guid ClientId { get; set; }
+    private IReadOnlyList<SubscriptionRow> Rows = [];
+    private IReadOnlyList<LookupOption> Staff = [];
+    private Guid? Id, Recipient, Actor;
+    private DirectorySubscriptionKind Kind;
+    private bool CanAssign, Editing;
+
+    protected override async Task LoadAsync()
+    {
+        var principal = await Directory.GetPrincipalAsync();
+        CanAssign = principal.IsInRole(AppOptions.AdminRole) || DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
+        Actor = (await CurrentUser.GetUserAsync())?.UserId;
+        Staff = await Directory.GetStaffAsync();
+        await ReloadAsync();
+    }
+    private async Task ReloadAsync() => Rows = await Directory.GetSubscriptionsAsync(ClientId);
+    private void Edit(SubscriptionRow? row)
+    {
+        Id = row?.Id; Recipient = row?.RecipientId ?? Actor;
+        Kind = row?.Kind ?? DirectorySubscriptionKind.ContactChanged; Editing = true;
+    }
+    private Task SaveAsync() => RunAsync(async () =>
+    {
+        await Directory.SaveSubscriptionAsync(ClientId, Id, Recipient!.Value, Kind);
+        Editing = false;
+        await ReloadAsync();
+    });
+    private Task DeleteAsync(SubscriptionRow row) => RunAsync(async () =>
+    {
+        if (!await MessageService.Confirm(string.Format(MessagesResources.Confirm_to_delete__0_, SubscriptionNames.Get(row.Kind)))) return;
+        await Directory.RemoveSubscriptionAsync(row.Id);
+        Editing = false;
+        await ReloadAsync();
+    });
+}

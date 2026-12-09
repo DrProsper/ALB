@@ -32,20 +32,12 @@ public class AddressService(IDbContextFactory<AlbDbContext> dbContextFactory, IL
 
     public async Task<IEnumerable<ListItem<Guid>>> CountryListItemsAsync(string searchName = "")
     {
-        DbContext = await dbContextFactory.CreateDbContextAsync();
-        var list = from x in DbContext.Countries
-                   from y in x.Names
-                   where y.LanguageId == langService.CurrentLanguageId &&
-                         EF.Functions.ILike(y.Name, searchName.ToIlike())
-                   select new ListItem<Guid>(y.Id, y.Name);
-        /*
-        if (!String.IsNullOrEmpty(searchName))
-        {
-            list = list.Where(c => ));
-        }
-        */
-        var u = await list.ToListAsync();
-        return u;
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        var countries = db.Countries.AsNoTracking().Where(x => !x.IsDeleted || IncludeDeleted);
+        return await WithDisplayNames(countries, langService.CurrentLanguageId)
+            .Where(item => EF.Functions.ILike(item.String, searchName.ToIlike()))
+            .OrderBy(item => item.String)
+            .ToListAsync();
     }
 
     public async Task<int> DeleteCountryAsync(Guid id, bool forceDelete = false)
@@ -85,11 +77,27 @@ public class AddressService(IDbContextFactory<AlbDbContext> dbContextFactory, IL
 
     public string CountryName(Guid id, Language language)
     {
-        throw new NotImplementedException();
+        using var db = dbContextFactory.CreateDbContext();
+        return CountryNameQuery(db, id, language).FirstOrDefault() ?? string.Empty;
     }
+
     public async Task<string> CountryNameAsync(Guid id, Language language)
     {
-        throw new NotImplementedException();
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        return await CountryNameQuery(db, id, language).FirstOrDefaultAsync() ?? string.Empty;
+    }
+
+    private IQueryable<string> CountryNameQuery(AlbDbContext db, Guid id, Language language)
+    {
+        var countries = db.Countries.AsNoTracking().Where(country => country.Id == id);
+        // Основное имя подставляем при просмотре. При явном выборе языка требуется его перевод.
+        var languageId = language?.LanguageId ?? LanguageId.None;
+        if (languageId == LanguageId.None)
+            return WithDisplayNames(countries, langService.CurrentLanguageId).Select(item => item.String);
+
+        return countries.SelectMany(country => country.Names)
+            .Where(name => name.LanguageId == languageId && name.Name.Trim() != "")
+            .Select(name => name.Name);
     }
 
 
@@ -237,10 +245,9 @@ public class AddressService(IDbContextFactory<AlbDbContext> dbContextFactory, IL
     {
         if (countryId == Guid.Empty) return Enumerable.Empty<ListItem<Guid>>();
 
-        //options.SortColumn ??= "String";
-        var cities = await CityListQuery(countryId, regionId, options)
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        var cities = await CityListQuery(db, countryId, regionId, options)
             .GetPage(options)
-            .AsNoTracking()
             .ToListAsync();
         return cities;
     }
@@ -248,7 +255,8 @@ public class AddressService(IDbContextFactory<AlbDbContext> dbContextFactory, IL
     public async Task<int> CityListCountAsync(Guid countryId, Guid? regionId, ListOptions options)
     {
         if (countryId == Guid.Empty) return 0;
-        return await CityListQuery(countryId, regionId, options).CountAsync();
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        return await CityListQuery(db, countryId, regionId, options).CountAsync();
     }
 
     private IQueryable<City> GetCityQuery(AlbDbContext db, Guid id, bool withNames)
@@ -266,38 +274,32 @@ public class AddressService(IDbContextFactory<AlbDbContext> dbContextFactory, IL
         return c;
     }
 
-    private IQueryable<ListItem<Guid>> CityListQuery(Guid countryId, Guid? regionId, ListOptions options)
+    private IQueryable<ListItem<Guid>> CityListQuery(AlbDbContext db, Guid countryId, Guid? regionId, ListOptions options)
     {
-        var languageId = langService.CurrentLanguageId;
+        var cities = db.Cities.AsNoTracking()
+            .Where(city => city.CountryId == countryId && (!city.IsDeleted || IncludeDeleted));
+        // Пустой выбор региона оставляет города всей страны, включая города без региона.
+        if (string.IsNullOrEmpty(options.SearchString) && regionId.HasValue && regionId != Guid.Empty)
+            cities = cities.Where(city => city.RegionId == regionId);
 
-        DbContext = dbContextFactory.CreateDbContext();
-        IQueryable<ListItem<Guid>> queryable;
+        var names = WithDisplayNames(cities, langService.CurrentLanguageId);
+        if (!string.IsNullOrEmpty(options.SearchString))
+            names = names.Where(item => EF.Functions.ILike(item.String, options.SearchString.ToIlike()));
 
-        // при поиске региона не учитываем страну
-        if (string.IsNullOrEmpty(options.SearchString))
-        {
-            queryable = from city in DbContext.Cities
-                        from name in city.Names
-                        where city.CountryId == countryId
-                              && (regionId == null || city.RegionId == regionId)
-                              && name.LanguageId == languageId
-                              && (!city.IsDeleted || city.IsDeleted == IncludeDeleted)
-                        orderby name.Name
-                        select new ListItem<Guid>(city.Id, name.Name);
-        }
-        else
-        {
-            queryable = from city in DbContext.Cities
-                        from name in city.Names
-                        where city.CountryId == countryId
-                              && name.LanguageId == languageId  
-                              && EF.Functions.ILike(name.Name, options.SearchString.ToIlike())
-                              && (!city.IsDeleted || city.IsDeleted == IncludeDeleted)
-                        orderby name.Name
-                        select new ListItem<Guid>(city.Id, name.Name);
-        }
-        return queryable;
+        return names.OrderBy(item => item.String).ThenBy(item => item.Id);
     }
+
+    private static IQueryable<ListItem<Guid>> WithDisplayNames(
+        IQueryable<AddressObject> addresses, LanguageId languageId) =>
+        addresses.Select(address => new ListItem<Guid>
+        {
+            Id = address.Id,
+            String = address.Names.Where(name => name.Name.Trim() != "")
+                .OrderBy(name => name.LanguageId == languageId ? 0 : name.LanguageId == address.PrimaryLanguageId ? 1 : 2)
+                .ThenBy(name => name.LanguageId)
+                .Select(name => name.Name)
+                .FirstOrDefault() ?? string.Empty
+        });
 
     public async Task<int> DeleteCityAsync(Guid id, bool forceDelete = false)
     {
@@ -316,21 +318,18 @@ public class AddressService(IDbContextFactory<AlbDbContext> dbContextFactory, IL
         return 1;
     }
 
-    public async Task<IEnumerable<ListItem<Guid>>> CityTypesList()
+    public async Task<IEnumerable<ListItem<Guid>>> CityTypesList(Guid selectedTypeId = default)
     {
-        var languageId = langService.CurrentLanguageId;
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        var types = await WithDisplayNames(db.AddressObjects.AsNoTracking()
+                .Where(type => type.ObjectType == AddressObjectType.CityType && !type.IsDeleted), langService.CurrentLanguageId)
+            .OrderBy(item => item.Id).ToListAsync();
 
-        DbContext = await dbContextFactory.CreateDbContextAsync();
-
-        var queryable = from cityType in DbContext.AddressObjects
-                        from name in cityType.Names
-                        where name.LanguageId == languageId
-                              && !cityType.IsDeleted
-                              && cityType.ObjectType == AddressObjectType.CityType
-                        orderby name.Name
-                        select new ListItem<Guid>(cityType.Id, name.Name);
-        return await queryable.AsNoTracking()
-            .ToListAsync();
+        // Импортированные варианты могут иметь одинаковую подпись при разных переводах. При правке сохраняем выбранный GUID.
+        return types.GroupBy(item => item.String.Trim(), StringComparer.CurrentCultureIgnoreCase)
+            .Select(group => group.FirstOrDefault(item => item.Id == selectedTypeId) ?? group.First())
+            .OrderBy(item => item.String, StringComparer.CurrentCultureIgnoreCase)
+            .ToArray();
     }
 
     #endregion City

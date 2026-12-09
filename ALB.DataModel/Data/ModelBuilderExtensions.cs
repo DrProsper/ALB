@@ -5,6 +5,8 @@ namespace ALB.DataModel.Data;
 
 public static class ModelBuilderExtensions
 {
+    private const string CharacterVaryingType = "character varying";
+
     public static void AddConcurencyTokens(this ModelBuilder modelBuilder)
     {
         var entityTypes = modelBuilder.Model.GetEntityTypes()
@@ -12,7 +14,7 @@ public static class ModelBuilderExtensions
         foreach (var entityType in entityTypes)
         {
             modelBuilder.Entity(entityType.ClrType)
-                .Property("Xmin")
+                .Property(nameof(IHasConcurrencyToken.Xmin))
                 .IsRowVersion();
         }
     }
@@ -37,7 +39,7 @@ public static class ModelBuilderExtensions
                 {
                     modelBuilder.Entity(entityClass)
                         .Property(property.Name)
-                        .HasColumnType($"character varying({maxLengh})")
+                        .HasColumnType($"{CharacterVaryingType}({maxLengh})")
                         .HasMaxLength((int)maxLengh);
                 }
             }
@@ -50,14 +52,14 @@ public static class ModelBuilderExtensions
                                      ) && Nullable.GetUnderlyingType(p.PropertyType) == null &&
                                      p.CustomAttributes.All(c => c.AttributeType != typeof(DefaultValueAttribute))))
             {
-                string defaultValueSql = "false";
+                string defaultValueSql = PostgreSqlDefaults.False;
                 if (property.PropertyType == typeof(string))
                 {
-                    defaultValueSql = "''";
+                    defaultValueSql = PostgreSqlDefaults.EmptyText;
                 }
                 else if (property.PropertyType == typeof(int))
                 {
-                    defaultValueSql = "0";
+                    defaultValueSql = PostgreSqlDefaults.Zero;
                 }
 
                 modelBuilder.Entity(entityClass).Property(property.Name).HasDefaultValueSql(defaultValueSql);
@@ -73,19 +75,19 @@ public static class ModelBuilderExtensions
                 string defaultValueSql;
                 if (property.PropertyType == typeof(Guid))
                 {
-                    defaultValueSql = "gen_random_uuid()";
+                    defaultValueSql = PostgreSqlDefaults.NewUuid;
                 }
                 else if (property.PropertyType == typeof(DateOnly))
                 {
-                    defaultValueSql = "CURRENT_DATE";
+                    defaultValueSql = PostgreSqlDefaults.CurrentDate;
                 }
                 else if (property.PropertyType == typeof(TimeOnly))
                 {
-                    defaultValueSql = "CURRENT_TIME";
+                    defaultValueSql = PostgreSqlDefaults.CurrentTime;
                 }
                 else if (property.PropertyType == typeof(DateTime))
                 {
-                    defaultValueSql = "CURRENT_TIMESTAMP";
+                    defaultValueSql = PostgreSqlDefaults.CurrentTimestamp;
                 }
                 else
                 {

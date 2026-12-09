@@ -7,7 +7,7 @@ namespace ALB.DataModel.Users;
 /// Предназначено для хранения несохраненных в базу данных.<br/>
 /// Так же можно хранить настройки пользователей приложения (палитру, шрифты и прочее)
 /// </summary>
-[Table("UserStorages")]
+[Table(DatabaseTables.UserStorages)]
 [PrimaryKey(nameof(User.UserId), nameof(Key))]
 public partial class UserStorage
 {

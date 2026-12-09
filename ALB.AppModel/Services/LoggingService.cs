@@ -60,12 +60,11 @@ public class LoggingService(IDbContextFactory<AlbDbContext> dbContextFactory, IA
         }
     }
 
-    private Task AddUseridAndDate(LogRecord obj)
+    private async Task AddUseridAndDate(LogRecord obj)
     {
-        if (obj.Userid == Guid.Empty) obj.Userid = currentUser.User.UserId;
+        if (obj.Userid == Guid.Empty)
+            obj.Userid = (await currentUser.GetUserAsync())?.UserId ?? Guid.Empty;
         if (obj.OperationDate == DateTime.MinValue) obj.OperationDate = DateTime.Now.TruncateToSeconds();
-
-        return Task.CompletedTask;
     }
 
 }

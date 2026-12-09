@@ -1,6 +1,7 @@
 ﻿// Global using directives
 global using ALB.DataModel.AddressModels;
 global using ALB.DataModel.Base;
+global using ALB.DataModel.ClientModels;
 global using ALB.DataModel.Data;
 global using ALB.DataModel.Enums;
 global using ALB.DataModel.Localization;

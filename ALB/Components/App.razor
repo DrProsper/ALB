@@ -15,7 +15,7 @@
     @*<link rel="stylesheet" href="@Assets["ALB.styles.css"]" />*@
     <ImportMap />
     <link rel="icon" type="image/png" href="favicon.png" />
-    <HeadOutlet />
+    <HeadOutlet @rendermode="@RenderModeForPage" />
 </head>
 
 <body>
@@ -31,7 +31,8 @@
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
-    private IComponentRenderMode? RenderModeForPage => HttpContext.Request.Path.StartsWithSegments("/Account")
-        ? null
-        : InteractiveServer;
+    // Страницы Identity используют статический SSR, чтобы форма и cookie обрабатывались в HTTP-запросе.
+    private IComponentRenderMode? RenderModeForPage => HttpContext.AcceptsInteractiveRouting()
+        ? InteractiveServer
+        : null;
 }

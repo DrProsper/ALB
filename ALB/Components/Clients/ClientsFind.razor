@@ -1,0 +1,12 @@
+@attribute [Route(ClientsFind.PageRoute)]
+@page "/ClientsFind"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+
+<PageTitle>@DirectoryResources.Clients</PageTitle>
+<div class="alb-directory-page">
+    <ClientList />
+</div>
+
+@code {
+    public const string PageRoute = "/Clients";
+}

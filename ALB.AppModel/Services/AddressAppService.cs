@@ -3,17 +3,20 @@ using ALB.CommonLibrary;
 using ALB.CommonLibrary.Extensions;
 using ALB.DataModel.Data;
 using ALB.DataModel.Services;
+using Microsoft.AspNetCore.Components.Authorization;
 
 using Microsoft.EntityFrameworkCore;
 
 namespace ALB.AppModel.Services
 {
-    internal class AddressAppService(IDbContextFactory<AlbDbContext> dbContextFactory, ILangService langService)
+    internal partial class AddressAppService(
+        IDbContextFactory<AlbDbContext> dbContextFactory, ILangService langService, IAuthUser authUser,
+        AuthenticationStateProvider authentication)
         : IAddressAppService
     {
         public async Task<ListData<CountryListModel>> GetCountryListAsync(ListOptions options)
         {
-            var db = await dbContextFactory.CreateDbContextAsync();
+            await using var db = await dbContextFactory.CreateDbContextAsync();
 
             var data = (from country in db.Countries
                      from name in country.Names
@@ -40,13 +43,13 @@ namespace ALB.AppModel.Services
 
         public async Task<ListData<ListItem<Guid>>> GetRegionsListAsync(Guid? countryId, ListOptions options)
         {
-            var db = await dbContextFactory.CreateDbContextAsync();
+            await using var db = await dbContextFactory.CreateDbContextAsync();
 
             var data = from region in db.Regions
                        from name in region.Names
                        where countryId == null || region.CountryId == countryId
                        where name.LanguageId == langService.CurrentLanguageId &&
-                             (options.HideDeleted || region.IsDeleted == false)
+                             (!options.HideDeleted || !region.IsDeleted)
                        select new ListItem<Guid>
                        {
 

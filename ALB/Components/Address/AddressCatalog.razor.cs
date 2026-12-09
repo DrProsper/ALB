@@ -1,25 +1,31 @@
 ﻿using ALB.AppModel.Models.AddressModels;
 using ALB.CommonLibrary;
-using ALB.Components.Base;
-using ALB.DataModel.AddressModels;
-using ALB.Resources;
 
 namespace ALB.Components.Address;
 
 public partial class AddressCatalog
 {
-    private bool ShowDeleted { get; set; }
+    private CountryListModel? SelectedCountry { get; set; }
+    private ListItem<Guid>? SelectedRegion { get; set; }
+    private ListItem<Guid>? SelectedCity { get; set; }
 
-    private CountryListModel? SelectedCountry { get; set; } = new();
-    private ListItem<Guid> SelectedRegion { get; set; } = new();
-    
-    private void SelectedCountryChanged(CountryListModel arg)
+    private void SelectedCountryChanged(CountryListModel? country)
     {
-        SelectedCountry = arg;
+        if (SelectedCountry?.Id != country?.Id)
+        {
+            SelectedRegion = null;
+            SelectedCity = null;
+        }
+        SelectedCountry = country;
     }
-    
-    private void SelectedRegionChanged(ListItem<Guid> obj)
+
+    private void SelectedRegionChanged(ListItem<Guid>? region)
     {
-        SelectedRegion = obj;
+        if (SelectedRegion?.Id != region?.Id)
+            SelectedCity = null;
+        SelectedRegion = region;
     }
+
+    private void ClearRegion() => SelectedRegionChanged(null);
+    private void SelectedCityChanged(ListItem<Guid>? city) => SelectedCity = city;
 }

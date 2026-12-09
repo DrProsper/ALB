@@ -18,26 +18,24 @@ public class LangService : ILangService
     private void LoadLanguages()
     {
         using var db = dbFactory.CreateDbContext();
-        var l = db.Languages.ToDictionary(x => x.LanguageId);
-        Languages.List = l;
+        var languages = db.Languages.AsNoTracking().ToDictionary(language => language.LanguageId);
 
-        var defauLanguage = db.Languages.FirstOrDefault(x => x.IsDefaultLanguage);
-        if (defauLanguage is not null)
-        {
-            Languages.Default = defauLanguage;
+        // Если в таблице Languages несколько отметок по умолчанию, приоритет задаёт AppOptions.
+        var defaultLanguage = languages.Values
+            .Where(language => language.IsDefaultLanguage)
+            .OrderBy(language => language.LanguageId != AppOptions.DefaultLanguage)
+            .ThenBy(language => language.LanguageId)
+            .FirstOrDefault()
+            ?? languages.GetValueOrDefault(AppOptions.DefaultLanguage)
+            ?? throw new InvalidOperationException(ErrorMessagesResources.DefaultLanguageNotSet);
 
-            //TODO Добывить считывание языка и культуры у пользователя
-            CurrentLanguage = defauLanguage;
-        }
-        else
-        {
-            throw new Exception(ErrorMessagesResources.DefaultLanguageNotSet);
-        }
+        Languages.List = languages;
+        Languages.Default = defaultLanguage;
+        CurrentLanguage = defaultLanguage;
     }
 
     /// <summary>
-    /// Текущий язык в рамках сессии пользователя
-    /// Устанавливается при авторизации из <see cref="User"/>
+    /// Язык справочников, выбранный при загрузке конфигурации языков.
     /// </summary>
     public Language CurrentLanguage { get; private set; } = new();
 

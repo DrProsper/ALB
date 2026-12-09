@@ -1,149 +1,171 @@
-﻿using ALB.DataModel.Users;
+﻿using ALB.DataModel.Services;
+using ALB.DataModel.Users;
 using ALB.IdentityModel.Data;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
-using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Identity;
 
 namespace ALB.Components.Admin;
 
 public partial class UserEditor
 {
+    private const string SaveErrorLog = "Admin could not complete {Operation}.";
+
     [Inject] private IUsersRolesService UsersRoles { get; set; } = null!;
-    [CascadingParameter] public IMudDialogInstance MudDialog { get; set; } = null!;
-    [Parameter] public ApplicationUser User { get; set; } = new();
-    [Parameter] public bool ModeAdd { get; set; }
-    [Parameter] public EventCallback UserChanged { get; set; }
+    [Inject] private IUsersService Profiles { get; set; } = null!;
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter] public string? UserId { get; set; }
 
-    private IReadOnlyCollection<string> RolesList { get; set; } = new List<string>();
-    private IReadOnlyCollection<string> SelectedRoles { get; set; } = new List<string>();
+    private UserInputModel Input { get; set; } = new();
+    private EditContext? EditorContext { get; set; }
+    private IReadOnlyCollection<string> AvailableRoles { get; set; } = [];
+    private IReadOnlyCollection<string> SelectedRoles { get; set; } = [];
+    private string? Error { get; set; }
+    private bool ProfileLinked { get; set; }
+    private bool ProfilePending { get; set; }
+    private bool Busy { get; set; }
+    private bool IsNew => Input.Id is null;
 
-    private IEnumerable<IdentityError>? IdentityErrors { get; set; }
-    private string? Message => IdentityErrors is null ? null
-        : $"{MainResources.Error}: {string.Join(", ", IdentityErrors.Select(error => error.Description))}";
-
-    [SupplyParameterFromForm]
-    private UserInputModel Input { get; set; } = null!;
-
-    protected override async Task OnParametersSetAsync()
+    protected override async Task OnInitializedAsync()
     {
-        Input ??= new UserInputModel();
-        Input.Id = User.Id;
-        Input.UserName = User.UserName;
-        Input.Email = User.Email;
-        SelectedRoles = await UsersRoles.GetUserRolesAsync(User.Id);
-        RolesList = await UsersRoles.GetAllRoleNamesAsync();
-        // populate Input.Roles from SelectedRoles so it travels with Input
-        Input.Roles = SelectedRoles?.ToList() ?? new List<string>();
-        await base.OnParametersSetAsync();
+        if (UserId is not null)
+        {
+            Input = await UsersRoles.GetUserByIdAsync(UserId);
+            if (Input.Id is null)
+            {
+                Error = ErrorMessagesResources.RecordNotFound;
+                return;
+            }
+
+            ProfileLinked = await Profiles.GetUserByIdentityIdAsync(Input.Id) is not null;
+        }
+
+        AvailableRoles = await UsersRoles.GetAllRoleNamesAsync();
+        SelectedRoles = Input.Roles;
+        EditorContext = new EditContext(Input);
     }
 
-    private async Task SaveDataClickAsync()
+    private Task SaveAsync() => RunAsync(async () =>
     {
-        IdentityErrors = null;
-        if (ModeAdd)
+        if (EditorContext?.Validate() != true) return;
+        if ((IsNew || ProfilePending) && !CanCreateProfile(Input.UserName, Input.Email)) return;
+
+        Input.Roles = SelectedRoles.ToList();
+
+        if (IsNew)
         {
-            await RegisterUser();
+            var (result, createdUser) = await UsersRoles.CreateUserAsync(Input);
+            if (!ApplyResult(result) || createdUser is null) return;
+
+            // Identity уже сохранён. Если Alb недоступна, повтор продолжается с выданным Id.
+            Input.Id = createdUser.Id;
+            Input.Password = string.Empty;
+            ProfilePending = true;
+            if (!await SaveProfileAsync(createdUser)) return;
         }
         else
         {
-            await UpdateUser();
-        }
-        if (IdentityErrors is not null && IdentityErrors.Any()) return;
-
-        MudDialog?.Close(DialogResult.Ok(User));
-    }
-
-    private void CancelOnClickAsync()
-    {
-        MudDialog?.Cancel();
-    }
-
-    private async Task ChangePassword()
-    {
-        if (Input.Id != null)
-        {
-            var res = await UsersRoles.ChangePasswordAsync(Input.Id, Input.Password);
-            if (!res.Succeeded)
-            {
-                IdentityErrors = res.Errors;
-                await MessageService.Error(Message ?? ErrorMessagesResources.Error_occured);
-            }
-            else
-            {
-                await MessageService.Info("Password is changed.");
-            }
-        }
-    }
-
-    private async Task UpdateUser()
-    {
-        if (Input.UserName is null) return;
-
-        // ensure Input has latest selected roles
-        Input.Roles = SelectedRoles?.ToList() ?? new List<string>();
-
-        var result = await UsersRoles.UpdateUserAsync(Input);
-        if (!result.Succeeded)
-        {
-            IdentityErrors = result.Errors;
-            await MessageService.Error(Message ?? ErrorMessagesResources.Error_occured);
-            return;
+            if (!ApplyResult(await UsersRoles.UpdateUserAsync(Input))) return;
+            if (ProfilePending && !await LinkProfileAsync()) return;
         }
 
-        Log.LogInformation("User is updated.");
-    }
+        MudDialog.Close(DialogResult.Ok(Input.Id));
+    });
 
-    private async Task RegisterUser()
+    private Task CreateProfileAsync() => RunAsync(async () =>
     {
-        // ensure Input has selected roles
-        Input.Roles = SelectedRoles?.ToList() ?? new List<string>();
+        await LinkProfileAsync();
+    });
 
-        var (res, createdUser) = await UsersRoles.CreateUserAsync(Input);
-        if (!res.Succeeded)
-        {
-            IdentityErrors = res.Errors;
-            await MessageService.Error(Message ?? ErrorMessagesResources.Error_occured);
-            return;
-        }
-
-        User = createdUser ?? new ApplicationUser();
-    }
-    
-    private async Task CreateUserInAlbDatabase(MouseEventArgs arg)
+    private async Task<bool> LinkProfileAsync()
     {
-        if (Input.UserName is null) return;
+        if (Input.Id is null) return false;
 
+        // Берём имя и почту из сохранённой записи Identity, поскольку редактор может содержать черновик.
         var user = await UsersRoles.FindUserByIdAsync(Input.Id);
-
-        if (user != null) // Только после проверок, что пользователь существует
+        if (user is null)
         {
-            if (Guid.TryParse(user.Id, out var id))
-            {
-                var db = await Main.AlbDbContextFactory().CreateDbContextAsync();
-                if (db.Users.Any(x => x.UserId == id))
-                {
-                    await MessageService.Error(ErrorMessagesResources.Value_alredy_exist_in_database);
-                    return;
-                }
-
-                var u = new User
-                {
-                    UserId = id,
-                    UserName = Input.UserName,
-                    EMail = Input.Email ?? String.Empty
-                };
-                db.Users.Add(u);
-                try
-                {
-                    await db.SaveChangesAsync();
-                }
-                catch (Exception e)
-                {
-                    await MessageService.Error(e.Message, ErrorMessagesResources.Error_saving_record);
-                }
-            }
+            Error = ErrorMessagesResources.RecordNotFound;
+            return false;
         }
 
+        return await SaveProfileAsync(user);
     }
+
+    private async Task<bool> SaveProfileAsync(ApplicationUser user)
+    {
+        if (!CanCreateProfile(user.UserName, user.Email)) return false;
+
+        try
+        {
+            await Profiles.EnsureIdentityProfileAsync(user.Id, user.UserName!, user.Email);
+            ProfileLinked = true;
+            ProfilePending = false;
+            return true;
+        }
+        catch (Exception exception)
+        {
+            Log.LogError(exception, SaveErrorLog, nameof(SaveProfileAsync));
+            Error = AdminResources.ProfileSaveFailed;
+            return false;
+        }
+    }
+
+    private bool CanCreateProfile(string? name, string? email)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Error = ErrorMessagesResources.RecordNotFound;
+            return false;
+        }
+
+        if (name.Length <= User.UserNameMaxLength && (email is null || email.Length <= User.EmailMaxLength))
+            return true;
+
+        Error = string.Format(AdminResources.ProfileFieldsTooLong, User.UserNameMaxLength, User.EmailMaxLength);
+        return false;
+    }
+
+    private Task ChangePasswordAsync() => RunAsync(async () =>
+    {
+        if (Input.Id is null) return;
+
+        if (ApplyResult(await UsersRoles.ChangePasswordAsync(Input.Id, Input.Password)))
+        {
+            Input.Password = string.Empty;
+            await MessageService.Info(AdminResources.PasswordChanged);
+        }
+    });
+
+    private bool ApplyResult(IdentityResult result)
+    {
+        if (result.Succeeded) return true;
+
+        Error = string.Join(Environment.NewLine, result.Errors.Select(error => error.Description));
+        return false;
+    }
+
+    private async Task RunAsync(Func<Task> operation)
+    {
+        if (Busy) return;
+
+        Busy = true;
+        Error = null;
+        try
+        {
+            await operation();
+        }
+        catch (Exception exception)
+        {
+            Log.LogError(exception, SaveErrorLog, nameof(UserEditor));
+            Error = ErrorMessagesResources.Error_saving_record;
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
 }

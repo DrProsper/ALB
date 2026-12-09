@@ -1,0 +1,55 @@
+@using ALB.DataModel.AddressModels
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.StreetEditor</TitleContent>
+    <DialogContent>
+        @if (Error is not null)
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-3">@Error</MudAlert>
+        }
+        @if (Input is { } street)
+        {
+            <MudStack>
+                <MudText Typo="Typo.subtitle1">@street.CityName</MudText>
+                <MudSelect T="LanguageId" Label="@DirectoryResources.PrimaryLanguage"
+                           @bind-Value="street.PrimaryLanguageId" Disabled="Busy">
+                    @foreach (var name in street.Names)
+                    {
+                        <MudSelectItem Value="@name.LanguageId">@Languages.Name(name.LanguageId)</MudSelectItem>
+                    }
+                </MudSelect>
+                @foreach (var name in street.Names)
+                {
+                    <MudTextField T="string" @key="name.LanguageId" Label="@Languages.Name(name.LanguageId)"
+                                  @bind-Value="name.Name" MaxLength="@AddressObjectName.NameMaxLength"
+                                  Immediate Disabled="Busy" />
+                }
+                <MudSwitch T="bool" @bind-Value="street.CreateStreetType" Label="@DirectoryResources.NewStreetType" Disabled="Busy" />
+                @if (street.CreateStreetType)
+                {
+                    @foreach (var typeName in street.NewTypeNames)
+                    {
+                        <MudTextField T="string" @key="typeName.LanguageId" Label="@Languages.Name(typeName.LanguageId)"
+                                      @bind-Value="typeName.Name" MaxLength="@AddressObjectName.NameMaxLength"
+                                      Immediate Disabled="Busy" />
+                    }
+                }
+                else
+                {
+                    <MudSelect T="Guid?" Clearable Label="@DirectoryResources.StreetType"
+                               @bind-Value="street.StreetTypeId" Disabled="Busy">
+                        @foreach (var type in Types)
+                        {
+                            <MudSelectItem T="Guid?" Value="@((Guid?)type.Id)">@type.String</MudSelectItem>
+                        }
+                    </MudSelect>
+                }
+            </MudStack>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@(Busy || Input is null)"
+                   OnClick="SaveAsync">@MainResources.Save</MudButton>
+        <MudButton OnClick="Cancel" Disabled="Busy">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Street" xml:space="preserve"><value>Улица</value></data>
+  <data name="Streets" xml:space="preserve"><value>Улицы</value></data>
+  <data name="StreetType" xml:space="preserve"><value>Тип улицы</value></data>
+  <data name="NewStreetType" xml:space="preserve"><value>Новый тип улицы</value></data>
+  <data name="StreetEditor" xml:space="preserve"><value>Редактор улицы</value></data>
+  <data name="SelectCityForStreets" xml:space="preserve"><value>Выберите город, чтобы открыть его улицы.</value></data>
+  <data name="PrimaryLanguage" xml:space="preserve"><value>Основной язык</value></data>
+  <data name="AllCities" xml:space="preserve"><value>Все города</value></data>
+  <data name="DuplicateStreet" xml:space="preserve"><value>В этом городе уже есть улица с таким названием и типом.</value></data>
+  <data name="StreetMainNameRequired" xml:space="preserve"><value>Введите название улицы на основном языке.</value></data>
+  <data name="StreetTypeNameRequired" xml:space="preserve"><value>Введите хотя бы один перевод типа улицы.</value></data>
+  <data name="RecordChanged" xml:space="preserve"><value>Запись изменилась. Откройте её заново и повторите действие.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Восстановить</value></data>
+  <data name="ConfirmRestore" xml:space="preserve"><value>Восстановить «{0}»?</value></data>
+  <data name="NameTooLong" xml:space="preserve"><value>Название может содержать до {0} символов.</value></data>
+  <data name="AddressCatalog" xml:space="preserve"><value>Справочник адресов</value></data>
+  <data name="ClientsAndContacts" xml:space="preserve"><value>Клиенты и контакты</value></data>
+  <data name="Clients" xml:space="preserve"><value>Клиенты</value></data>
+  <data name="Contacts" xml:space="preserve"><value>Контакты</value></data>
+  <data name="AddressMissingTranslation" xml:space="preserve"><value>Отсутствует перевод для поля «{0}».</value></data>
+  <data name="AddressLinkConflict" xml:space="preserve"><value>Выбранные страна, регион, город и улица должны относиться к одному адресу.</value></data>
+  <data name="Organization" xml:space="preserve"><value>Организация</value></data>
+  <data name="OrganizationEditor" xml:space="preserve"><value>Карточка организации</value></data>
+  <data name="ContactEditor" xml:space="preserve"><value>Карточка контакта</value></data>
+  <data name="Name" xml:space="preserve"><value>Название</value></data>
+  <data name="FullName" xml:space="preserve"><value>ФИО</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Имя</value></data>
+  <data name="MiddleName" xml:space="preserve"><value>Отчество</value></data>
+  <data name="LastName" xml:space="preserve"><value>Фамилия</value></data>
+  <data name="Salutation" xml:space="preserve"><value>Обращение</value></data>
+  <data name="JobTitle" xml:space="preserve"><value>Должность</value></data>
+  <data name="ExtendedName" xml:space="preserve"><value>Полное название</value></data>
+  <data name="Search" xml:space="preserve"><value>Найти</value></data>
+  <data name="FilterResults" xml:space="preserve"><value>Фильтр результатов</value></data>
+  <data name="FindByName" xml:space="preserve"><value>Название или часть имени</value></data>
+  <data name="OnlyWithEmail" xml:space="preserve"><value>С электронной почтой</value></data>
+  <data name="CreatedAfter" xml:space="preserve"><value>Создан после</value></data>
+  <data name="ClientCode" xml:space="preserve"><value>Код</value></data>
+  <data name="VatNumber" xml:space="preserve"><value>Номер НДС</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Налоговый номер</value></data>
+  <data name="RegistrationNumber" xml:space="preserve"><value>ЕГРПОУ</value></data>
+  <data name="AlternatePhone" xml:space="preserve"><value>Дополнительный телефон</value></data>
+  <data name="AlternateFax" xml:space="preserve"><value>Дополнительный факс</value></data>
+  <data name="CountryPhoneCode" xml:space="preserve"><value>Код страны</value></data>
+  <data name="AreaPhoneCode" xml:space="preserve"><value>Код города</value></data>
+  <data name="MobilePhone" xml:space="preserve"><value>Мобильный телефон</value></data>
+  <data name="AlternateMobilePhone" xml:space="preserve"><value>Дополнительный мобильный</value></data>
+  <data name="HomePhone" xml:space="preserve"><value>Домашний телефон</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Дата рождения</value></data>
+  <data name="Website" xml:space="preserve"><value>Сайт</value></data>
+  <data name="PreferredLanguage" xml:space="preserve"><value>Язык карточки</value></data>
+  <data name="PrintLanguage" xml:space="preserve"><value>Язык печати</value></data>
+  <data name="ParentOrganization" xml:space="preserve"><value>Головная организация</value></data>
+  <data name="Profile" xml:space="preserve"><value>Профиль деятельности</value></data>
+  <data name="Ministry" xml:space="preserve"><value>Министерство</value></data>
+  <data name="ApplicationGroup" xml:space="preserve"><value>Группа применения</value></data>
+  <data name="ClientFlags" xml:space="preserve"><value>Признаки организации</value></data>
+  <data name="Vip" xml:space="preserve"><value>VIP</value></data>
+  <data name="Blacklisted" xml:space="preserve"><value>Чёрный список</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Поставщик</value></data>
+  <data name="Dealer" xml:space="preserve"><value>Дилер</value></data>
+  <data name="Competitor" xml:space="preserve"><value>Конкурент</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Проверенные поля заблокированы</value></data>
+  <data name="Iso17025" xml:space="preserve"><value>ISO 17025</value></data>
+  <data name="SanctionsChecked" xml:space="preserve"><value>Санкции проверены</value></data>
+  <data name="SanctionsReview" xml:space="preserve"><value>Санкционная проверка</value></data>
+  <data name="SanctionsReviewUnmarked" xml:space="preserve"><value>Не отмечена</value></data>
+  <data name="HasParentOrganization" xml:space="preserve"><value>Есть головная организация</value></data>
+  <data name="MainAddress" xml:space="preserve"><value>Фактический адрес</value></data>
+  <data name="LegalAddress" xml:space="preserve"><value>Юридический адрес</value></data>
+  <data name="SameAddress" xml:space="preserve"><value>Совпадает с фактическим</value></data>
+  <data name="ChooseAddress" xml:space="preserve"><value>Выбрать адрес</value></data>
+  <data name="GenerateAddress" xml:space="preserve"><value>Собрать текст адреса</value></data>
+  <data name="House" xml:space="preserve"><value>Номер дома</value></data>
+  <data name="AddressDetails" xml:space="preserve"><value>Дополнение к адресу</value></data>
+  <data name="FindByPostcode" xml:space="preserve"><value>Найти город по индексу</value></data>
+  <data name="SeveralCitiesForPostcode" xml:space="preserve"><value>У этого индекса несколько городов. Выберите город.</value></data>
+  <data name="PostcodeNotFound" xml:space="preserve"><value>Город по этому индексу не найден.</value></data>
+  <data name="ConfirmReplacePostcode" xml:space="preserve"><value>Заменить индекс адреса на {0}?</value></data>
+  <data name="CopyRussianToUkrainian" xml:space="preserve"><value>Скопировать адрес RU → UK</value></data>
+  <data name="CopyUkrainianToRussian" xml:space="preserve"><value>Скопировать адрес UK → RU</value></data>
+  <data name="ReplaceAddressText" xml:space="preserve"><value>Заменить существующий текст адреса?</value></data>
+  <data name="RussianNameRequired" xml:space="preserve"><value>Введите русское название организации.</value></data>
+  <data name="ContactNamesRequired" xml:space="preserve"><value>Заполните обращение, имя и фамилию на языке «{0}».</value></data>
+  <data name="ClientCodeInvalid" xml:space="preserve"><value>Код может содержать до четырёх латинских букв или цифр.</value></data>
+  <data name="ClientCodeDuplicate" xml:space="preserve"><value>Такой код уже присвоен организации.</value></data>
+  <data name="ParentCycle" xml:space="preserve"><value>Выберите головную организацию вне подчинённых этой организации.</value></data>
+  <data name="ClientRequired" xml:space="preserve"><value>Выберите организацию для контакта.</value></data>
+  <data name="DirectoryAccessDenied" xml:space="preserve"><value>Для действия требуется назначенное право.</value></data>
+  <data name="CheckedFieldsLocked" xml:space="preserve"><value>Для изменения проверенных полей организации требуется отдельное право.</value></data>
+  <data name="CopyAsParent" xml:space="preserve"><value>Скопировать как головную</value></data>
+  <data name="SetAsChild" xml:space="preserve"><value>Сделать подчинённой</value></data>
+  <data name="ParentSelected" xml:space="preserve"><value>Головная организация выбрана.</value></data>
+  <data name="ExportSpreadsheet" xml:space="preserve"><value>Выгрузить в Excel</value></data>
+  <data name="ExportMailing" xml:space="preserve"><value>Выгрузить список рассылки</value></data>
+  <data name="ExcludeRu" xml:space="preserve"><value>Исключить российские домены и регион</value></data>
+  <data name="SelectProfileForExport" xml:space="preserve"><value>Для выгрузки выберите профиль деятельности.</value></data>
+  <data name="ContactList" xml:space="preserve"><value>Контакты организации</value></data>
+  <data name="CreateClient" xml:space="preserve"><value>Новая организация</value></data>
+  <data name="CreateContact" xml:space="preserve"><value>Новый контакт</value></data>
+  <data name="ChooseClientOnly" xml:space="preserve"><value>Выбрать организацию без контакта</value></data>
+  <data name="CancelEditor" xml:space="preserve"><value>Отменить несохранённые изменения?</value></data>
+  <data name="Documents" xml:space="preserve"><value>Документы</value></data>
+  <data name="DocumentDate" xml:space="preserve"><value>Дата документа</value></data>
+  <data name="DocumentNumber" xml:space="preserve"><value>Номер документа</value></data>
+  <data name="DocumentLocation" xml:space="preserve"><value>Ссылка на документ</value></data>
+  <data name="Events" xml:space="preserve"><value>События</value></data>
+  <data name="EventName" xml:space="preserve"><value>Название события</value></data>
+  <data name="EventDate" xml:space="preserve"><value>Дата события</value></data>
+  <data name="EventGroup" xml:space="preserve"><value>Группа событий</value></data>
+  <data name="ActiveEvent" xml:space="preserve"><value>Активное событие</value></data>
+  <data name="AddToEvent" xml:space="preserve"><value>Добавить в событие</value></data>
+  <data name="Participants" xml:space="preserve"><value>Участники</value></data>
+  <data name="Complete" xml:space="preserve"><value>Завершено</value></data>
+  <data name="Printed" xml:space="preserve"><value>Напечатано</value></data>
+  <data name="Exported" xml:space="preserve"><value>Выгружено</value></data>
+  <data name="ExportToShark" xml:space="preserve"><value>Выгрузить в Shark</value></data>
+  <data name="PrintLabels" xml:space="preserve"><value>Напечатать этикетки</value></data>
+  <data name="RemoveMarked" xml:space="preserve"><value>Удалить отмеченных участников</value></data>
+  <data name="ClearMarks" xml:space="preserve"><value>Снять отметки</value></data>
+  <data name="Equipment" xml:space="preserve"><value>Оборудование</value></data>
+  <data name="EquipmentType" xml:space="preserve"><value>Тип оборудования</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Количество</value></data>
+  <data name="CompetitorEquipment" xml:space="preserve"><value>Оборудование конкурентов</value></data>
+  <data name="ComplementaryEquipment" xml:space="preserve"><value>Дополняющее оборудование</value></data>
+  <data name="InstalledEquipment" xml:space="preserve"><value>Установленное оборудование</value></data>
+  <data name="Subscriptions" xml:space="preserve"><value>Подписки</value></data>
+  <data name="SubscriptionType" xml:space="preserve"><value>Тип подписки</value></data>
+  <data name="Recipient" xml:space="preserve"><value>Получатель</value></data>
+  <data name="ReviewQueue" xml:space="preserve"><value>Очередь проверок организаций</value></data>
+  <data name="RequestReview" xml:space="preserve"><value>Назначить проверку организации</value></data>
+  <data name="CompleteReview" xml:space="preserve"><value>Завершить проверку</value></data>
+  <data name="ReviewPending" xml:space="preserve"><value>Проверка ожидается</value></data>
+  <data name="ReviewResult" xml:space="preserve"><value>Результат проверки</value></data>
+  <data name="DocumentsUndated" xml:space="preserve"><value>У части документов отсутствует дата.</value></data>
+  <data name="DocumentsOutdated" xml:space="preserve"><value>Последнему датированному документу больше года.</value></data>
+  <data name="MissingDocuments" xml:space="preserve"><value>Добавьте документ перед отметкой о проверке санкций.</value></data>
+  <data name="CreateProject" xml:space="preserve"><value>Новый проект</value></data>
+  <data name="MarkedCount" xml:space="preserve"><value>Отмечено: {0}</value></data>
+  <data name="AlreadySubscribed" xml:space="preserve"><value>У получателя уже есть подписка на это событие.</value></data>
+  <data name="DocumentTooLarge" xml:space="preserve"><value>Файл не должен превышать {0} байт.</value></data>
+  <data name="AddDocument" xml:space="preserve"><value>Добавить документ</value></data>
+  <data name="DownloadDocument" xml:space="preserve"><value>Скачать документ</value></data>
+  <data name="SearchLanguage" xml:space="preserve"><value>Язык поиска</value></data>
+  <data name="ReviewRequested" xml:space="preserve"><value>Проверка назначена.</value></data>
+  <data name="OpenOrganization" xml:space="preserve"><value>Открыть организацию</value></data>
+  <data name="OpenContact" xml:space="preserve"><value>Открыть контакт</value></data>
+  <data name="CodeFormat" xml:space="preserve"><value>Для кода введите до четырёх символов ASCII.</value></data>
+  <data name="CityList" xml:space="preserve"><value>Список городов</value></data>
+  <data name="ConfirmLabelsPrinted" xml:space="preserve"><value>Подтвердите, что этикетки напечатаны.</value></data>
+  <data name="NoSelection" xml:space="preserve"><value>Выберите хотя бы один контакт.</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Выгрузки</value></data>
+  <data name="MyNotifications" xml:space="preserve"><value>Мои уведомления</value></data>
+  <data name="Archived" xml:space="preserve"><value>Удалён</value></data>
+  <data name="Responsible" xml:space="preserve"><value>Ответственный</value></data>
+  <data name="Unprinted" xml:space="preserve"><value>Не напечатаны</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Не завершены</value></data>
+  <data name="ClearActiveEvent" xml:space="preserve"><value>Сбросить активное событие</value></data>
+  <data name="ConfirmRemoveParticipants" xml:space="preserve"><value>Убрать отмеченные контакты из этого события?</value></data>
+  <data name="NoLabels" xml:space="preserve"><value>Для отмеченных контактов нет ненапечатанных этикеток.</value></data>
+  <data name="CompletedOn" xml:space="preserve"><value>Дата завершения</value></data>
+  <data name="MarkRead" xml:space="preserve"><value>Отметить прочитанным</value></data>
+  <data name="Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="SubscriptionNewProject" xml:space="preserve"><value>Создание проекта</value></data>
+  <data name="SubscriptionOfferFixed" xml:space="preserve"><value>Печать коммерческого предложения</value></data>
+  <data name="SubscriptionRequestConfirmed" xml:space="preserve"><value>Размещение заказа</value></data>
+  <data name="SubscriptionServiceAdded" xml:space="preserve"><value>Создание сервисного тикета</value></data>
+  <data name="SubscriptionServiceChanged" xml:space="preserve"><value>Изменение сервисного тикета</value></data>
+  <data name="SubscriptionEquipmentChanged" xml:space="preserve"><value>Изменение установленного оборудования</value></data>
+  <data name="SubscriptionClientRenamed" xml:space="preserve"><value>Изменение названия организации</value></data>
+  <data name="SubscriptionContactChanged" xml:space="preserve"><value>Изменение или добавление контакта</value></data>
+  <data name="EquipmentOther" xml:space="preserve"><value>Прочее</value></data>
+  <data name="EquipmentTotal" xml:space="preserve"><value>Итого</value></data>
+  <data name="DepartmentLab" xml:space="preserve"><value>Подразделение / лаборатория</value></data>
+  <data name="OtherManufacturer" xml:space="preserve"><value>Другой производитель {0}</value></data>
+  <data name="CorrespondenceAddress" xml:space="preserve"><value>Почтовый адрес</value></data>
+  <data name="ReferencedInDocuments" xml:space="preserve"><value>Запись используется в документах или сервисной истории.</value></data>
+  <data name="RelatedRecords" xml:space="preserve"><value>Связанные записи</value></data>
+  <data name="ProjectHistory" xml:space="preserve"><value>История проектов</value></data>
+  <data name="ContractList" xml:space="preserve"><value>Договоры</value></data>
+  <data name="ServiceCalls" xml:space="preserve"><value>Сервисные обращения</value></data>
+  <data name="ProjectDraft" xml:space="preserve"><value>Черновик проекта</value></data>
+  <data name="HistoricalInstallations" xml:space="preserve"><value>Исторические установки</value></data>
+  <data name="MatrixSetup" xml:space="preserve"><value>Настройка матрицы</value></data>
+  <data name="RecordNumber" xml:space="preserve"><value>Номер</value></data>
+  <data name="HasCompetitorEquipment" xml:space="preserve"><value>Имеется оборудование конкурентов</value></data>
+  <data name="UnknownApplicationGroup" xml:space="preserve"><value>Группа приложения ALBASE</value></data>
+  <data name="ServiceWarning" xml:space="preserve"><value>Предупреждение сервиса</value></data>
+  <data name="LabelRecipient" xml:space="preserve"><value>Кому:</value></data>
+  <data name="LabelDestination" xml:space="preserve"><value>Куда:</value></data>
+  <data name="MarkAll" xml:space="preserve"><value>Отметить всех</value></data>
+  <data name="MailingWithEmail" xml:space="preserve"><value>В рассылку только с электронной почтой</value></data>
+  <data name="CityCountryRequired" xml:space="preserve"><value>Для города должна быть указана страна.</value></data>
+  <data name="CityTypeUnspecified" xml:space="preserve"><value>Тип не указан</value></data>
+</root>

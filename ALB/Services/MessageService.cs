@@ -21,9 +21,10 @@ internal class MessageService(IDialogService dialogService) : IMessageService
         { x => x.YesText, MainResources.Yes }
     };
 
-    private static readonly DialogParameters<MessageBoxCustom> DefaultConfirmDialogParameters = new()
+    // У каждого подтверждения свои данные и подписи текущего языка.
+    private static DialogParameters<MessageBoxCustom> CreateConfirmParameters(string? title) => new()
     {
-        { x => x.Title, MainResources.Confirmation},
+        { x => x.Title, title ?? MainResources.Confirmation },
         { x => x.YesText, MainResources.Yes },
         { x => x.CancelText, MainResources.Cancel }
     };
@@ -72,9 +73,7 @@ internal class MessageService(IDialogService dialogService) : IMessageService
     #region Confirm
     public async Task<bool> Confirm(string message, string? title = null)
     {
-        var param = DefaultConfirmDialogParameters;
-        if (title != null) param.SetTitle(title);
-        return await Confirm(message, param);
+        return await Confirm(message, CreateConfirmParameters(title));
     }
 
     public async Task<bool> Confirm(string message, DialogParameters<MessageBoxCustom> parameters)
@@ -85,9 +84,7 @@ internal class MessageService(IDialogService dialogService) : IMessageService
 
     public async Task<bool> Confirm(MarkupString message, string? title)
     {
-        var param = DefaultConfirmDialogParameters;
-        if (title != null) param.SetTitle(title);
-        return await Confirm(message, param);
+        return await Confirm(message, CreateConfirmParameters(title));
     }
 
     public async Task<bool> Confirm(MarkupString message, DialogParameters<MessageBoxCustom> parameters)

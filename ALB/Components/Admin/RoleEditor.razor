@@ -1,30 +1,30 @@
-﻿<CascadingValue Value="@(this)" IsFixed="true">
-    <MudDialog>
-        <TitleContent>
-            <h3>RoleId editor</h3>
-        </TitleContent>
-        <DialogContent>
-
-            <MudForm @ref="@Form" Model="@Model" @bind-IsValid="@success" @bind-Errors="@errors">                
-                <MudContainer Style="max-height: 300px; overflow-y: scroll">
-                    <MudTextField T="string" Label="Role name" AutoFocus 
-                                  @bind-Text="@Model.RoleName" OnlyValidateIfDirty
-                                  For="() => Model.RoleName!">
-                    </MudTextField>
-                </MudContainer>
-                <ErrorBoundary>@Message</ErrorBoundary>
-            </MudForm>
-        </DialogContent>
-        <DialogActions>
-            <MudStack Row>
-                <MudButton Color="@Color.Primary" Variant="Variant.Filled"
-                           OnClick="@SaveDataClickAsync">
-                    @MainResources.Save
-                </MudButton>
-                <MudButton OnClick="@CancelOnClickAsync">
-                    @MainResources.Cancel
-                </MudButton>
-            </MudStack>
-        </DialogActions>
-    </MudDialog>
-</CascadingValue>
+﻿<MudDialog>
+    <TitleContent>@AdminResources.RoleEditor</TitleContent>
+    <DialogContent>
+        @if (Error is not null)
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-3">@Error</MudAlert>
+        }
+        @if (EditorContext is not null)
+        {
+            <EditForm EditContext="@EditorContext">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <MudTextField Label="@MainResources.RoleName" AutoFocus Immediate OnlyValidateIfDirty
+                              @bind-Value="Input.RoleName" For="() => Input.RoleName"
+                              Disabled="@(Busy || BuiltInRole)" />
+                @if (BuiltInRole)
+                {
+                    <MudText Typo="Typo.body2">@AdminResources.BuiltInRole</MudText>
+                }
+            </EditForm>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled"
+                   OnClick="SaveAsync" Disabled="@(Busy || BuiltInRole || EditorContext is null)">
+            @MainResources.Save
+        </MudButton>
+        <MudButton OnClick="Cancel" Disabled="Busy">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>

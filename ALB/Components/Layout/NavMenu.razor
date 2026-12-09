@@ -1,22 +1,24 @@
-﻿<MudNavMenu>
+﻿@using ALB.Components.Admin
+
+@using ALB.Components.Clients
+
+<MudNavMenu>
     <MudNavLink Href="/" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
     <AuthorizeView>
         <Authorized>
-            <MudNavGroup Title="Address" @bind-Expanded="@expanded"
+            <MudNavGroup Title="@MainResources.Address" @bind-Expanded="@expanded"
                          ExpandIcon="@Icons.Material.Filled.ExpandMore">
                 <MudNavLink Href="AddressCatalog" Match="NavLinkMatch.All"
                             Icon="@Icons.Material.Filled.SettingsBrightness">
                     @AddressResources.AddressRegionCityETC
                 </MudNavLink>
-                <MudNavLink Href="CountryList" Match="NavLinkMatch.All"
-                            Icon="@Icons.Material.Filled.SettingsBrightness">
-                    Cities
-                </MudNavLink>
-                <MudNavLink Href="ClientsFind" Match="NavLinkMatch.All"
-                            Icon="@Icons.Material.Filled.SettingsBrightness">
-                    ClientsResources.Find_customers
-                </MudNavLink>
             </MudNavGroup>
+            <MudNavLink Href="@ClientsFind.PageRoute" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Business">
+                @DirectoryResources.Clients
+            </MudNavLink>
+            <MudNavLink Href="@ContactsFind.PageRoute" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Contacts">
+                @DirectoryResources.Contacts
+            </MudNavLink>
             <MudNavGroup Title="Account" Expanded="@(_section == "Account")" ExpandIcon="@Icons.Material.Filled.ExpandMore">
                 <MudNavLink Href="Account/Manage" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.List">
                     Manage
@@ -32,18 +34,11 @@
                     </form>
                 </div>
             </MudNavGroup>
-            <MudNavGroup Title="Guru functions" Expanded="@(_section == "Guru")"
-                         ExpandIcon="@Icons.Material.Filled.ExpandMore">
-                <MudNavLink Href="AdminRoles" Icon="@Icons.Material.Filled.Garage">
-                    RoleIds and users manager
+            <AuthorizeView Roles="@AppOptions.AdminRole" Context="AdminAuth">
+                <MudNavLink Href="@AdminRoles.PageRoute" Icon="@Icons.Material.Filled.Garage">
+                    @AdminResources.Title
                 </MudNavLink>
-
-                <MudDivider DividerType="DividerType.FullWidth"/>
-                <MudNavLink Href="Admin/ImportClients" Match="NavLinkMatch.All"
-                            Icon="@Icons.Material.Filled.ImportContacts">
-                    Import clients from old database
-                </MudNavLink>
-            </MudNavGroup>
+            </AuthorizeView>
         </Authorized>
 
         <NotAuthorized>

@@ -8,6 +8,8 @@ namespace ALB.Components.Account.Pages
 {
     public partial class Login
     {
+    private const string LoginNameElementId = nameof(Input) + "." + nameof(InputModel.UserName);
+
             private string? errorMessage;
     private EditContext editContext = default!;
 

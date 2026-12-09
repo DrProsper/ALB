@@ -6,9 +6,12 @@ namespace ALB.DataModel.Users;
 /// Справочник пользователей
 /// </summary>
 [AddINotifyPropertyChangedInterface]
-[Table("Users")]
+[Table(DatabaseTables.Users)]
 public partial class User
 {
+    public const int UserNameMaxLength = 50;
+    public const int EmailMaxLength = 255;
+
     public User()
     {
         //UsersRights = new HashSet<UsersRight>();
@@ -16,19 +19,23 @@ public partial class User
     }
 
     /// <summary>
-    /// Код пользователя (не совпадает с кодом пользователя Identity)
-    /// Используется системой повсеместно
+    /// Идентификатор сотрудника для авторства, истории и прикладных связей.
     /// </summary>
     [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public Guid UserId { get; set; }
 
-    [Obsolete("Delete after import from old database")]
-    public int UserIdOld { get; set; }
+    // Старый userid связывает перенесённого сотрудника с авторами и владельцами записей ALBASE.
+    public int? UserIdOld { get; set; }
 
     /// <summary>
-    /// Имя пользователя должно совпадать с Identity и быть уникальным
+    /// Стабильный ApplicationUser.Id из отдельной базы Identity. Для исторических профилей допустимо пустое значение.
     /// </summary>
-    [NotEmpty, MaxStringLengh(50)]
+    public string? IdentityUserId { get; set; }
+
+    /// <summary>
+    /// Имя пользователя для показа в прикладной части.
+    /// </summary>
+    [NotEmpty, MaxStringLengh(UserNameMaxLength)]
     public string UserName { get; set; } = String.Empty;
 
     /// <summary>
@@ -42,7 +49,7 @@ public partial class User
     /// </summary>
     public bool? Male { get; set; }
 
-    [Email, MaxStringLengh(255)]
+    [Email, MaxStringLengh(EmailMaxLength)]
     public string EMail { get; set; } = String.Empty;
 
     /// <summary>
@@ -51,10 +58,10 @@ public partial class User
     public bool Active { get; set; } = true;
 
     /// <summary>
-    /// Определяет предвочтительный язык для интерфейса
+    /// Предпочтительная локаль интерфейса. Ширина соответствует users.culture в источнике.
     /// </summary>
-    [NotEmpty, MaxStringLengh(5)]
-    public string Culture { get; set; } = "en-EN";
+    [NotEmpty, MaxStringLengh(10)]
+    public string Culture { get; set; } = AppOptions.DefaultCulture;
 
     public ICollection<UserName> UserNames { get; set; } = new HashSet<UserName>();
 

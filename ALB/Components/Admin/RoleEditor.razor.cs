@@ -1,94 +1,69 @@
-﻿using ALB.Resources;
-using Microsoft.AspNetCore.Identity;
-using ALB.IdentityModel.Data;
+﻿using ALB.IdentityModel.Data;
 using ALB.IdentityModel.Services;
+using ALB.Resources;
+using Microsoft.AspNetCore.Components.Forms;
 
 namespace ALB.Components.Admin;
 
 public partial class RoleEditor
 {
-    [CascadingParameter] public IMudDialogInstance? MudDialog { get; set; }
-    
+    private const string SaveErrorLog = "Admin could not save the role.";
+
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
     [Inject] private IUsersRolesService UsersRoles { get; set; } = null!;
-    [Inject] private RoleManager<IdentityRole> RoleManager { get; set; } = null!;
     [Parameter] public string? RoleId { get; set; }
 
-    private MudForm? Form { get; set; }
-    private RoleInputModel Model { get; set; } = new();
-    
-    private string[] errors = [];
-    private bool success = true;
-    private List<string> IdentityErrors { get; set; } = [];
-    private string? Message => IdentityErrors.Count == 0 ? null
-        : $"{MainResources.Error}: {string.Join(", ", IdentityErrors.Select(x => x))}";
+    private RoleInputModel Input { get; set; } = new();
+    private EditContext? EditorContext { get; set; }
+    private string? Error { get; set; }
+    private bool Busy { get; set; }
+    private bool BuiltInRole { get; set; }
 
-    protected override async Task OnParametersSetAsync()
+    protected override async Task OnInitializedAsync()
     {
-        if (RoleId != null)
+        if (RoleId is not null)
         {
-            Model = await UsersRoles.GetRoleByIdAsync(RoleId);
-            if (Model.Id is null) IdentityErrors.Add(ErrorMessagesResources.RecordNotFound);
+            Input = await UsersRoles.GetRoleByIdAsync(RoleId);
+            if (Input.Id is null)
+            {
+                Error = ErrorMessagesResources.RecordNotFound;
+                return;
+            }
+
+            BuiltInRole = string.Equals(Input.RoleName, AppOptions.AdminRole, StringComparison.OrdinalIgnoreCase);
         }
-        await base.OnParametersSetAsync();
+
+        EditorContext = new EditContext(Input);
     }
 
-    private async Task SaveDataClickAsync()
+    private async Task SaveAsync()
     {
-        IdentityErrors.Clear();
+        if (Busy || EditorContext?.Validate() != true) return;
 
-        if (Model.Id is null)
+        Busy = true;
+        Error = null;
+        try
         {
-            if (! string.IsNullOrWhiteSpace(Model.RoleName))
+            // Отсутствие RoleId означает создание. Исчезнувшая роль остаётся ошибкой редактирования.
+            var result = await UsersRoles.SaveRoleAsync(RoleId, Input.RoleName!.Trim(), AppOptions.AdminRole);
+            if (!result.Succeeded)
             {
-                if (await RoleManager.FindByNameAsync(Model.RoleName) is null)
-                {
-                    var role = new IdentityRole(Model.RoleName);
-                    var res = await RoleManager.CreateAsync(role);
-                    if (!res.Succeeded)
-                    {
-                        IdentityErrors.Add(res.ToString());
-                    }
-                }
-                else
-                {
-                    IdentityErrors.Add(ErrorMessagesResources.RecordNotFound);
-                }
+                Error = string.Join(Environment.NewLine, result.Errors.Select(error => error.Description));
+                return;
             }
-        }
-        else
-        {
-            var role = await RoleManager.FindByIdAsync(Model.Id);
-            if (role != null)
-            {
-                var res = await RoleManager.SetRoleNameAsync(role, Model.RoleName);
-                if (res.Succeeded)
-                {
-                    var res2 = await RoleManager.UpdateAsync(role);
-                    if (!res2.Succeeded) IdentityErrors.Add(res2.ToString());
-                }
-                else
-                {
-                    IdentityErrors.Add(res.ToString());
-                }
-            }
-            else
-            {
-                IdentityErrors.Add(ErrorMessagesResources.RecordNotFound);
-            }
-        }
 
-        if (IdentityErrors.Count == 0)
-        {
-            success = true;
-            MudDialog?.Close(DialogResult.Ok(Model));
+            MudDialog.Close(DialogResult.Ok(true));
         }
-
-        errors = IdentityErrors.ToArray();
-        await Form?.Validate()!;
+        catch (Exception exception)
+        {
+            Log.LogError(exception, SaveErrorLog);
+            Error = ErrorMessagesResources.Error_saving_record;
+        }
+        finally
+        {
+            Busy = false;
+        }
     }
 
-    private void CancelOnClickAsync()
-    {
-        MudDialog?.Cancel();
-    }
+    private void Cancel() => MudDialog.Cancel();
 }

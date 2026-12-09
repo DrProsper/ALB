@@ -27,6 +27,11 @@ public partial class CityList
 
     private async Task NewCity()
     {
+        if (CountryId.GetValueOrDefault() == Guid.Empty)
+        {
+            await MessageService.Info(DirectoryResources.CityCountryRequired);
+            return;
+        }
         await OpenEditor(Guid.Empty);
     }
 

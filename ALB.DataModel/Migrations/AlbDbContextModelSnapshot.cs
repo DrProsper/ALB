@@ -36,18 +36,23 @@ namespace ALB.DataModel.Migrations
                         .HasColumnType("character varying(30)")
                         .HasDefaultValueSql("''");
 
-                    b.Property<Guid>("CityId")
+                    b.Property<Guid?>("CityId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CountryId")
+                    b.Property<Guid?>("CountryId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("House")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
                         .HasDefaultValueSql("''");
+
+                    b.Property<int>("PrimaryLanguageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1);
 
                     b.Property<Guid?>("RegionId")
                         .HasColumnType("uuid");
@@ -68,11 +73,16 @@ namespace ALB.DataModel.Migrations
 
                     b.HasIndex("CountryId");
 
+                    b.HasIndex("PrimaryLanguageId");
+
                     b.HasIndex("RegionId");
 
                     b.HasIndex("StreetId");
 
-                    b.ToTable("Addresses", (string)null);
+                    b.ToTable("Addresses", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Addresses_StreetRequiresCity", "\"StreetId\" IS NULL OR \"CityId\" IS NOT NULL");
+                        });
                 });
 
             modelBuilder.Entity("ALB.DataModel.AddressModels.AddressObject", b =>
@@ -106,6 +116,11 @@ namespace ALB.DataModel.Migrations
                     b.Property<Guid>("OwnerId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("PrimaryLanguageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1);
+
                     b.Property<uint>("Xmin")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
@@ -117,6 +132,8 @@ namespace ALB.DataModel.Migrations
                     b.HasIndex("AuthorId");
 
                     b.HasIndex("OwnerId");
+
+                    b.HasIndex("PrimaryLanguageId");
 
                     b.ToTable("AddressObjects");
 
@@ -144,9 +161,31 @@ namespace ALB.DataModel.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AddressObjectId");
+                    b.HasIndex("LanguageId");
+
+                    b.HasIndex("AddressObjectId", "LanguageId")
+                        .IsUnique();
 
                     b.ToTable("AddressObjectNames", (string)null);
+                });
+
+            modelBuilder.Entity("ALB.DataModel.AddressModels.AddressText", b =>
+                {
+                    b.Property<Guid>("AddressId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("AddressId", "LanguageId");
+
+                    b.HasIndex("LanguageId");
+
+                    b.ToTable("AddressTexts", (string)null);
                 });
 
             modelBuilder.Entity("ALB.DataModel.AppSetting", b =>
@@ -177,6 +216,877 @@ namespace ALB.DataModel.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("AppSettings");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.Client", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<Guid?>("AddressId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AlternateFax")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("AlternatePhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<Guid?>("ApplicationGroupId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AreaPhoneCode")
+                        .HasMaxLength(6)
+                        .HasColumnType("character varying(6)");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("ClientIdOld")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)");
+
+                    b.Property<string>("CountryPhoneCode")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)");
+
+                    b.Property<DateTime>("CreateTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Fax")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<bool>("HasCompetitorEquipment")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsBlacklisted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsBlocked")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsCompetitor")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDealer")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsIso17025")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsSanctionsChecked")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsSupplier")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsVip")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LegacyApplicationGroupCode")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("MinistryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("ModifyTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<int>("PreferredLanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("ProfileId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RegistrationNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("TaxNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<bool>("UsePrimaryAddressAsLegal")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("VatNumber")
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)");
+
+                    b.Property<string>("Website")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressId")
+                        .IsUnique();
+
+                    b.HasIndex("ApplicationGroupId");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ClientIdOld")
+                        .IsUnique();
+
+                    b.HasIndex("MinistryId");
+
+                    b.HasIndex("OwnerId");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("PreferredLanguageId");
+
+                    b.HasIndex("ProfileId");
+
+                    b.ToTable("Clients", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Clients_ParentIsDifferent", "\"ParentId\" <> \"Id\"");
+                        });
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientCompetitorCell", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<short>("Column")
+                        .HasColumnType("smallint");
+
+                    b.Property<int?>("LegacyId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<short>("Row")
+                        .HasColumnType("smallint");
+
+                    b.Property<short>("Tab")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("Text")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId", "Tab", "Row", "Column")
+                        .IsUnique();
+
+                    b.ToTable("ClientCompetitorCells");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientDocument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<byte[]>("Content")
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("ContentType")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly?>("DocumentDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("LegacyId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ModifyTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<uint>("Xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("LegacyId")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("ClientDocuments");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientReview", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("CompletedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("RequestedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("RequestedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Result")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId")
+                        .IsUnique()
+                        .HasFilter("\"CompletedAt\" IS NULL");
+
+                    b.HasIndex("CompletedById");
+
+                    b.HasIndex("RequestedById");
+
+                    b.ToTable("ClientReviews");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientReviewAssignment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("AssignedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("RecipientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ReviewId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipientId");
+
+                    b.HasIndex("ReviewId", "RecipientId")
+                        .IsUnique()
+                        .HasFilter("\"ClosedAt\" IS NULL");
+
+                    b.ToTable("ClientReviewAssignments");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientSubscription", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("RecipientId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipientId");
+
+                    b.HasIndex("ClientId", "RecipientId", "Kind")
+                        .IsUnique();
+
+                    b.ToTable("ClientSubscriptions");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientTranslation", b =>
+                {
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ExtendedName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("LegalAddress")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.HasKey("ClientId", "LanguageId");
+
+                    b.HasIndex("LanguageId");
+
+                    b.ToTable("ClientTranslations", (string)null);
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.CompetitorMatrixCaption", b =>
+                {
+                    b.Property<int>("Axis")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Caption")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Axis", "Position");
+
+                    b.ToTable("CompetitorMatrixCaptions");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.Contact", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<string>("AlternateFax")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("AlternateMobilePhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("AlternatePhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("BirthDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("ContactIdOld")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreateTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Department")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Fax")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<bool>("HasInstalledEquipment")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("HomePhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Icq")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsBlacklisted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsExported")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LegacyAddedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("MobilePhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateTime>("ModifyTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<int>("PreferredLanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("PrintLanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Skype")
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ContactIdOld")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerId");
+
+                    b.HasIndex("PreferredLanguageId");
+
+                    b.HasIndex("PrintLanguageId");
+
+                    b.ToTable("Contacts", (string)null);
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ContactEquipment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EquipmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsCompetitor")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("LegacyId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("EquipmentId");
+
+                    b.HasIndex("LegacyId")
+                        .IsUnique();
+
+                    b.ToTable("ContactEquipment");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ContactEvent", b =>
+                {
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsComplete")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsPrinted")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("EventId", "ContactId");
+
+                    b.HasIndex("ContactId");
+
+                    b.ToTable("ContactEvents");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ContactTranslation", b =>
+                {
+                    b.Property<Guid>("ContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("FirstName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("JobTitle")
+                        .HasColumnType("text");
+
+                    b.Property<string>("LastName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("MiddleName")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Salutation")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("ContactId", "LanguageId");
+
+                    b.HasIndex("LanguageId");
+
+                    b.ToTable("ContactTranslations", (string)null);
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryAuditEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Action")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ActorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("At")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Details")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("EntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Table")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorId");
+
+                    b.HasIndex("Table", "EntityId", "At");
+
+                    b.ToTable("DirectoryAuditEntries");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryBusinessReference", b =>
+                {
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("LegacyId")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsWarning")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Kind", "LegacyId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("DirectoryBusinessReferences");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly?>("CompletedOn")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Group")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsComplete")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("LegacyId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("ModifyTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ResponsibleId")
+                        .HasColumnType("uuid");
+
+                    b.Property<uint>("Xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("LegacyId")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerId");
+
+                    b.HasIndex("ResponsibleId");
+
+                    b.ToTable("DirectoryEvents");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryLookup", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Category")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Code")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsRetired")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("LegacyId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameEnglish")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameUkrainian")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Subcategory")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Kind", "Code");
+
+                    b.HasIndex("Kind", "LegacyId")
+                        .IsUnique();
+
+                    b.ToTable("DirectoryLookups");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryNotification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("RaisedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("RecipientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipientId");
+
+                    b.HasIndex("ClientId", "RecipientId", "Kind", "SubjectId")
+                        .IsUnique()
+                        .HasFilter("\"ClosedAt\" IS NULL");
+
+                    b.ToTable("DirectoryNotifications");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ProjectDraft", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("ContactId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("ModifyTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<uint>("Xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("ContactId");
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("ProjectDrafts");
                 });
 
             modelBuilder.Entity("ALB.DataModel.Localization.Language", b =>
@@ -268,8 +1178,8 @@ namespace ALB.DataModel.Migrations
                     b.Property<string>("Culture")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(5)
-                        .HasColumnType("character varying(5)")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
                         .HasDefaultValueSql("''");
 
                     b.Property<string>("EMail")
@@ -278,6 +1188,9 @@ namespace ALB.DataModel.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)")
                         .HasDefaultValueSql("''");
+
+                    b.Property<string>("IdentityUserId")
+                        .HasColumnType("text");
 
                     b.Property<bool?>("Male")
                         .HasColumnType("boolean");
@@ -289,10 +1202,8 @@ namespace ALB.DataModel.Migrations
                         .HasColumnType("character varying(2)")
                         .HasDefaultValueSql("''");
 
-                    b.Property<int>("UserIdOld")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValueSql("0");
+                    b.Property<int?>("UserIdOld")
+                        .HasColumnType("integer");
 
                     b.Property<string>("UserName")
                         .IsRequired()
@@ -303,7 +1214,17 @@ namespace ALB.DataModel.Migrations
 
                     b.HasKey("UserId");
 
-                    b.ToTable("Users", (string)null);
+                    b.HasIndex("IdentityUserId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Users_IdentityUserId");
+
+                    b.HasIndex("UserIdOld")
+                        .IsUnique();
+
+                    b.ToTable("Users", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_IdentityUserId_NotBlank", "\"IdentityUserId\" IS NULL OR btrim(\"IdentityUserId\") <> ''");
+                        });
                 });
 
             modelBuilder.Entity("ALB.DataModel.Users.UserName", b =>
@@ -350,15 +1271,13 @@ namespace ALB.DataModel.Migrations
                 {
                     b.HasBaseType("ALB.DataModel.AddressModels.AddressObject");
 
-                    b.Property<int>("CityIdOld")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValueSql("0");
+                    b.Property<int?>("CityIdOld")
+                        .HasColumnType("integer");
 
                     b.Property<Guid>("CityTypeId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CountryId")
+                    b.Property<Guid?>("CountryId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("PhoneCode")
@@ -368,7 +1287,7 @@ namespace ALB.DataModel.Migrations
                         .HasColumnType("character varying(6)")
                         .HasDefaultValueSql("''");
 
-                    b.Property<Guid>("RegionId")
+                    b.Property<Guid?>("RegionId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Zipcode")
@@ -378,23 +1297,29 @@ namespace ALB.DataModel.Migrations
                         .HasColumnType("character varying(6)")
                         .HasDefaultValueSql("''");
 
+                    b.HasIndex("CityIdOld")
+                        .IsUnique();
+
                     b.HasIndex("CityTypeId");
 
                     b.HasIndex("CountryId");
 
                     b.HasIndex("RegionId");
 
-                    b.ToTable("Cities", (string)null);
+                    b.HasIndex("Zipcode");
+
+                    b.ToTable("Cities", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Cities_RegionRequiresCountry", "\"RegionId\" IS NULL OR \"CountryId\" IS NOT NULL");
+                        });
                 });
 
             modelBuilder.Entity("ALB.DataModel.AddressModels.Country", b =>
                 {
                     b.HasBaseType("ALB.DataModel.AddressModels.AddressObject");
 
-                    b.Property<int>("CountryIdOld")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValueSql("0");
+                    b.Property<int?>("CountryIdOld")
+                        .HasColumnType("integer");
 
                     b.Property<string>("CountryShort")
                         .IsRequired()
@@ -412,9 +1337,12 @@ namespace ALB.DataModel.Migrations
                     b.Property<string>("PhoneCode")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasMaxLength(3)
-                        .HasColumnType("character varying(3)")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)")
                         .HasDefaultValueSql("''");
+
+                    b.HasIndex("CountryIdOld")
+                        .IsUnique();
 
                     b.ToTable("Countries", (string)null);
                 });
@@ -426,12 +1354,13 @@ namespace ALB.DataModel.Migrations
                     b.Property<Guid>("CountryId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("RegionIdOld")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValueSql("0");
+                    b.Property<int?>("RegionIdOld")
+                        .HasColumnType("integer");
 
                     b.HasIndex("CountryId");
+
+                    b.HasIndex("RegionIdOld")
+                        .IsUnique();
 
                     b.ToTable("Regions", (string)null);
                 });
@@ -443,15 +1372,16 @@ namespace ALB.DataModel.Migrations
                     b.Property<Guid>("CityId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("StreetIdOld")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValueSql("0");
+                    b.Property<int?>("StreetIdOld")
+                        .HasColumnType("integer");
 
                     b.Property<Guid?>("StreetTypeId")
                         .HasColumnType("uuid");
 
                     b.HasIndex("CityId");
+
+                    b.HasIndex("StreetIdOld")
+                        .IsUnique();
 
                     b.HasIndex("StreetTypeId");
 
@@ -463,22 +1393,28 @@ namespace ALB.DataModel.Migrations
                     b.HasOne("ALB.DataModel.AddressModels.City", "City")
                         .WithMany()
                         .HasForeignKey("CityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ALB.DataModel.AddressModels.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("PrimaryLanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ALB.DataModel.AddressModels.Region", "Region")
                         .WithMany()
-                        .HasForeignKey("RegionId");
+                        .HasForeignKey("RegionId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ALB.DataModel.AddressModels.Street", "Street")
                         .WithMany()
-                        .HasForeignKey("StreetId");
+                        .HasForeignKey("StreetId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("City");
 
@@ -503,6 +1439,12 @@ namespace ALB.DataModel.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("PrimaryLanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Author");
 
                     b.Navigation("Owner");
@@ -516,7 +1458,378 @@ namespace ALB.DataModel.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("AddressObject");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.AddressModels.AddressText", b =>
+                {
+                    b.HasOne("ALB.DataModel.AddressModels.Address", "Address")
+                        .WithMany("Texts")
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.Client", b =>
+                {
+                    b.HasOne("ALB.DataModel.AddressModels.Address", "Address")
+                        .WithOne()
+                        .HasForeignKey("ALB.DataModel.ClientModels.Client", "AddressId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.ClientModels.DirectoryLookup", "ApplicationGroup")
+                        .WithMany()
+                        .HasForeignKey("ApplicationGroupId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.DirectoryLookup", "Ministry")
+                        .WithMany()
+                        .HasForeignKey("MinistryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Users.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.Client", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("PreferredLanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.DirectoryLookup", "Profile")
+                        .WithMany()
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Address");
+
+                    b.Navigation("ApplicationGroup");
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Ministry");
+
+                    b.Navigation("Owner");
+
+                    b.Navigation("Parent");
+
+                    b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientCompetitorCell", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientDocument", b =>
+                {
+                    b.HasOne("ALB.DataModel.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientReview", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("CompletedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("RequestedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientReviewAssignment", b =>
+                {
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("RecipientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.ClientReview", null)
+                        .WithMany()
+                        .HasForeignKey("ReviewId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientSubscription", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("RecipientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ClientTranslation", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Client", "Client")
+                        .WithMany("Translations")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.Contact", b =>
+                {
+                    b.HasOne("ALB.DataModel.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.Client", "Client")
+                        .WithMany("Contacts")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("PreferredLanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("PrintLanguageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Client");
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ContactEquipment", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Contact", null)
+                        .WithMany("Equipment")
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.DirectoryLookup", "Equipment")
+                        .WithMany()
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Equipment");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ContactEvent", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Contact", "Contact")
+                        .WithMany("Events")
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.DirectoryEvent", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contact");
+
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ContactTranslation", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Contact", "Contact")
+                        .WithMany("Translations")
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Localization.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contact");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryAuditEntry", b =>
+                {
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("ActorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryBusinessReference", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.ClientModels.Contact", null)
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryEvent", b =>
+                {
+                    b.HasOne("ALB.DataModel.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("ResponsibleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.DirectoryNotification", b =>
+                {
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("RecipientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.ProjectDraft", b =>
+                {
+                    b.HasOne("ALB.DataModel.Users.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.Client", null)
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ALB.DataModel.ClientModels.Contact", null)
+                        .WithMany()
+                        .HasForeignKey("ContactId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.Users.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Owner");
                 });
 
             modelBuilder.Entity("ALB.DataModel.Users.UserName", b =>
@@ -547,8 +1860,7 @@ namespace ALB.DataModel.Migrations
                     b.HasOne("ALB.DataModel.AddressModels.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ALB.DataModel.AddressModels.AddressObject", null)
                         .WithOne()
@@ -559,8 +1871,7 @@ namespace ALB.DataModel.Migrations
                     b.HasOne("ALB.DataModel.AddressModels.Region", "Region")
                         .WithMany("Cities")
                         .HasForeignKey("RegionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("CityType");
 
@@ -583,7 +1894,7 @@ namespace ALB.DataModel.Migrations
                     b.HasOne("ALB.DataModel.AddressModels.Country", "Country")
                         .WithMany("Regions")
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ALB.DataModel.AddressModels.AddressObject", null)
@@ -600,7 +1911,7 @@ namespace ALB.DataModel.Migrations
                     b.HasOne("ALB.DataModel.AddressModels.City", "City")
                         .WithMany("Streets")
                         .HasForeignKey("CityId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ALB.DataModel.AddressModels.AddressObject", null)
@@ -611,16 +1922,38 @@ namespace ALB.DataModel.Migrations
 
                     b.HasOne("ALB.DataModel.AddressModels.AddressObject", "StreetType")
                         .WithMany()
-                        .HasForeignKey("StreetTypeId");
+                        .HasForeignKey("StreetTypeId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("City");
 
                     b.Navigation("StreetType");
                 });
 
+            modelBuilder.Entity("ALB.DataModel.AddressModels.Address", b =>
+                {
+                    b.Navigation("Texts");
+                });
+
             modelBuilder.Entity("ALB.DataModel.AddressModels.AddressObject", b =>
                 {
                     b.Navigation("Names");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.Client", b =>
+                {
+                    b.Navigation("Contacts");
+
+                    b.Navigation("Translations");
+                });
+
+            modelBuilder.Entity("ALB.DataModel.ClientModels.Contact", b =>
+                {
+                    b.Navigation("Equipment");
+
+                    b.Navigation("Events");
+
+                    b.Navigation("Translations");
                 });
 
             modelBuilder.Entity("ALB.DataModel.Users.User", b =>

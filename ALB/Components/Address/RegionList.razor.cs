@@ -34,10 +34,13 @@ public partial class RegionList
 
     private async Task OpenEditor(Guid id)
     {
+        if (CountryId is not { } countryId || countryId == Guid.Empty) return;
+
+        // Типизированный параметр диалога ожидает Guid. Преобразование в Guid? меняет форму выражения.
         var parameters = new DialogParameters<RegionEditor>
         {
             { x => x.Id, id },
-            { x => x.CountryId, CountryId }
+            { x => x.CountryId, countryId }
         };
 
         var dialog = await DialogService.ShowAsync<RegionEditor>(parameters);

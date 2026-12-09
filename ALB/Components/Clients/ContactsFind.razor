@@ -1,0 +1,24 @@
+@attribute [Route(ContactsFind.PageRoute)]
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+
+<PageTitle>@DirectoryResources.Contacts</PageTitle>
+<div class="alb-directory-page">
+    @if (!string.IsNullOrEmpty(ClientId) && FilterClientId is null)
+    {
+        <MudAlert Severity="Severity.Warning">@ErrorMessagesResources.RecordNotFound</MudAlert>
+    }
+    else
+    {
+        <ContactList @key="FilterClientId" InitialClientId="FilterClientId" />
+    }
+</div>
+
+@code {
+    public const string PageRoute = "/Contacts";
+    private const string ClientIdParameter = "ClientId";
+
+    [SupplyParameterFromQuery(Name = ClientIdParameter)] private string? ClientId { get; set; }
+    private Guid? FilterClientId => Guid.TryParse(ClientId, out var id) && id != Guid.Empty ? id : null;
+
+    internal static string ForClient(Guid id) => $"{PageRoute}?{ClientIdParameter}={id:D}";
+}

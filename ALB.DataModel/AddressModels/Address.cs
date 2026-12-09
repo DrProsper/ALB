@@ -3,29 +3,31 @@
 namespace ALB.DataModel.AddressModels;
 
 /// <summary>
-/// Справочник адресов, пригодится для клиентов, поставщиков, контактов и т.д.
+/// Фактический адрес. Текст сохраняется и при неполных привязках к справочникам.
 /// </summary>
 [AddINotifyPropertyChangedInterface]
-[Table("Addresses")]
+[Table(DatabaseTables.Addresses)]
 public partial class Address
 {
     [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public Guid Id { get; set; }
 
-    [NotEmpty]
-    public Country Country { get; set; } = null!;
-
+    public Guid? CountryId { get; set; }
+    public Country? Country { get; set; }
+    public Guid? RegionId { get; set; }
     public Region? Region { get; set; }
-
-    [NotEmpty]
-    public City City { get; set; } = null!;
-
+    public Guid? CityId { get; set; }
+    public City? City { get; set; }
+    public Guid? StreetId { get; set; }
     public Street? Street { get; set; }
 
+    public LanguageId PrimaryLanguageId { get; set; } = LanguageId.Russian;
+    public ICollection<AddressText> Texts { get; set; } = new List<AddressText>();
+
     /// <summary>
-    /// Дом #
+    /// Номер дома сохраняет до 30 символов исходного поля clients.house.
     /// </summary>
-    [MaxStringLengh(10)]
+    [MaxStringLengh(30)]
     public string House { get; set; } = String.Empty;
 
     /// <summary>
@@ -35,9 +37,9 @@ public partial class Address
     public string AddInfo { get; set; } = String.Empty;
 
     /// <summary>
-    /// Индекс
+    /// Почтовый индекс может отсутствовать в исходном адресе.
     /// </summary>
-    [NotEmpty, MaxStringLengh(6)]
+    [MaxStringLengh(6)]
     public string ZipCode { get; set; } = String.Empty;
 
 }

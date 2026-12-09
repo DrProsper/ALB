@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ALB.CommonLibrary\ALB.CommonLibrary.csproj" />
+    <ProjectReference Include="..\ALB.Resources\ALB.Resources.csproj" />
   </ItemGroup>
 
 </Project>

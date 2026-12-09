@@ -2,10 +2,11 @@
 using ALB.AppModel.Services;
 using ALB.DataModel.AddressModels;
 using ALB.Resources;
+using Microsoft.EntityFrameworkCore;
 
 namespace ALB.AppModel.Models.AddressModels;
 
-public class CityEditModel : BaseEditModel<City>
+public class CityEditModel : BaseEditModel<City>, IAsyncDisposable
 {
     private readonly Guid defaultCountryId;
     private readonly Guid defaultRegionId;
@@ -20,26 +21,48 @@ public class CityEditModel : BaseEditModel<City>
         Title = AddressResources.EnterCityNameInAllLanguages;
     }
 
+    private async Task<Guid?> GetCountryIdAsync() => IsNewRecord
+        ? defaultCountryId
+        : await Db.Cities.AsNoTracking().Where(city => city.Id == Data.Id)
+            .Select(city => city.CountryId).SingleOrDefaultAsync();
+
+    public async Task<string?> GetCountryNameAsync()
+    {
+        var country = await Service.AddressAppService().GetAddressChoiceAsync(AddressObjectType.Country, await GetCountryIdAsync());
+        return country?.Name;
+    }
+
     protected override async Task SaveDataAsync()
     {
+        var user = await Service.AuthUser().GetUserAsync()
+            ?? throw new InvalidOperationException(AdminResources.UserProfileRequired);
+        if (await GetCountryIdAsync() is not { } countryId || countryId == Guid.Empty)
+            throw new InvalidOperationException(DirectoryResources.CityCountryRequired);
+
         if (IsNewRecord)
         {
-            Data.CountryId = defaultCountryId;
+            if (!await Db.Countries.AnyAsync(country => country.Id == countryId && !country.IsDeleted))
+                throw new InvalidOperationException(DirectoryResources.CityCountryRequired);
+            if (defaultRegionId != Guid.Empty && !await Db.Regions.AnyAsync(region =>
+                    region.Id == defaultRegionId && region.CountryId == countryId && !region.IsDeleted))
+                throw new InvalidOperationException(DirectoryResources.AddressLinkConflict);
+
+            Data.CountryId = countryId;
             Data.RegionId = defaultRegionId;
-            Data.AuthorId = Service.AuthUser().User.UserId;
+            Data.AuthorId = user.UserId;
             await Db.Cities.AddAsync(Data);
         }
-
-        Data.OwnerId = Service.AuthUser().User.UserId;
-        await Db.SaveChangesAsync();
-        //TODO Наладить ведение журнала операций с записями в базу
-
-        /*await Logging.AddAsync(new LogRecord()
+        else
         {
-            TableId = TableId.Clients,
-            Operation = modeAdd ? LogOperation.Add : LogOperation.Edit,
-            RowId = Data.Clientid,
-            Description = Data.ClientName1
-        });*/
+            // Сохранённая связь имеет приоритет над значением из восстановленного черновика.
+            var country = Db.Entry(Data).Property(city => city.CountryId);
+            country.OriginalValue = countryId;
+            country.CurrentValue = countryId;
+            country.IsModified = false;
+        }
+
+        Data.OwnerId = user.UserId;
     }
+
+    public ValueTask DisposeAsync() => Db.DisposeAsync();
 }

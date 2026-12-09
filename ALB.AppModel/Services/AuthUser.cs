@@ -1,54 +1,42 @@
 ﻿using ALB.DataModel.Data;
 using ALB.DataModel.Users;
+using ALB.DataModel.Services;
 
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 using System.Security.Claims;
 
 namespace ALB.AppModel.Services;
 
-public class AuthUser : IAuthUser
+public class AuthUser(
+    AuthenticationStateProvider authStateProvider,
+    IOptions<IdentityOptions> identityOptions,
+    IUsersService users,
+    IDbContextFactory<AlbDbContext> contextFactory) : IAuthUser
 {
-    private readonly IDbContextFactory<AlbDbContext> dbContextFactory;
-
-    public User User { get; set; } = new();
-
-    public AuthUser(AuthenticationStateProvider authStateProvider,
-        IConfiguration configuration,
-        IDbContextFactory<AlbDbContext> contextFactory)
+    public async Task<User?> GetUserAsync()
     {
-        dbContextFactory = contextFactory;
+        var principal = (await authStateProvider.GetAuthenticationStateAsync()).User;
+        if (principal.Identity?.IsAuthenticated != true) return null;
 
-        ClaimsPrincipal userState = authStateProvider.GetAuthenticationStateAsync().Result.User;
-        if (!(userState.Identity?.IsAuthenticated ?? false))
-        {
-            return;
-        }
+        // Claim содержит стабильный ApplicationUser.Id и сохраняется при смене логина.
+        var identityId = principal.FindFirstValue(identityOptions.Value.ClaimsIdentity.UserIdClaimType);
+        if (string.IsNullOrWhiteSpace(identityId)) return null;
 
-        if (userState.Identity?.Name != null)
-        {
-            FillUserInfo(userState.Identity.Name);
-        }
+        return await users.GetUserByIdentityIdAsync(identityId)
+            ?? await users.LinkLegacyIdentityProfileAsync(identityId);
     }
 
-    public async Task SetCultureAsync(string newculture)
+    public async Task SetCultureAsync(string culture)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-
-        User? user = await db.Users.FirstOrDefaultAsync(x => x.UserId == User.UserId);
+        var user = await GetUserAsync();
         if (user is null) return;
-        user.Culture = newculture;
-        await db.SaveChangesAsync();
-    }
 
-    private void FillUserInfo(string name)
-    {
-        using var db = dbContextFactory.CreateDbContext();
-
-        var user = db.Users.FirstOrDefault(x => x.UserName == name);
-
-        if (user != null && user.UserId != Guid.Empty) User = user;
+        await using var db = await contextFactory.CreateDbContextAsync();
+        await db.Users.Where(row => row.UserId == user.UserId)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(row => row.Culture, culture));
     }
 }

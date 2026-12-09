@@ -1,0 +1,60 @@
+@using ALB.AppModel.Models.AddressModels
+@using ALB.DataModel.AddressModels
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.ChooseAddress</TitleContent>
+    <DialogContent>
+        <MudStack>
+            @if (Message is not null)
+            {
+                <MudAlert Severity="Severity.Info">@Message</MudAlert>
+            }
+            <MudGrid Spacing="2">
+                <MudItem xs="12" sm="6">
+                    <MudAutocomplete T="AddressChoice" Label="@AddressResources.Country"
+                                     Value="@Country" ValueChanged="ChangeCountryAsync" SearchFunc="FindCountryAsync"
+                                     ToStringFunc="@NameOf" Clearable CoerceText ResetValueOnEmptyText />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudAutocomplete T="AddressChoice" Label="@AddressResources.Region"
+                                     Value="@Region" ValueChanged="ChangeRegionAsync" SearchFunc="FindRegionAsync"
+                                     ToStringFunc="@NameOf" Clearable CoerceText ResetValueOnEmptyText />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudAutocomplete T="AddressChoice" Label="@AddressResources.City"
+                                     Value="@City" ValueChanged="ChangeCityAsync" SearchFunc="FindCityAsync"
+                                     ToStringFunc="@NameOf" Clearable CoerceText ResetValueOnEmptyText />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudAutocomplete T="AddressChoice" Label="@DirectoryResources.Street"
+                                     Value="@Street" ValueChanged="ChangeStreetAsync" SearchFunc="FindStreetAsync"
+                                     ToStringFunc="@NameOf" Clearable CoerceText ResetValueOnEmptyText />
+                </MudItem>
+                <MudItem xs="12" sm="4">
+                    <MudTextField T="string" Label="@DirectoryResources.House" @bind-Value="Draft.House" Immediate MaxLength="30" />
+                </MudItem>
+                <MudItem xs="12" sm="4">
+                    <MudTextField T="string" Label="@DirectoryResources.AddressDetails" @bind-Value="Draft.AddInfo" Immediate MaxLength="30" />
+                </MudItem>
+                <MudItem xs="12" sm="4">
+                    <MudTextField T="string" Label="@AddressResources.ZipCode" @bind-Value="Draft.ZipCode" Immediate MaxLength="6" />
+                </MudItem>
+            </MudGrid>
+            <MudButton Variant="Variant.Outlined" OnClick="FindByPostcodeAsync"
+                       Disabled="@string.IsNullOrWhiteSpace(Draft.ZipCode)">@DirectoryResources.FindByPostcode</MudButton>
+            @if (PostcodeCities.Count > 1)
+            {
+                <MudSelect T="AddressChoice" Label="@AddressResources.City" ValueChanged="ChangeCityAsync" ToStringFunc="@NameOf">
+                    @foreach (var city in PostcodeCities)
+                    {
+                        <MudSelectItem Value="@city">@city.Name</MudSelectItem>
+                    }
+                </MudSelect>
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Apply">@MainResources.Select</MudButton>
+        <MudButton OnClick="Cancel">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>

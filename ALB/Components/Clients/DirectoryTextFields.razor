@@ -1,0 +1,14 @@
+<MudGrid Spacing="2">
+    @foreach (var field in Fields)
+    {
+        <MudItem xs="12" sm="6" md="4" @key="field.Label">
+            <MudTextField T="string" Label="@field.Label" Value="@field.Get()" ValueChanged="field.Set"
+                          ReadOnly="@(ReadOnly || field.ReadOnly)" MaxLength="@(field.MaxLength ?? int.MaxValue)" Immediate />
+        </MudItem>
+    }
+</MudGrid>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<TextField> Fields { get; set; } = [];
+    [Parameter] public bool ReadOnly { get; set; }
+}

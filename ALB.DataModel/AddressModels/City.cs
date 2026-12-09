@@ -6,34 +6,35 @@ namespace ALB.DataModel.AddressModels;
 /// Справочник населенных пунктов
 /// </summary>
 [AddINotifyPropertyChangedInterface]
-[Table("Cities")]
+[Table(DatabaseTables.Cities)]
 public partial class City() : AddressObject(AddressObjectType.City), ICreatable<City>
 {
-    [Obsolete("Remove this property after migration from old database.")]
-    public int CityIdOld { get; set; }
+    public int? CityIdOld { get; set; }
+
+    private Guid? regionId;
 
     /// <summary>
-    /// Регион, может отсутствовать, если
-    /// это столица или областной центр
-    /// См   <see cref="Region"/>`
+    /// Регион необязателен. Город может быть привязан непосредственно к стране.
     /// </summary>
     [JsonIgnore]
     public Region? Region { get; set; }
 
-    [Display(Name = "Region", ResourceType = typeof(AddressResources))]
-    [NotEmpty]
-    public Guid RegionId { get; set; }
+    [Display(Name = nameof(AddressResources.Region), ResourceType = typeof(AddressResources))]
+    public Guid? RegionId
+    {
+        get => regionId;
+        // Текущие редакторы передают Guid.Empty, когда регион не выбран.
+        set => regionId = value == Guid.Empty ? null : value;
+    }
 
     /// <summary>
-    /// Код страны, особенно необходим,
-    /// когда нет региона (столица или областной центр)
+    /// Страна хранится отдельно от региона. Привязка может быть неизвестна при импорте города.
     /// </summary>
-    [NotEmpty, JsonIgnore]
-    public Country Country { get; set; } = new();
+    [JsonIgnore]
+    public Country? Country { get; set; }
 
-    [Display(Name = "Country", ResourceType = typeof(AddressResources))]
-    [NotEmpty]
-    public Guid CountryId { get; set; }
+    [Display(Name = nameof(AddressResources.Country), ResourceType = typeof(AddressResources))]
+    public Guid? CountryId { get; set; }
 
     /// <summary>
     /// Индекс, предлагается при выборе нас. пункта
@@ -50,7 +51,7 @@ public partial class City() : AddressObject(AddressObjectType.City), ICreatable<
     public string PhoneCode { get; set; } = string.Empty;
 
     [DeleteBehavior(DeleteBehavior.Restrict)]
-    public AddressObject? CityType { get; set; } = new(AddressObjectType.CityType);
+    public AddressObject? CityType { get; set; }
     public Guid CityTypeId { get; set; }
 
     [JsonIgnore] public ICollection<Street> Streets { get; set; } = new HashSet<Street>();

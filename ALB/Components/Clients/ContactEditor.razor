@@ -1,0 +1,58 @@
+<MudDialog>
+    <TitleContent>@DirectoryResources.ContactEditor</TitleContent>
+    <DialogContent>
+        @if (Error is not null)
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-3">@Error</MudAlert>
+        }
+        @if (Input is { } person)
+        {
+            <MudStack>
+                <DirectoryOrganizationSelect Label="@DirectoryResources.Organization" Value="Organization" ValueChanged="ChangeOrganization" ReadOnly="ReadOnly" />
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="6">
+                        <MudSelect T="LanguageId" Label="@DirectoryResources.PreferredLanguage" @bind-Value="person.PreferredLanguageId" Disabled="ReadOnly">
+                            @foreach (var row in person.Translations)
+                            {
+                                <MudSelectItem Value="@row.LanguageId">@Languages.Name(row.LanguageId)</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudSelect T="LanguageId?" Clearable Label="@DirectoryResources.PrintLanguage" @bind-Value="person.PrintLanguageId" Disabled="ReadOnly">
+                            @foreach (var row in person.Translations)
+                            {
+                                <MudSelectItem T="LanguageId?" Value="@((LanguageId?)row.LanguageId)">@Languages.Name(row.LanguageId)</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                </MudGrid>
+                <MudTabs>
+                    @foreach (var tr in person.Translations.OrderBy(t => t.LanguageId))
+                    {
+                        <MudTabPanel Text="@Languages.Name(tr.LanguageId)" @key="tr.LanguageId">
+                            <MudStack Class="pa-2">
+                                <MudAutocomplete T="string" Label="@DirectoryResources.Salutation" @bind-Value="tr.Salutation"
+                                                 SearchFunc="@((string? text, CancellationToken token) => FindSalutationsAsync(tr.LanguageId, text, token))"
+                                                 CoerceValue ReadOnly="ReadOnly" />
+                                <DirectoryTextFields ReadOnly="ReadOnly" Fields="@NameFields(tr)" />
+                            </MudStack>
+                        </MudTabPanel>
+                    }
+                </MudTabs>
+                <DirectoryTextFields ReadOnly="ReadOnly" Fields="@ContactFields(person)" />
+                <MudDatePicker Label="@DirectoryResources.BirthDate" @bind-Date="BirthDate" ReadOnly="ReadOnly" />
+                <MudCheckBox T="bool" Label="@DirectoryResources.Blacklisted" @bind-Value="person.IsBlacklisted" Disabled="ReadOnly" />
+                @if (Links is not null) { <ContactLinksEditor Draft="Links" ReadOnly="ReadOnly" /> }
+                @if (ContactId.HasValue)
+                {
+                    <MudButton OnClick="@(() => DialogService.ShowAsync<DirectoryReferencesDialog>(new DialogParameters<DirectoryReferencesDialog> { { d => d.ClientId, person.ClientId }, { d => d.ContactId, ContactId } }, DirectoryDialogBase.EditorOptions))">@DirectoryResources.RelatedRecords</MudButton>
+                }
+            </MudStack>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@(Busy || Input is null || ReadOnly)" OnClick="SaveAsync">@MainResources.Save</MudButton>
+        <MudButton Disabled="Busy" OnClick="CancelAsync">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>

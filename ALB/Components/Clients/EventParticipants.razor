@@ -1,0 +1,44 @@
+<MudStack Spacing="2">
+    @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+    <MudTextField Label="@DirectoryResources.FindByName" @bind-Value="Search" Immediate Clearable />
+    <MudStack Row Wrap="Wrap.Wrap">
+        <MudCheckBox @bind-Value="Unprinted" Label="@DirectoryResources.Unprinted" />
+        <MudCheckBox @bind-Value="Incomplete" Label="@DirectoryResources.Incomplete" />
+        @if (CanEdit)
+        {
+            <MudButton Disabled="@(Busy || Marks.Count == 0)" OnClick="AddAsync">@DirectoryResources.AddToEvent</MudButton>
+            <MudButton Disabled="@(Busy || Selected.Length == 0)" OnClick="RemoveAsync">@DirectoryResources.RemoveMarked</MudButton>
+        }
+        <MudButton Disabled="@(Busy || Rows.Count == 0)" OnClick="@(() => MarkEventAsync(true))">@DirectoryResources.MarkAll</MudButton>
+        <MudButton Disabled="@(Busy || Marks.Count == 0)" OnClick="@(() => MarkEventAsync(false))">@DirectoryResources.ClearMarks</MudButton>
+        @if (CanExport)
+        {
+            <MudButton Disabled="@(Busy || Selected.Length == 0)" OnClick="@(() => ExportAsync(false))">@DirectoryResources.ExportSpreadsheet</MudButton>
+            <MudButton Disabled="@(Busy || Selected.Length == 0)" OnClick="PrintAsync">@DirectoryResources.PrintLabels</MudButton>
+        }
+        @if (CanShark)
+        { <MudButton Disabled="@(Busy || Selected.Length == 0)" OnClick="@(() => ExportAsync(true))">@DirectoryResources.ExportToShark</MudButton> }
+    </MudStack>
+    <MudTable T="ParticipantRow" Items="Filtered" Dense Hover FixedHeader
+              Class="alb-event-participants" Height="var(--alb-participants-height)">
+        <HeaderContent><MudTh>@MainResources.Select</MudTh><MudTh>@DirectoryResources.Contacts</MudTh><MudTh>@DirectoryResources.Organization</MudTh><MudTh>@DirectoryResources.PrintLanguage</MudTh><MudTh>@DirectoryResources.Complete</MudTh><MudTh>@DirectoryResources.Printed</MudTh></HeaderContent>
+        <RowTemplate Context="row">
+            <MudTd><MudCheckBox T="bool" Value="@Marks.Contains(row.ContactId)" aria-label="@row.Name" ValueChanged="@((bool value) => MarkAsync(row.ContactId, value))" /></MudTd>
+            <MudTd><MudButton OnClick="@(() => EditAsync(row, false))">@row.Name</MudButton></MudTd>
+            <MudTd><MudButton OnClick="@(() => EditAsync(row, true))">@row.ClientName</MudButton></MudTd>
+            <MudTd>
+                <MudSelect T="LanguageId" Value="row.Language" Disabled="@(!CanEdit || Busy)" aria-label="@DirectoryResources.PrintLanguage"
+                           ValueChanged="@((LanguageId lang) => SetLanguageAsync(row, lang))">
+                    @foreach (var lang in Languages.List.Keys)
+                    {
+                        <MudSelectItem Value="lang">@Languages.Name(lang)</MudSelectItem>
+                    }
+                </MudSelect>
+            </MudTd>
+            <MudTd><MudCheckBox Disabled="@(!CanEdit || Busy)" T="bool" Value="row.Complete" aria-label="@DirectoryResources.Complete" ValueChanged="@((bool value) => StateAsync(row, value, null))" /></MudTd>
+            <MudTd><MudCheckBox Disabled="@(!CanEdit || Busy)" T="bool" Value="row.Printed" aria-label="@DirectoryResources.Printed" ValueChanged="@((bool value) => StateAsync(row, null, value))" /></MudTd>
+        </RowTemplate>
+        <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+        <PagerContent><MudTablePager /></PagerContent>
+    </MudTable>
+</MudStack>

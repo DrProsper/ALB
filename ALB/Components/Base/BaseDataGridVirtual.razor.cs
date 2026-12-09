@@ -1,11 +1,15 @@
 ﻿using ALB.CommonLibrary;
 using ALB.Library;
+using ALB.Resources;
 
 namespace ALB.Components.Base;
 
 [CascadingTypeParameter(nameof(TItem))]
 public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
 {
+    private const float DefaultRowHeight = 50;
+    private const int UniformRowHeight = 44;
+    private const int DefaultOverscanCount = 3;
     [Parameter] public Func<GridStateVirtualize<TItem>, CancellationToken, ListOptions, Task<GridData<TItem>>>? ReadData { get; set; }
     [Parameter] public TItem? SelectedRow { get; set; }
     [Parameter] public Func<TItem, int, string>? RowClassFunc { get; set; }
@@ -14,6 +18,7 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
     [Parameter] public EventCallback AddRow { get; set; }
     [Parameter] public EventCallback EditRow { get; set; }
     [Parameter] public EventCallback DeleteRow { get; set; }
+    [Parameter] public string DeleteText { get; set; } = MainResources.Delete;
     [Parameter] public bool AddSearchString { get; set; }
     [Parameter] public EventCallback<string> OnSearch { get; set; }
     [Parameter] public SortMode SortMode { get; set; } = SortMode.Single;
@@ -36,6 +41,9 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
     /// По умолчанию 300px
     /// </summary>
     [Parameter] public int Width { get; set; } = 300;
+    [Parameter] public bool FullWidth { get; set; }
+    [Parameter] public bool UniformRows { get; set; }
+    [Parameter] public int OverscanCount { get; set; } = DefaultOverscanCount;
     /// <summary>
     /// Высота грида в пикселях. По умолчанию 300px
     /// </summary>
@@ -48,10 +56,10 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
     private MudDataGrid<TItem> DtGrid { get; set; }
     private MudMenu ContextMenu { get; set; }
 #nullable restore
-    private ListOptions ListOptions { get; set; } = new(true);
     private int TotalItems { get; set; }
-    private string GridWidth => $"width: {Width}px; height: {Height}px;";
+    private string GridWidth => FullWidth ? "width: 100%; min-width: 0;" : $"width: {Width}px; height: {Height}px;";
     private string GridHeight => $"{Height}px";
+    private string? GridRowStyle => UniformRows ? $"--alb-virtual-row-height: {UniformRowHeight}px;" : null;
 
 
     private async Task SelectedItemChanged(TItem? arg)
@@ -87,13 +95,27 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
 
     private async Task<GridData<TItem>> ServerData(GridStateVirtualize<TItem> state, CancellationToken token)
     {
-        ListOptions = state.ToListOptions(ListOptions);
-        
-        if (ReadData == null) return new GridData<TItem>();
+        if (ReadData is null || token.IsCancellationRequested) return new GridData<TItem>();
 
-        var result = await ReadData(state, token, ListOptions);
-        TotalItems = result.TotalItems;
-        StateHasChanged();
+        // Пока предыдущая порция отменяется, новый запрос может уже получить другой диапазон.
+        var options = state.ToListOptions(new ListOptions(true));
+
+        GridData<TItem> result;
+        try
+        {
+            result = await ReadData(state, token, options);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // Смена фильтра отменяет предыдущую выборку. Virtualize игнорирует данные отменённого запроса.
+            return new GridData<TItem>();
+        }
+
+        if (!token.IsCancellationRequested && TotalItems != result.TotalItems)
+        {
+            TotalItems = result.TotalItems;
+            StateHasChanged();
+        }
         return result;
     }
 

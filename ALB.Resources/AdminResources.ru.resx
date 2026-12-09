@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Администрирование</value></data>
+  <data name="Roles" xml:space="preserve"><value>Роли</value></data>
+  <data name="RoleEditor" xml:space="preserve"><value>Редактор роли</value></data>
+  <data name="UserEditor" xml:space="preserve"><value>Редактор пользователя</value></data>
+  <data name="AllUsers" xml:space="preserve"><value>Все пользователи</value></data>
+  <data name="AccountActive" xml:space="preserve"><value>Активна</value></data>
+  <data name="AccountDisabled" xml:space="preserve"><value>Отключена</value></data>
+  <data name="DisableAccount" xml:space="preserve"><value>Отключить учётную запись</value></data>
+  <data name="EnableAccount" xml:space="preserve"><value>Включить учётную запись</value></data>
+  <data name="CreateProfile" xml:space="preserve"><value>Создать профиль</value></data>
+  <data name="ProfileLinked" xml:space="preserve"><value>Профиль связан</value></data>
+  <data name="ProfileMissing" xml:space="preserve"><value>У учётной записи нет связанного профиля.</value></data>
+  <data name="ProfileSaveFailed" xml:space="preserve"><value>Учётная запись сохранена. Повторите привязку профиля.</value></data>
+  <data name="UserProfileRequired" xml:space="preserve"><value>Для сохранения записи нужен связанный профиль пользователя.</value></data>
+  <data name="ProfileFieldsTooLong" xml:space="preserve"><value>Профиль принимает имя пользователя до {0} символов и почту до {1} символов.</value></data>
+  <data name="PasswordChanged" xml:space="preserve"><value>Пароль изменён.</value></data>
+  <data name="RoleInUse" xml:space="preserve"><value>Перед удалением роли снимите её с пользователей.</value></data>
+  <data name="BuiltInRole" xml:space="preserve"><value>Роль администратора нужна для доступа к модулю Admin.</value></data>
+  <data name="RolesChanged" xml:space="preserve"><value>Список доступных ролей изменился. Проверьте роли и повторите сохранение.</value></data>
+</root>

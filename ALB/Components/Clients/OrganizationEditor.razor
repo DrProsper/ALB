@@ -1,0 +1,119 @@
+<MudDialog>
+    <TitleContent>@DirectoryResources.OrganizationEditor</TitleContent>
+    <DialogContent>
+        @if (Error is not null)
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-3">@Error</MudAlert>
+        }
+        @if (Input is { } client)
+        {
+            @if (ServiceWarning is not null) { <MudAlert Severity="Severity.Warning">@DirectoryResources.ServiceWarning @ServiceWarning</MudAlert> }
+            <MudTabs>
+                <MudTabPanel Text="@DirectoryResources.Organization">
+                    <MudStack Class="pa-2">
+                        <MudSelect T="LanguageId" Label="@DirectoryResources.PreferredLanguage" @bind-Value="client.PreferredLanguageId" Disabled="ReadOnly">
+                            @foreach (var name in client.Translations)
+                            {
+                                <MudSelectItem Value="@name.LanguageId">@Languages.Name(name.LanguageId)</MudSelectItem>
+                            }
+                        </MudSelect>
+                        @foreach (var name in client.Translations.OrderBy(n => n.LanguageId))
+                        {
+                            <MudGrid Spacing="2" @key="name.LanguageId">
+                                <MudItem xs="12" sm="6">
+                                    <MudTextField T="string" Label="@Label(DirectoryResources.Name, name.LanguageId)"
+                                                  @bind-Value="name.Name" ReadOnly="@(ReadOnly || Protected && name.LanguageId == LanguageId.Ukrain)" Immediate />
+                                </MudItem>
+                                <MudItem xs="12" sm="6">
+                                    <MudTextField T="string" Label="@Label(DirectoryResources.ExtendedName, name.LanguageId)"
+                                                  @bind-Value="name.ExtendedName" ReadOnly="ReadOnly" Immediate />
+                                </MudItem>
+                            </MudGrid>
+                        }
+                        <DirectoryTextFields Fields="@ClientFields(client)" ReadOnly="ReadOnly" />
+                        <MudGrid Spacing="2">
+                            <MudItem xs="12" sm="6">
+                                <DirectoryOrganizationSelect Label="@DirectoryResources.ParentOrganization" Value="Parent"
+                                                             ValueChanged="ChangeParent" ExcludedId="@client.Id" ReadOnly="ReadOnly" />
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <DirectoryLookupSelect Label="@DirectoryResources.Profile" @bind-Value="client.ProfileId" Options="Profiles" Disabled="ReadOnly" />
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <DirectoryLookupSelect Label="@DirectoryResources.Ministry" @bind-Value="client.MinistryId" Options="Ministries" Disabled="ReadOnly" />
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <DirectoryLookupSelect Label="@DirectoryResources.ApplicationGroup" @bind-Value="client.ApplicationGroupId" Options="Applications" Disabled="ReadOnly" />
+                                @if (client.ApplicationGroupId is null && !string.IsNullOrEmpty(client.LegacyApplicationGroupCode))
+                                { <MudText Typo="Typo.caption">@DirectoryResources.UnknownApplicationGroup @client.LegacyApplicationGroupCode</MudText> }
+                            </MudItem>
+                        </MudGrid>
+                    </MudStack>
+                </MudTabPanel>
+                <MudTabPanel Text="@MainResources.Address">
+                    <MudStack Class="pa-2">
+                        <MudText Typo="Typo.subtitle1">@DirectoryResources.MainAddress</MudText>
+                        <MudStack Row Wrap="Wrap.Wrap">
+                            <MudButton Disabled="@(ReadOnly || Protected)" OnClick="PickAddressAsync">@DirectoryResources.ChooseAddress</MudButton>
+                            <MudButton Disabled="@(ReadOnly || Protected)" OnClick="@(() => GenerateAsync(false))">@DirectoryResources.GenerateAddress</MudButton>
+                        </MudStack>
+                        @foreach (var text in client.Address!.Texts.OrderBy(t => t.LanguageId))
+                        {
+                            <MudTextField T="string" @key="text.LanguageId" Label="@Label(DirectoryResources.MainAddress, text.LanguageId)"
+                                          @bind-Value="text.Text" ReadOnly="@(ReadOnly || Protected && text.LanguageId == LanguageId.Russian)" Immediate />
+                        }
+                        <MudStack Row Wrap="Wrap.Wrap">
+                            <MudButton Disabled="ReadOnly" OnClick="@(() => CopyAddressAsync(false, LanguageId.Russian, LanguageId.Ukrain))">@DirectoryResources.CopyRussianToUkrainian</MudButton>
+                            <MudButton Disabled="@(ReadOnly || Protected)" OnClick="@(() => CopyAddressAsync(false, LanguageId.Ukrain, LanguageId.Russian))">@DirectoryResources.CopyUkrainianToRussian</MudButton>
+                        </MudStack>
+                        <MudDivider />
+                        <MudText Typo="Typo.subtitle1">@DirectoryResources.LegalAddress</MudText>
+                        <MudCheckBox T="bool" @bind-Value="client.UsePrimaryAddressAsLegal" Label="@DirectoryResources.SameAddress" Disabled="ReadOnly" />
+                        @if (!client.UsePrimaryAddressAsLegal)
+                        {
+                            <MudButton Disabled="ReadOnly" OnClick="@(() => GenerateAsync(true))">@DirectoryResources.GenerateAddress</MudButton>
+                            @foreach (var tr in client.Translations.OrderBy(t => t.LanguageId))
+                            {
+                                <MudTextField T="string" @key="tr.LanguageId" Label="@Label(DirectoryResources.LegalAddress, tr.LanguageId)"
+                                              @bind-Value="tr.LegalAddress" ReadOnly="ReadOnly" Immediate />
+                            }
+                            <MudStack Row Wrap="Wrap.Wrap">
+                                <MudButton Disabled="ReadOnly" OnClick="@(() => CopyAddressAsync(true, LanguageId.Russian, LanguageId.Ukrain))">@DirectoryResources.CopyRussianToUkrainian</MudButton>
+                                <MudButton Disabled="ReadOnly" OnClick="@(() => CopyAddressAsync(true, LanguageId.Ukrain, LanguageId.Russian))">@DirectoryResources.CopyUkrainianToRussian</MudButton>
+                            </MudStack>
+                        }
+                    </MudStack>
+                </MudTabPanel>
+                <MudTabPanel Text="@DirectoryResources.ClientFlags">
+                    <MudStack Class="pa-2">
+                        <MudCheckBox T="bool" @bind-Value="client.IsVip" Label="@DirectoryResources.Vip" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsBlacklisted" Label="@DirectoryResources.Blacklisted" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsSupplier" Label="@DirectoryResources.Supplier" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsDealer" Label="@DirectoryResources.Dealer" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsCompetitor" Label="@DirectoryResources.Competitor" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.HasCompetitorEquipment" Label="@DirectoryResources.HasCompetitorEquipment" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsIso17025" Label="@DirectoryResources.Iso17025" Disabled="ReadOnly" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsBlocked" Label="@DirectoryResources.Blocked" Disabled="@(ReadOnly || !MayChangeChecked)" />
+                        <MudCheckBox T="bool" @bind-Value="client.IsSanctionsChecked" Label="@DirectoryResources.SanctionsChecked"
+                                     Disabled="@(ReadOnly || Documents.Count == 0)" />
+                        @if (Documents.Undated) { <MudAlert Severity="Severity.Warning">@DirectoryResources.DocumentsUndated</MudAlert> }
+                        @if (Documents.Outdated) { <MudAlert Severity="Severity.Warning">@DirectoryResources.DocumentsOutdated</MudAlert> }
+                        @if (client.Id != Guid.Empty)
+                        {
+                            <MudButton OnClick="OpenDocumentsAsync">@DirectoryResources.Documents</MudButton>
+                            <MudButton OnClick="@(() => DialogService.ShowAsync<DirectoryReferencesDialog>(new DialogParameters<DirectoryReferencesDialog> { { d => d.ClientId, client.Id } }, DirectoryDialogBase.EditorOptions))">@DirectoryResources.RelatedRecords</MudButton>
+                            <MudButton OnClick="@(() => DialogService.ShowAsync<ClientSubscriptionsDialog>(new DialogParameters<ClientSubscriptionsDialog> { { d => d.ClientId, client.Id } }, DirectoryDialogBase.EditorOptions))">@DirectoryResources.Subscriptions</MudButton>
+                            <MudButton OnClick="@(() => DialogService.ShowAsync<CompetitorMatrixDialog>(new DialogParameters<CompetitorMatrixDialog> { { d => d.ClientId, client.Id } }, DirectoryDialogBase.EditorOptions))">@DirectoryResources.CompetitorEquipment</MudButton>
+                            <MudButton Disabled="ReadOnly" OnClick="RequestReviewAsync">@DirectoryResources.RequestReview</MudButton>
+                        }
+                    </MudStack>
+                </MudTabPanel>
+            </MudTabs>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@(Busy || ReadOnly || Input is null)"
+                   OnClick="SaveAsync">@MainResources.Save</MudButton>
+        <MudButton Disabled="Busy" OnClick="CancelAsync">@MainResources.Cancel</MudButton>
+    </DialogActions>
+</MudDialog>

@@ -6,17 +6,18 @@ namespace ALB.DataModel.AddressModels;
 /// Справочник улиц
 /// </summary>
 [AddINotifyPropertyChangedInterface]
-[Table("Streets")]
+[Table(DatabaseTables.Streets)]
 public partial class Street() : AddressObject(AddressObjectType.Street)
 {
-    [Obsolete("Remove this property after migration from old database.")]
-    public int StreetIdOld { get; set; }
+    public int? StreetIdOld { get; set; }
 
     [NotEmpty, JsonIgnore]
     public City City { get; set; } = null!;
+    public Guid CityId { get; set; }
 
     /// <summary>
-    /// ул. пер. пр. шоссе
+    /// Тип улицы. Для старых записей без префикса допустима пустая ссылка.
     /// </summary>
-    public AddressObject? StreetType { get; set; } = new(AddressObjectType.StreetType);
+    public AddressObject? StreetType { get; set; }
+    public Guid? StreetTypeId { get; set; }
 }

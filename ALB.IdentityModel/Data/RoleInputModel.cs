@@ -1,15 +1,15 @@
-﻿using System.ComponentModel.DataAnnotations;
-using ALB.CommonLibrary.Attributes;
+﻿using ALB.Resources;
+using System.ComponentModel.DataAnnotations;
 
-namespace ALB.IdentityModel.Data
+namespace ALB.IdentityModel.Data;
+
+public class RoleInputModel
 {
-    public class RoleInputModel
-    {
-        [Required]
-        public string? Id { get; set; }
+    public string? Id { get; set; }
 
-        [NotEmpty]
-        [MaxStringLengh(100)]
-        public string? RoleName { get; set; } = String.Empty;
-    }
+    [Required(ErrorMessageResourceType = typeof(ErrorMessagesResources),
+        ErrorMessageResourceName = nameof(ErrorMessagesResources.Required))]
+    [StringLength(100)]
+    [Display(Name = nameof(MainResources.RoleName), ResourceType = typeof(MainResources))]
+    public string? RoleName { get; set; }
 }

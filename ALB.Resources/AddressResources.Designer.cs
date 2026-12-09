@@ -19,7 +19,7 @@ namespace ALB.Resources {
     // с помощью такого средства, как ResGen или Visual Studio.
     // Чтобы добавить или удалить член, измените файл .ResX и снова запустите ResGen
     // с параметром /str или перестройте свой проект VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class AddressResources {
@@ -243,9 +243,9 @@ namespace ALB.Resources {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Zip code.
         /// </summary>
-        public static string Zip_code {
+        public static string ZipCode {
             get {
-                return ResourceManager.GetString("Zip code", resourceCulture);
+                return ResourceManager.GetString("ZipCode", resourceCulture);
             }
         }
     }

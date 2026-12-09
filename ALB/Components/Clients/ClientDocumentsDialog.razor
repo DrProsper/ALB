@@ -1,0 +1,56 @@
+<MudDialog>
+    <TitleContent>@DirectoryResources.Documents</TitleContent>
+    <DialogContent>
+        <MudTable T="ClientDocumentRow" Items="Rows" Dense Hover Bordered>
+            <HeaderContent>
+                <MudTh>@DirectoryResources.DocumentDate</MudTh>
+                <MudTh>@DirectoryResources.Name</MudTh>
+                <MudTh>@MainResources.Notes</MudTh>
+                <MudTh />
+            </HeaderContent>
+            <RowTemplate Context="row">
+                <MudTd DataLabel="@DirectoryResources.DocumentDate">@row.Date</MudTd>
+                <MudTd DataLabel="@DirectoryResources.Name">@row.FileName</MudTd>
+                <MudTd DataLabel="@MainResources.Notes">@row.Notes</MudTd>
+                <MudTd>
+                    <MudIconButton Icon="@Icons.Material.Filled.Download" aria-label="@DirectoryResources.DownloadDocument"
+                                   Disabled="@(!row.HasContent || Busy)" OnClick="@(() => DownloadAsync(row))" />
+                    @if (row.HasContent && string.Equals(Path.GetExtension(row.FileName), OleExtension, StringComparison.OrdinalIgnoreCase))
+                    { <MudButton Disabled="Busy" OnClick="@(() => DownloadAsync(row,true))">@OleLabel</MudButton> }
+                    @if (CanEdit)
+                    {
+                        <MudIconButton Icon="@Icons.Material.Filled.Edit" aria-label="@MainResources.Edit"
+                                       Disabled="Busy" OnClick="@(() => StartEdit(row))" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="@MainResources.Delete"
+                                       Disabled="Busy" OnClick="@(() => RemoveAsync(row))" />
+                    }
+                </MudTd>
+            </RowTemplate>
+            <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+            <PagerContent><MudTablePager /></PagerContent>
+        </MudTable>
+        @if (Error is not null)
+        {
+            <MudAlert Severity="Severity.Error" Class="mt-3">@Error</MudAlert>
+        }
+        @if (CanEdit && Editing)
+        {
+            <MudStack Class="mt-4">
+                <MudDatePicker Label="@DirectoryResources.DocumentDate" @bind-Date="Date" Editable Clearable />
+                <MudTextField T="string" Label="@MainResources.Notes" @bind-Value="Notes" Lines="3" Immediate />
+                <InputFile @key="FileVersion" OnChange="ChooseFile" aria-label="@DirectoryResources.Documents" />
+                <MudStack Row>
+                    <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="Busy" OnClick="SaveAsync">@MainResources.Save</MudButton>
+                    <MudButton Disabled="Busy" OnClick="CancelEdit">@MainResources.Cancel</MudButton>
+                </MudStack>
+            </MudStack>
+        }
+    </DialogContent>
+    <DialogActions>
+        @if (CanEdit && !Editing)
+        {
+            <MudButton Color="Color.Primary" Disabled="Busy" OnClick="@(() => StartEdit(null))">@DirectoryResources.AddDocument</MudButton>
+        }
+        <MudButton Disabled="Busy" OnClick="Close">@MainResources.Close</MudButton>
+    </DialogActions>
+</MudDialog>

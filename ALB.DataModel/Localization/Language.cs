@@ -7,7 +7,7 @@ namespace ALB.DataModel.Localization;
 /// Таблица языков, используемых в системе.
 /// Применяется для таблиц - переводов.
 /// </summary>
-[Table("Languages")]
+[Table(DatabaseTables.Languages)]
 public class Language
 {
     /// <summary>

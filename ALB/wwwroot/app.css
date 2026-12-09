@@ -153,6 +153,83 @@ div > .field-compact:first-child > *:first-child > *:first-child > *:first-child
     margin-top: 0px;
 }
 
+/* Только страницы справочников занимают всю область справа от меню. */
+.alb-page:has(> .alb-directory-page) {
+    max-width: none;
+    width: auto;
+}
+
+.alb-uniform-grid .mud-table-root {
+    table-layout: fixed;
+    min-width: 48rem;
+}
+
+/* Размер измеряемой строки должен совпадать с ItemSize виртуального списка. */
+.alb-uniform-grid tbody > .mud-table-row {
+    height: var(--alb-virtual-row-height);
+}
+
+.alb-uniform-grid tbody > .mud-table-row > .mud-table-cell {
+    overflow: hidden;
+    padding-block: 4px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.alb-client-list .alb-uniform-grid .mud-table-root {
+    min-width: 68rem;
+}
+
+.alb-client-list .alb-client-status-column {
+    width: 21rem;
+}
+
+.alb-client-list .alb-client-sanctions-column {
+    width: 12rem;
+}
+
+.alb-client-list .alb-client-statuses {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+.alb-client-list .alb-client-has-parent {
+    background-color: #ffcc66;
+    color: #281a00;
+    border-radius: 0.25rem;
+    padding-inline: 0.35em;
+}
+
+.alb-client-list .alb-client-blacklisted {
+    --alb-client-status-color: #646464;
+    --alb-client-status-text: #fff;
+}
+
+.alb-client-list .alb-client-sanctions-unmarked {
+    --alb-client-status-color: color-mix(in srgb, var(--mud-palette-surface) 78%, #2288dc);
+    --alb-client-status-text: var(--mud-palette-text-primary);
+}
+
+.alb-client-list tbody > .mud-table-row:is(.alb-client-blacklisted, .alb-client-sanctions-unmarked):not(.selected) > td {
+    background-color: var(--alb-client-status-color);
+    color: var(--alb-client-status-text);
+}
+
+/* У выбранной строки сохраняется цвет выделения грида и виден цвет статуса слева. */
+.alb-client-list tbody > .mud-table-row.selected > td:first-child {
+    box-shadow: inset 0.3rem 0 var(--alb-client-status-color, transparent);
+}
+
+/* Последняя неполная страница не меняет положение кнопок под списком участников. */
+.alb-event-participants {
+    --alb-participants-height: clamp(12rem, 36vh, 30rem);
+}
+
+.alb-event-participants > .mud-table-container {
+    min-height: var(--alb-participants-height);
+}
+
 /*
 .data-grid-selected {
     background-color: rgba(100, 0, 0, 0.8);

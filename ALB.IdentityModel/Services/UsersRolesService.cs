@@ -1,27 +1,23 @@
 ﻿using ALB.CommonLibrary;
 using ALB.CommonLibrary.Extensions;
 using ALB.IdentityModel.Data;
+using ALB.Resources;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ALB.IdentityModel.Services;
 
 public class UsersRolesService(
     IDbContextFactory<MyIdentityDbContext> dbContextFactory,
-    UserManager<ApplicationUser> userManager) : IUsersRolesService
+    IServiceScopeFactory scopeFactory) : IUsersRolesService
 {
-    #region Roles
-    public async Task<ListData<IdentityRole>> GetRolesAsync(ListOptions options)
+    public async Task<ListData<IdentityRole>> GetRolesAsync(ListOptions options, CancellationToken cancellationToken = default)
     {
-        var db = await dbContextFactory.CreateDbContextAsync();
-        IQueryable<IdentityRole> data = db.Roles;
-        
-        data = data.WhereLikeAny(options.SearchColumns, options.SearchString); 
-        
-        var items = await data.GetPage(options)
-            .AsNoTracking()
-            .ToListAsync();
-        var total = await data.CountAsync();
+        await using var db = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+        var data = db.Roles.WhereLikeAny(options.SearchColumns, options.SearchString);
+        var items = await data.GetPage(options).AsNoTracking().ToListAsync(cancellationToken);
+        var total = await data.CountAsync(cancellationToken);
         return new ListData<IdentityRole> { Items = items, TotalItems = total };
     }
 
@@ -29,202 +25,220 @@ public class UsersRolesService(
     {
         if (string.IsNullOrWhiteSpace(roleName)) return null;
 
-        var db = await dbContextFactory.CreateDbContextAsync();
-        var res = await db.Roles.Where(x => x.Name == roleName)
-            .AsNoTracking()
-            .FirstOrDefaultAsync();
-
-        if (res is null) return null;
-        var model = new RoleInputModel() { Id = res.Id, RoleName = res.Name };
-        return model;
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var role = await roles.FindByNameAsync(roleName);
+        return role is null ? null : new RoleInputModel { Id = role.Id, RoleName = role.Name };
     }
 
     public async Task<RoleInputModel> GetRoleByIdAsync(string? roleId)
     {
         if (string.IsNullOrWhiteSpace(roleId)) return new RoleInputModel();
 
-        var db = await dbContextFactory.CreateDbContextAsync();
-        var res = await db.Roles.Where(x => x.Id == roleId)
-            .AsNoTracking()
-            .FirstOrDefaultAsync();
-        if (res is null) return new RoleInputModel();
-
-        var model = new RoleInputModel() { Id = res.Id, RoleName = res.Name };
-        return model;
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        return await db.Roles.Where(role => role.Id == roleId)
+            .Select(role => new RoleInputModel { Id = role.Id, RoleName = role.Name })
+            .SingleOrDefaultAsync() ?? new RoleInputModel();
     }
 
-    public async Task<UsersRolesResult> DeleteRoleAsync(string roleId)
+    public async Task<IdentityResult> SaveRoleAsync(string? roleId, string name, string requiredRoleName)
     {
-        if (string.IsNullOrWhiteSpace(roleId)) return UsersRolesResult.Failed(["Invalid role Id."]);
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        if (roleId is null) return await roles.CreateAsync(new IdentityRole(name));
 
-        var db = await dbContextFactory.CreateDbContextAsync();
-        var res = await db.Roles.Where(x => x.Id == roleId).FirstOrDefaultAsync();
-        if (res is null) return UsersRolesResult.Failed([$"Role {roleId} not found."]);
+        var role = await roles.FindByIdAsync(roleId);
+        if (role is null) return Failure(ErrorMessagesResources.RecordNotFound);
+        if (role.Name == name) return IdentityResult.Success;
+        // Имя встроенной роли используется атрибутом авторизации страницы Admin.
+        if (IsRequiredRole(role, requiredRoleName)) return Failure(AdminResources.BuiltInRole);
 
-        var hasUsers = await db.Users.Where(x => x.Roles.Any(r => r.RoleId == roleId)).CountAsync();
-        if (hasUsers > 0) return UsersRolesResult.Failed([$"The role {roleId} has users and cannot be deleted."]);
-
-        db.Roles.Remove(res);
-        await db.SaveChangesAsync();
-
-        return new UsersRolesResult().Success;
+        role.Name = name;
+        return await roles.UpdateAsync(role);
     }
-    #endregion
 
-    #region Users
-    public async Task<ListData<ApplicationUser>> GetUsersAsync(string? roleId, ListOptions options)
+    public async Task<UsersRolesResult> DeleteRoleAsync(string roleId, string requiredRoleName)
     {
-        var db = await dbContextFactory.CreateDbContextAsync();
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var db = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        var role = await roles.FindByIdAsync(roleId);
+        if (role is null) return UsersRolesResult.Failed([ErrorMessagesResources.RecordNotFound]);
+        if (IsRequiredRole(role, requiredRoleName)) return UsersRolesResult.Failed([AdminResources.BuiltInRole]);
+        if (await db.UserRoles.AnyAsync(relation => relation.RoleId == roleId))
+            return UsersRolesResult.Failed([AdminResources.RoleInUse]);
 
+        var result = await roles.DeleteAsync(role);
+        return ToUsersRolesResult(result);
+    }
+
+    public async Task<ListData<ApplicationUser>> GetUsersAsync(string? roleId, ListOptions options,
+        CancellationToken cancellationToken = default)
+    {
+        await using var db = await dbContextFactory.CreateDbContextAsync(cancellationToken);
         var data = roleId is null
-            ? db.Users : db.Users.Where(x => x.Roles.Any(r => r.RoleId == roleId));
-        
-        if (options.HideDeleted) data = data.Where(x => x.IsDeleted == false);
-        
-        data = data.WhereLikeAny(options.SearchColumns, options.SearchString);
-        data = data.Order(options.SortColumn, options.SortDirection);
+            ? db.Users
+            : db.Users.Where(user => user.Roles.Any(role => role.RoleId == roleId));
 
-        var items = await data.GetPage(options)
-            .AsNoTracking()
-            .ToListAsync();
-        var total = await data.CountAsync();
-        var result = new ListData<ApplicationUser> { Items = items, TotalItems = total };
-        return result;
+        if (options.HideDeleted) data = data.Where(user => !user.IsDeleted);
+
+        data = data.WhereLikeAny(options.SearchColumns, options.SearchString);
+        // Порядок нужен даже при сброшенной сортировке, поскольку виртуальный список читает диапазоны строк.
+        data = data.OrderBy(user => user.UserName).ThenBy(user => user.Id);
+        var items = await data.GetPage(options).AsNoTracking().ToListAsync(cancellationToken);
+        var total = await data.CountAsync(cancellationToken);
+        return new ListData<ApplicationUser> { Items = items, TotalItems = total };
     }
-    
+
     public async Task<UserInputModel> GetUserByIdAsync(string? userId)
     {
-        if (string.IsNullOrWhiteSpace(userId)) return new UserInputModel();
-
-        var user = await userManager.FindByIdAsync(userId);
+        var user = string.IsNullOrWhiteSpace(userId) ? null : await FindUserByIdAsync(userId);
         if (user is null) return new UserInputModel();
 
-        var model = new UserInputModel()
+        return new UserInputModel
         {
             Id = user.Id,
             UserName = user.UserName,
             Email = user.Email,
-            Password = string.Empty,
-            ConfirmPassword = string.Empty,
-            PhoneNumber = user.PhoneNumber
+            PhoneNumber = user.PhoneNumber,
+            Roles = (await GetUserRolesAsync(user.Id)).ToList()
         };
-
-        // Populate roles from DB for the user
-        var db = await dbContextFactory.CreateDbContextAsync();
-        var roles = await (from ur in db.UserRoles
-                           where ur.UserId == user.Id
-                           join r in db.Roles on ur.RoleId equals r.Id
-                           select r.Name).AsNoTracking().ToListAsync();
-        model.Roles = roles.Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
-
-        return model;
     }
 
-    /// <summary>
-    /// Отмечает флаг <see cref="ApplicationUser.IsDeleted"/> на противоположное значение.
-    /// Пользователи из базы Identity не удаляются, т.к. это приведет к обрыву связей в основной базе.
-    /// </summary>
-    /// <param name="userId"></param>
-    /// <returns></returns>
-    public async Task<UsersRolesResult> DeleteUserAsync(string userId)
+    /// <summary>Изменяет доступ к аккаунту с сохранением идентификатора и связанных данных.</summary>
+    public async Task<UsersRolesResult> SetUserDisabledAsync(string userId, bool disabled)
     {
-        if (string.IsNullOrWhiteSpace(userId)) return UsersRolesResult.Failed(["Invalid role Id."]);
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var manager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await manager.FindByIdAsync(userId);
+        if (user is null) return UsersRolesResult.Failed([ErrorMessagesResources.RecordNotFound]);
 
-        var db = await dbContextFactory.CreateDbContextAsync();
-        var user = await db.Users.Where(x => x.Id == userId).FirstOrDefaultAsync();
-        if (user is null) return UsersRolesResult.Failed([$"User {userId} not found."]);
-        
-        // Вместо db.Users.Remove(user) изменяем флаг IdDeleted
-        user.IsDeleted = !user.IsDeleted;
+        if (user.IsDeleted == disabled) return new UsersRolesResult().Success;
 
-        await db.SaveChangesAsync();
-
-        return new UsersRolesResult().Success;
+        user.IsDeleted = disabled;
+        // Тот же Identity update сохраняет флаг и инвалидирует прежние сеансы при проверке stamp.
+        var result = await manager.UpdateSecurityStampAsync(user);
+        return ToUsersRolesResult(result);
     }
-    #endregion
 
-    #region UserManagerRoleManagerHelpers
     public async Task<IReadOnlyCollection<string>> GetAllRoleNamesAsync()
     {
-        var db = await dbContextFactory.CreateDbContextAsync();
-        return await db.Roles.AsNoTracking().Select(r => r.Name ?? string.Empty).ToListAsync() as IReadOnlyCollection<string>;
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        return await db.Roles.Where(role => role.Name != null)
+            .OrderBy(role => role.Name)
+            .Select(role => role.Name!)
+            .ToListAsync();
     }
 
     public async Task<IReadOnlyCollection<string>> GetUserRolesAsync(string userId)
     {
-        var db = await dbContextFactory.CreateDbContextAsync();
-        var roles = await (from ur in db.UserRoles
-                           where ur.UserId == userId
-                           join r in db.Roles on ur.RoleId equals r.Id
-                           select r.Name).AsNoTracking().ToListAsync();
-        return roles.Where(x => !string.IsNullOrWhiteSpace(x)).ToList() as IReadOnlyCollection<string>;
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        return await (from relation in db.UserRoles
+                      where relation.UserId == userId
+                      join role in db.Roles on relation.RoleId equals role.Id
+                      where role.Name != null
+                      select role.Name!).ToListAsync();
     }
 
     public async Task<ApplicationUser?> FindUserByIdAsync(string userId)
     {
         if (string.IsNullOrWhiteSpace(userId)) return null;
-        return await userManager.FindByIdAsync(userId);
+
+        await using var db = await dbContextFactory.CreateDbContextAsync();
+        return await db.Users.AsNoTracking().SingleOrDefaultAsync(user => user.Id == userId);
     }
 
     public async Task<IdentityResult> ChangePasswordAsync(string userId, string newPassword)
     {
-        var user = await userManager.FindByIdAsync(userId);
-        if (user is null) return IdentityResult.Failed(new IdentityError { Description = "User not found." });
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var manager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await manager.FindByIdAsync(userId);
+        if (user is null) return Failure(ErrorMessagesResources.RecordNotFound);
 
-        var removeRes = await userManager.RemovePasswordAsync(user);
-        if (!removeRes.Succeeded) return removeRes;
-
-        var addRes = await userManager.AddPasswordAsync(user, newPassword);
-        return addRes;
+        // Reset проверяет новый пароль до записи и сохраняет старый, если валидация не прошла.
+        var token = await manager.GeneratePasswordResetTokenAsync(user);
+        return await manager.ResetPasswordAsync(user, token, newPassword);
     }
 
     public async Task<(IdentityResult Result, ApplicationUser? User)> CreateUserAsync(UserInputModel input)
     {
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var manager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var db = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        // Запись аккаунта и его ролей должна либо сохраниться вместе, либо откатиться целиком.
+        await using var transaction = await db.Database.BeginTransactionAsync();
+
         var user = new ApplicationUser { UserName = input.UserName, Email = input.Email, PhoneNumber = input.PhoneNumber };
-        var res = await userManager.CreateAsync(user, input.Password);
-        if (!res.Succeeded) return (res, null);
+        var result = await manager.CreateAsync(user, input.Password);
+        if (!result.Succeeded) return (result, null);
 
-        if (input.Roles != null && input.Roles.Any())
-        {
-            var res2 = await userManager.AddToRolesAsync(user, input.Roles);
-            if (!res2.Succeeded) return (res2, user);
-        }
+        result = await UpdateRolesAsync(manager, db, user, input.Roles);
+        if (!result.Succeeded) return (result, null);
 
-        return (res, user);
+        await transaction.CommitAsync();
+        return (IdentityResult.Success, user);
     }
 
     public async Task<IdentityResult> UpdateUserAsync(UserInputModel input)
     {
-        if (input.Id is null) return IdentityResult.Failed(new IdentityError { Description = "User Id is null." });
-        var user = await userManager.FindByIdAsync(input.Id);
-        if (user is null) return IdentityResult.Failed(new IdentityError { Description = "User not found." });
+        if (input.Id is null) return Failure(ErrorMessagesResources.RecordNotFound);
 
+        await using var scope = scopeFactory.CreateAsyncScope();
+        var manager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var db = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var user = await manager.FindByIdAsync(input.Id);
+        if (user is null) return Failure(ErrorMessagesResources.RecordNotFound);
+
+        // Подтверждение почты относится к прежнему адресу, если его изменил администратор.
+        if (user.Email != input.Email) user.EmailConfirmed = false;
         user.UserName = input.UserName;
         user.Email = input.Email;
         user.PhoneNumber = input.PhoneNumber;
-
-        var result = await userManager.UpdateAsync(user);
+        var result = await manager.UpdateAsync(user);
         if (!result.Succeeded) return result;
 
-        var allRoles = (await dbContextFactory.CreateDbContextAsync()).Roles.Select(r => r.Name ?? string.Empty).ToList();
+        result = await UpdateRolesAsync(manager, db, user, input.Roles);
+        if (!result.Succeeded) return result;
 
-        foreach (var role in allRoles)
-        {
-            if (input.Roles.Contains(role))
-            {
-                if (await userManager.IsInRoleAsync(user, role)) continue;
-                var res2 = await userManager.AddToRoleAsync(user, role);
-                if (!res2.Succeeded) return res2;
-            }
-            else
-            {
-                if (!await userManager.IsInRoleAsync(user, role)) continue;
-                var res = await userManager.RemoveFromRoleAsync(user, role);
-                if (!res.Succeeded) return res;
-            }
-        }
-
+        await transaction.CommitAsync();
         return IdentityResult.Success;
     }
-    #endregion
+
+    private static async Task<IdentityResult> UpdateRolesAsync(UserManager<ApplicationUser> manager,
+        IdentityDbContext db, ApplicationUser user, IReadOnlyCollection<string> selectedRoles)
+    {
+        var roleComparer = StringComparer.OrdinalIgnoreCase;
+        var currentRoles = await manager.GetRolesAsync(user);
+        var toAdd = selectedRoles.Except(currentRoles, roleComparer).ToArray();
+        var toRemove = currentRoles.Except(selectedRoles, roleComparer).ToArray();
+        if (toAdd.Length == 0 && toRemove.Length == 0) return IdentityResult.Success;
+
+        if (toAdd.Length > 0)
+        {
+            var available = await db.Roles.Select(role => role.Name).ToListAsync();
+            if (toAdd.Except(available, roleComparer).Any()) return Failure(AdminResources.RolesChanged);
+
+            var result = await manager.AddToRolesAsync(user, toAdd);
+            if (!result.Succeeded) return result;
+        }
+
+        if (toRemove.Length > 0)
+        {
+            var result = await manager.RemoveFromRolesAsync(user, toRemove);
+            if (!result.Succeeded) return result;
+        }
+
+        return await manager.UpdateSecurityStampAsync(user);
+    }
+
+    private static bool IsRequiredRole(IdentityRole role, string requiredRoleName) =>
+        string.Equals(role.Name, requiredRoleName, StringComparison.OrdinalIgnoreCase);
+
+    private static IdentityResult Failure(string description) => IdentityResult.Failed(
+        new IdentityError { Description = description });
+
+    private static UsersRolesResult ToUsersRolesResult(IdentityResult result) => result.Succeeded
+        ? new UsersRolesResult().Success
+        : UsersRolesResult.Failed(result.Errors.Select(error => error.Description).ToList());
 }

@@ -1,0 +1,55 @@
+@inherits DirectoryDialogBase
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.Events</TitleContent>
+    <DialogContent>
+        @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+        <MudStack Spacing="2">
+            <MudStack Row Wrap="Wrap.Wrap">
+                <MudSelect T="string" Clearable Label="@DirectoryResources.EventGroup" @bind-Value="GroupFilter">
+                    @foreach (var group in Events.Select(e => e.Group).Distinct().Order())
+                    { <MudSelectItem Value="@group">@group</MudSelectItem> }
+                </MudSelect>
+                <DirectoryLookupSelect Label="@DirectoryResources.Responsible" @bind-Value="OwnerFilter" Options="Staff" />
+            </MudStack>
+            <MudTable T="DirectoryEventRow" Items="VisibleEvents" Dense Hover Bordered>
+                <HeaderContent><MudTh>@DirectoryResources.EventName</MudTh><MudTh>@DirectoryResources.EventGroup</MudTh><MudTh>@DirectoryResources.Participants</MudTh><MudTh>@DirectoryResources.Complete</MudTh></HeaderContent>
+                <RowTemplate Context="item">
+                    <MudTd><MudButton Color="@(Selected?.Id == item.Id ? Color.Primary : Color.Default)" OnClick="@(() => SelectAsync(item))">@item.Name</MudButton></MudTd>
+                    <MudTd>@item.Group</MudTd><MudTd>@item.Participants</MudTd><MudTd>@if (item.IsComplete) { <MudIcon Icon="@Icons.Material.Filled.Check" /> } @item.CompletedOn</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+                <PagerContent><MudTablePager /></PagerContent>
+            </MudTable>
+            @if (CanEdit)
+            {
+                <MudStack Row Wrap="Wrap.Wrap">
+                    <MudButton Disabled="Busy" OnClick="@(() => StartEdit(null))">@MainResources.Add</MudButton>
+                    <MudButton Disabled="@(Busy || Selected is null)" OnClick="@(() => StartEdit(Selected))">@MainResources.Edit</MudButton>
+                    <MudButton Disabled="@(Busy || Selected is null)" OnClick="RemoveAsync">@MainResources.Delete</MudButton>
+                </MudStack>
+            }
+            @if (Editing)
+            {
+                <MudTextField Label="@DirectoryResources.EventName" @bind-Value="Name" Immediate />
+                <MudTextField Label="@DirectoryResources.EventGroup" @bind-Value="Group" Immediate />
+                <DirectoryLookupSelect Label="@DirectoryResources.Responsible" @bind-Value="Owner" Options="Staff" />
+                <MudCheckBox T="bool" Label="@DirectoryResources.Complete" @bind-Value="Complete" />
+                @if (Complete) { <MudDatePicker Label="@DirectoryResources.CompletedOn" @bind-Date="Date" Editable /> }
+                <MudStack Row><MudButton Color="Color.Primary" Disabled="Busy" OnClick="SaveAsync">@MainResources.Save</MudButton>
+                    <MudButton OnClick="@(() => Editing = false)">@MainResources.Cancel</MudButton></MudStack>
+            }
+            @if (Selected is { } current)
+            {
+                <MudText Typo="Typo.h6">@current.Name</MudText>
+                <EventParticipants @key="current.Id" EventId="current.Id" Marks="Marks" MarksChanged="MarksChanged"
+                                   OnMembershipChanged="ReloadEventsAsync" CanEdit="CanEdit" />
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => Dialog.Close(DialogResult.Ok(Selected)))" Disabled="@(Selected is null || Busy)" Color="Color.Primary">@DirectoryResources.ActiveEvent</MudButton>
+        <MudButton OnClick="@(() => Dialog.Close())">@DirectoryResources.ClearActiveEvent</MudButton>
+        <MudButton OnClick="Close">@MainResources.Close</MudButton>
+    </DialogActions>
+</MudDialog>

@@ -1,0 +1,31 @@
+@inherits DirectoryDialogBase
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.MyNotifications</TitleContent>
+    <DialogContent>
+        @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+        <MudTable T="DirectoryNotificationRow" Items="Rows" Dense Hover>
+            <HeaderContent><MudTh>@DirectoryResources.Organization</MudTh><MudTh>@DirectoryResources.SubscriptionType</MudTh><MudTh>@MainResources.Date</MudTh><MudTh /></HeaderContent>
+            <RowTemplate Context="item">
+                <MudTd><MudButton OnClick="@(() => OpenClientAsync(item))">@item.ClientName</MudButton></MudTd>
+                <MudTd>@(item.Kind is { } kind ? SubscriptionNames.Get(kind) : DirectoryResources.ReviewPending)</MudTd>
+                <MudTd>@item.RaisedAt.ToLocalTime()</MudTd>
+                <MudTd>@if (item.Kind.HasValue)
+                    { <MudButton Disabled="Busy" OnClick="@(() => MarkAsync(item))">@DirectoryResources.MarkRead</MudButton> }
+                </MudTd>
+            </RowTemplate>
+            <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
+        </MudTable>
+    </DialogContent>
+    <DialogActions><MudButton OnClick="Close">@MainResources.Close</MudButton></DialogActions>
+</MudDialog>
+
+@code {
+    private IReadOnlyList<DirectoryNotificationRow> Rows = [];
+    protected override async Task LoadAsync() => Rows = await Directory.GetNotificationsAsync(LangService.CurrentLanguageId);
+    private Task OpenClientAsync(DirectoryNotificationRow row) =>
+        row.Kind == DirectorySubscriptionKind.ContactChanged && row.SubjectId is { } contact && contact != row.ClientId
+            ? DialogService.ShowAsync<ContactEditor>(new DialogParameters<ContactEditor> { { d => d.ContactId, contact } }, DirectoryDialogBase.EditorOptions)
+            : DialogService.ShowAsync<OrganizationEditor>(new DialogParameters<OrganizationEditor> { { d => d.ClientId, row.ClientId } }, DirectoryDialogBase.EditorOptions);
+    private Task MarkAsync(DirectoryNotificationRow row) => RunAsync(async () => { await Directory.CloseNotificationAsync(row.Id); await LoadAsync(); });
+}

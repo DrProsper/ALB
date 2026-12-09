@@ -1,0 +1,41 @@
+@inherits DirectoryDialogBase
+
+<MudDialog>
+    <TitleContent>@DirectoryResources.ReviewQueue</TitleContent>
+    <DialogContent>
+        @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+        <MudTable T="ClientReviewRow" Items="Rows" Dense Hover>
+            <HeaderContent><MudTh>@DirectoryResources.Organization</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@DirectoryResources.Recipient</MudTh><MudTh /></HeaderContent>
+            <RowTemplate Context="row"><MudTd>@row.ClientName</MudTd><MudTd>@row.RequestedAt.ToLocalTime()</MudTd><MudTd>@row.Recipients</MudTd>
+                <MudTd><MudButton OnClick="@(() => ShowDocumentsAsync(row))">@DirectoryResources.Documents</MudButton>
+                    <MudButton Color="Color.Primary" OnClick="@(() => Select(row))">@DirectoryResources.CompleteReview</MudButton></MudTd></RowTemplate>
+            <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
+        </MudTable>
+        @if (Selected is { } current)
+        {
+            <MudText Typo="Typo.h6">@current.ClientName</MudText>
+            <MudTextField Label="@DirectoryResources.ReviewResult" @bind-Value="Result" Immediate />
+            <MudCheckBox Label="@DirectoryResources.SanctionsChecked" @bind-Value="Checked" />
+            <MudButton OnClick="SaveAsync" Disabled="@(Busy || string.IsNullOrWhiteSpace(Result))">@DirectoryResources.CompleteReview</MudButton>
+        }
+    </DialogContent>
+    <DialogActions><MudButton OnClick="Close">@MainResources.Close</MudButton></DialogActions>
+</MudDialog>
+
+@code {
+    private IReadOnlyList<ClientReviewRow> Rows = [];
+    private ClientReviewRow? Selected;
+    private string Result = string.Empty;
+    private bool Checked;
+    protected override async Task LoadAsync() => Rows = await Directory.GetReviewsAsync(LangService.CurrentLanguageId);
+    private void Select(ClientReviewRow row) { Selected = row; Result = string.Empty; Checked = false; }
+    private Task ShowDocumentsAsync(ClientReviewRow row) => DialogService.ShowAsync<ClientDocumentsDialog>(
+        new DialogParameters<ClientDocumentsDialog> { { d => d.ClientId, row.ClientId } }, DirectoryDialogBase.EditorOptions);
+    private Task SaveAsync() => RunAsync(async () =>
+    {
+        if (Selected is null) return;
+        await Directory.CompleteReviewAsync(Selected.Id, Result, Checked);
+        Selected = null;
+        await LoadAsync();
+    });
+}
