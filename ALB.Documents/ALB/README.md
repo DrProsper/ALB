@@ -1,5 +1,7 @@
 # ALB
 
+Виртуальные списки стран, регионов, улиц, клиентов, контактов, пользователей и ролей возвращают `ListData<T>`. `BaseDataGridVirtual` адаптирует данные к MudDataGrid в одном месте. Клиенты и контакты используют общий буфер AppModel с прежним жизненным циклом. [Контракт, причины и проверка](../ALB.AppModel/Virtual_Grids.md)
+
 - [Admin и привязка учётных записей](Admin.md)
 - [Улицы, клиенты и контакты](Address_Clients_and_Contacts.md). Маршруты, права, поддерживаемые операции ALBASE, протокол проверки и зависимости смежных модулей.
 
@@ -19,4 +21,4 @@ Docker публикует PostgreSQL на `127.0.0.1:5432`. ALB использу
 
 Индекс `E-ALB` покрывает рабочие файлы C#, Razor и Markdown в корне `E:\ALB` с учётом исключений Git. В чатах проекта объявления C# ищутся через `search_graph`, разметка Razor и текст Markdown — через `search_code`. Текстовый поиск по `.razor` доступен и в файлах с неполным синтаксическим разбором. Для ограничения поиска по формату используйте маску имени, например `*.razor` в `file_pattern`. [Правила проекта](../../AGENTS.md)
 
-Проверочные запросы находят `SearchClientsAsync` через `search_graph`, а `AcceptsInteractiveRouting` в `App.razor` и этот раздел через `search_code`. Для выгрузок VBA чаты ALB используют `ALBASE-VBA-text`. [Сервис клиентов](../../ALB.AppModel/Services/ClientDirectoryService.cs) · [Корневой компонент](../../ALB/Components/App.razor) · [Индекс VBA](../ALBASE_Inventory/README.md)
+Проверочные запросы находят `SearchClientsAsync` через `search_graph`, а `AcceptsInteractiveRouting` в `App.razor` и этот раздел через `search_code`. Для выгрузок VBA чаты ALB используют `ALBASE-VBA-text`. [Сервис клиентов](../../ALB.AppModel/Services/Clients/ClientDirectoryService.cs) · [Корневой компонент](../../ALB/Components/App.razor) · [Индекс VBA](../ALBASE_Inventory/README.md)

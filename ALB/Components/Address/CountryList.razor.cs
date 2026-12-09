@@ -75,19 +75,13 @@ public partial class CountryList
         await CountryLisTable.ReloadServerData();
     }
 
-    private async Task<GridData<CountryListModel>> ReadData(GridStateVirtualize<CountryListModel> state,
-        CancellationToken token,
-        ListOptions listOptions)
+    private Task<ListData<CountryListModel>> ReadData(ListOptions listOptions, CancellationToken token)
     {
-        if (token.IsCancellationRequested) return new GridData<CountryListModel>();
-        
+        token.ThrowIfCancellationRequested();
         listOptions = listOptions.SetSearch([nameof(CountryListModel.Name)], searchString)
-            .SetSort(nameof(CountryListModel.Name))
             .WithDeleted(ShowDeleted);
 
-        var result = await AddressAppService.GetCountryListAsync(listOptions);
-
-        return new GridData<CountryListModel> { Items = result.Items, TotalItems = result.TotalItems };
+        return AddressAppService.GetCountryListAsync(listOptions, token);
     }
 
     private void ChangeSelectedCountry(CountryListModel arg)

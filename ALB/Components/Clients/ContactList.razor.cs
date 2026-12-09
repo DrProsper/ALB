@@ -1,4 +1,5 @@
 using ALB.AppModel.Models.ClientModels;
+using ALB.AppModel.Services.Common;
 using ALB.CommonLibrary;
 using ALB.DataModel.ClientModels;
 using ALB.IdentityModel.Services;
@@ -78,8 +79,8 @@ public partial class ContactList : IDisposable
         StateHasChanged();
     }
 
-    private Task<GridData<ContactRow>> ReadContactsAsync(GridStateVirtualize<ContactRow> _, CancellationToken token, ListOptions options) =>
-        Ready && ContactRows is { } rows ? rows.ReadAsync(options, token) : Task.FromResult(new GridData<ContactRow> { Items = [] });
+    private Task<ListData<ContactRow>> ReadContactsAsync(ListOptions options, CancellationToken token) =>
+        Ready && ContactRows is { } rows ? rows.ReadAsync(options, token) : Task.FromResult(new ListData<ContactRow>());
 
     protected override void ApplySearch()
     {

@@ -86,14 +86,12 @@ public partial class UsersList
         }
     }
 
-    private async Task<GridData<ApplicationUser>> ReadData(GridStateVirtualize<ApplicationUser> state,
-        CancellationToken token, ListOptions listOptions)
+    private Task<ListData<ApplicationUser>> ReadData(ListOptions listOptions, CancellationToken token)
     {
         listOptions.SetSearch([nameof(ApplicationUser.UserName), nameof(ApplicationUser.Email)], searchString)
             .WithDeleted(Settings?.ShowDeletedRecords == true);
 
-        var result = await UsersRoles.GetUsersAsync(RoleId, listOptions, token);
-        return new GridData<ApplicationUser> { Items = result.Items, TotalItems = result.TotalItems };
+        return UsersRoles.GetUsersAsync(RoleId, listOptions, token);
     }
 
     private async Task OnSearch(string text)

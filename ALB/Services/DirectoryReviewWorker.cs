@@ -1,4 +1,4 @@
-using ALB.AppModel.Services;
+using ALB.AppModel.Services.Clients;
 
 namespace ALB.Services;
 

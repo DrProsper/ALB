@@ -44,11 +44,8 @@ public partial class StreetList
         return Grid.ReloadServerData();
     }
 
-    private async Task<GridData<StreetListRow>> ReadAsync(GridStateVirtualize<StreetListRow> state, CancellationToken token, ListOptions options)
-    {
-        var result = await AddressAppService.GetStreetsAsync(CityId, search, showDeleted == true, options, token);
-        return new GridData<StreetListRow> { Items = result.Items, TotalItems = result.TotalItems };
-    }
+    private Task<ListData<StreetListRow>> ReadAsync(ListOptions options, CancellationToken token) =>
+        AddressAppService.GetStreetsAsync(CityId, search, showDeleted == true, options, token);
 
     private Task AddAsync() => OpenEditorAsync(null);
     private Task EditAsync() => Selected is { } row ? OpenEditorAsync(row.Id) : Task.CompletedTask;

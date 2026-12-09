@@ -16,7 +16,8 @@ public class UsersRolesService(
     {
         await using var db = await dbContextFactory.CreateDbContextAsync(cancellationToken);
         var data = db.Roles.WhereLikeAny(options.SearchColumns, options.SearchString);
-        var items = await data.GetPage(options).AsNoTracking().ToListAsync(cancellationToken);
+        var items = await data.OrderBy(role => role.Name).GetPage(options, role => role.Id)
+            .AsNoTracking().ToListAsync(cancellationToken);
         var total = await data.CountAsync(cancellationToken);
         return new ListData<IdentityRole> { Items = items, TotalItems = total };
     }

@@ -167,20 +167,23 @@ public static class QueryableExtensions
     /// <param name="options"></param>
     /// <returns></returns>
     public static IQueryable<T> GetPage<T>(this IQueryable<T> source, ListOptions options)
+        => GetPageRows(source.Order(options.SortColumn, options.SortDirection), options.Pager);
+
+    /// <summary>Применяет сортировку списка и использует уникальный ключ при равенстве значений.</summary>
+    public static IQueryable<T> GetPage<T, TKey>(this IOrderedQueryable<T> source, ListOptions options,
+        Expression<Func<T, TKey>> uniqueKey)
     {
-        var pager = options.Pager;
-        var queriable = options.SortColumn != null
-            ? source.Order(options.SortColumn, options.SortDirection)
-            : source;
-        if (options.Pager.IsVirtual)
-        {
-            queriable = queriable.Skip(options.Pager.StartIndex).Take(options.Pager.RowsCount);
-        }
-        else
-        {
-            queriable = queriable.Skip(options.Pager.Page * options.Pager.PageSize)
-                .Take(options.Pager.PageSize);
-        }
-        return queriable;
+        // Order либо оставляет исходный порядок, либо создаёт новый через OrderBy.
+        var sorted = (IOrderedQueryable<T>)source.Order(options.SortColumn, options.SortDirection);
+        return GetPageRows(sorted.ThenBy(uniqueKey), options.Pager);
     }
+
+    /// <summary>Выбирает диапазон с порядком, уже заданным вызывающим запросом.</summary>
+    public static IQueryable<T> GetPage<T>(this IOrderedQueryable<T> source, PagerOptions pager) =>
+        GetPageRows(source, pager);
+
+    private static IQueryable<T> GetPageRows<T>(IQueryable<T> source, PagerOptions pager) =>
+        pager.IsVirtual
+            ? source.Skip(pager.StartIndex).Take(pager.RowsCount)
+            : source.Skip(pager.Page * pager.PageSize).Take(pager.PageSize);
 }

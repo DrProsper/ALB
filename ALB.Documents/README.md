@@ -13,7 +13,8 @@
 Документация реализации размещается в `ALB.Documents/<имя проекта>/`. При изменениях обновляем описание модели или сценария, причины решений, порядок проверки и открытые вопросы. Причины, важные непосредственно при чтении реализации, поясняем рядом с кодом. Согласованные бизнес-правила продолжаем вести в общем реестре решений.
 
 - [ALB](ALB/README.md) · [Улицы, клиенты и контакты](ALB/Address_Clients_and_Contacts.md) · [Журнал замечаний](ALB/Directory_Review_Notes.md) · [Прокрутка контактов](ALB/Directory_Review_Notes.md#11-задержка-при-прокрутке-списка-контактов) · [Первое открытие контактов](ALB/Directory_Review_Notes.md#12-задержка-при-первом-открытии-контактов) · [Локальный PostgreSQL](ALB/README.md#подключение-к-локальному-postgresql) · [Навигация через codebase-memory](ALB/README.md#навигация-через-codebase-memory)
-- [ALB.AppModel](ALB.AppModel/README.md)
+- [ALB.AppModel](ALB.AppModel/README.md) · [Каталог сервисов](ALB.AppModel/Services.md) · [Клиенты и контакты](ALB.AppModel/Client_Directory_Service.md) · [Виртуализация списков](ALB.AppModel/Virtual_Grids.md)
+- [ALB.CommonLibrary](ALB.CommonLibrary/README.md)
 - [ALB.DataModel](ALB.DataModel/README.md) · [Перенос связанных данных и контрольные суммы](ALB.DataModel/Client_Workspace.md)
 - [ALB.IdentityModel](ALB.IdentityModel/README.md)
 - [ALB.Resources](ALB.Resources/README.md)

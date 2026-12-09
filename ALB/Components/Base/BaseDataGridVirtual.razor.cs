@@ -10,7 +10,7 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
     private const float DefaultRowHeight = 50;
     private const int UniformRowHeight = 44;
     private const int DefaultOverscanCount = 3;
-    [Parameter] public Func<GridStateVirtualize<TItem>, CancellationToken, ListOptions, Task<GridData<TItem>>>? ReadData { get; set; }
+    [Parameter] public Func<ListOptions, CancellationToken, Task<ListData<TItem>>>? ReadData { get; set; }
     [Parameter] public TItem? SelectedRow { get; set; }
     [Parameter] public Func<TItem, int, string>? RowClassFunc { get; set; }
     [Parameter] public EventCallback<TItem> SelectedRowChanged { get; set; }
@@ -100,10 +100,10 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
         // Пока предыдущая порция отменяется, новый запрос может уже получить другой диапазон.
         var options = state.ToListOptions(new ListOptions(true));
 
-        GridData<TItem> result;
+        ListData<TItem> result;
         try
         {
-            result = await ReadData(state, token, options);
+            result = await ReadData(options, token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -116,7 +116,7 @@ public partial class BaseDataGridVirtual<TItem> where TItem : class, new()
             TotalItems = result.TotalItems;
             StateHasChanged();
         }
-        return result;
+        return new GridData<TItem> { Items = result.Items, TotalItems = result.TotalItems };
     }
 
     private async Task ContextMenuClick(DataGridRowClickEventArgs<TItem> arg)

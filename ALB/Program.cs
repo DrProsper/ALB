@@ -1,5 +1,5 @@
-﻿using ALB.AppModel;
-using ALB.AppModel.Services;
+using ALB.AppModel;
+using ALB.AppModel.Services.Localization;
 using ALB.Components;
 using ALB.Components.Account;
 using ALB.DataModel.Localization;

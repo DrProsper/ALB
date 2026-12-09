@@ -9,6 +9,13 @@ public partial class AddressCatalog
     private ListItem<Guid>? SelectedRegion { get; set; }
     private ListItem<Guid>? SelectedCity { get; set; }
 
+    protected override async Task OnInitializedAsync()
+    {
+        var country = await AddressAppService.GetDefaultCountryAsync();
+        if (SelectedCountry is null)
+            SelectedCountryChanged(country);
+    }
+
     private void SelectedCountryChanged(CountryListModel? country)
     {
         if (SelectedCountry?.Id != country?.Id)

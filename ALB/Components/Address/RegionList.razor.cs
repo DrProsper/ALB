@@ -80,15 +80,10 @@ public partial class RegionList
         await SelectedRowChanged.InvokeAsync(arg);
     }
 
-    private async Task<GridData<ListItem<Guid>>> ReadData(GridStateVirtualize<ListItem<Guid>> state, 
-        CancellationToken token, ListOptions listOptions)
+    private Task<ListData<ListItem<Guid>>> ReadData(ListOptions listOptions, CancellationToken token)
     {
-        if (token.IsCancellationRequested) return new GridData<ListItem<Guid>>();
-        //listOptions = listOptions.SetSearch(["UserName", "Email"], searchString).WithDeleted(ShowDeleted);
-
-        var result = await AddressAppService.GetRegionsListAsync(CountryId, listOptions);
-
-        return new GridData<ListItem<Guid>> { Items = result.Items, TotalItems = result.TotalItems };
+        token.ThrowIfCancellationRequested();
+        return AddressAppService.GetRegionsListAsync(CountryId, listOptions);
 
     }
 }

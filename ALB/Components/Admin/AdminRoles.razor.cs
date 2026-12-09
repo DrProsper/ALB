@@ -67,12 +67,10 @@ public partial class AdminRoles
         }
     }
 
-    private async Task<GridData<IdentityRole>> ServerData(GridStateVirtualize<IdentityRole> state,
-        CancellationToken token, ListOptions listOptions)
+    private Task<ListData<IdentityRole>> ServerData(ListOptions listOptions, CancellationToken token)
     {
         listOptions.SetSearch(nameof(IdentityRole.Name), searchString).SetSort(nameof(IdentityRole.Name));
-        var result = await UsersRoles.GetRolesAsync(listOptions, token);
-        return new GridData<IdentityRole> { Items = result.Items, TotalItems = result.TotalItems };
+        return UsersRoles.GetRolesAsync(listOptions, token);
     }
 
     private async Task OnSearch(string text)
