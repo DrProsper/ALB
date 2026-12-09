@@ -345,10 +345,10 @@ public sealed partial class ClientDirectoryService
         }
     }
 
-    private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    internal static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     private static bool Changed(string? first, string? second) => !string.Equals(Clean(first), Clean(second), StringComparison.Ordinal);
-    private static Task<int> LockDirectoryAsync(AlbDbContext db) =>
-        db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({DirectoryWriteLock}))");
+    private static Task<int> LockDirectoryAsync(AlbDbContext db, CancellationToken cancellationToken = default) =>
+        db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({DirectoryWriteLock}))", cancellationToken);
 
     private static void Touch(BaseDbObject obj, Guid actor)
     {
@@ -356,7 +356,7 @@ public sealed partial class ClientDirectoryService
         obj.ModifyTime = DateTime.UtcNow;
     }
 
-    private static void AddAudit(AlbDbContext db, Guid actor, Guid id, TableId table, DirectoryAuditAction action, string? details = null) =>
+    internal static void AddAudit(AlbDbContext db, Guid actor, Guid id, TableId table, DirectoryAuditAction action, string? details = null) =>
         db.DirectoryAuditEntries.Add(new DirectoryAuditEntry
         {
             ActorId = actor, EntityId = id, Table = table, Action = action, At = DateTime.UtcNow, Details = details

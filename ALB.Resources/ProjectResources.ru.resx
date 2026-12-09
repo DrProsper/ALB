@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SearchHint" xml:space="preserve"><value>Номер проекта, название черновика или описание</value></data>
+  <data name="LegacyProject" xml:space="preserve"><value>Проект из ALBASE</value></data>
+  <data name="LegacyReadOnly" xml:space="preserve"><value>В карточке показаны перенесённые данные. Редактирование в ALB недоступно.</value></data>
+  <data name="Owner" xml:space="preserve"><value>Владелец</value></data>
+  <data name="InvalidParticipants" xml:space="preserve"><value>Выберите действующую организацию и, при необходимости, её действующий контакт.</value></data>
+  <data name="LoadFailed" xml:space="preserve"><value>Не удалось загрузить данные проектов.</value></data>
+  <data name="BackToProjects" xml:space="preserve"><value>К списку проектов</value></data>
+  <data name="SelectParticipants" xml:space="preserve"><value>Выбрать организацию и контакт</value></data>
+  <data name="CreateOnly" xml:space="preserve"><value>Вы можете создать черновик, но у вас нет права на просмотр проектов.</value></data>
+</root>

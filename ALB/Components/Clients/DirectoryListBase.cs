@@ -1,5 +1,6 @@
 using ALB.AppModel.Models.ClientModels;
 using ALB.AppModel.Services.Clients;
+using ALB.Components.Projects;
 using ALB.DataModel.Localization;
 using ALB.DataModel.Users;
 using ALB.IdentityModel.Services;
@@ -27,6 +28,7 @@ public abstract class DirectoryListBase : ComponentBase
     [Inject] private ClientDirectoryService Access { get; set; } = null!;
     [Inject] private IDialogEditorService Dialogs { get; set; } = null!;
     [Inject] private IMessageService Messages { get; set; } = null!;
+    [Inject] private NavigationManager Navigation { get; set; } = null!;
     [Inject] private ILogger<DirectoryListBase> Logger { get; set; } = null!;
 
     protected bool PickMode => OnSelected.HasDelegate;
@@ -71,11 +73,8 @@ public abstract class DirectoryListBase : ComponentBase
     protected Task<bool> ConfirmStateAsync(string name, bool isDeleted) => Messages.Confirm(string.Format(
         isDeleted ? DirectoryResources.ConfirmRestore : MessagesResources.Confirm_to_delete__0_, HtmlEncoder.Default.Encode(name)));
 
-    protected Task StartProjectAsync(Guid clientId, Guid? contactId, string label) =>
-        Dialogs.ShowAsync<StartProjectDialog>(new DialogParameters<StartProjectDialog>
-        {
-            { dialog => dialog.Selection, new ClientContactSelection(clientId, contactId) }, { dialog => dialog.Organization, label }
-        }, DirectoryDialogBase.EditorOptions);
+    protected void StartProject(Guid clientId, Guid? contactId) =>
+        Navigation.NavigateTo(ProjectRoutes.NewForClient(clientId, contactId));
 
     protected Task OpenNotificationsAsync() =>
         Dialogs.ShowAsync<DirectoryNotificationsDialog>(new DialogParameters(), DirectoryDialogBase.EditorOptions);

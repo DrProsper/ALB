@@ -1,0 +1,43 @@
+@inherits ProjectCardBase
+
+<MudStack Class="alb-directory-page" Spacing="3">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@ProjectResources.LegacyProject</MudText>
+    @if (Busy)
+    {
+        <MudProgressLinear Indeterminate />
+    }
+    @if (Error is not null)
+    {
+        <MudAlert Severity="Severity.Error">@Error</MudAlert>
+    }
+    @if (Card is { } card)
+    {
+        <MudAlert Severity="Severity.Info">@ProjectResources.LegacyReadOnly</MudAlert>
+        <MudPaper Class="pa-4">
+            <MudStack Spacing="3">
+                <MudGrid>
+                    <MudItem xs="12" sm="6"><MudTextField T="string" Label="@MainResources.Project_no" Value="@card.Number" ReadOnly /></MudItem>
+                    <MudItem xs="12" sm="6"><MudTextField T="string" Label="@MainResources.Date" Value="@card.Date?.ToShortDateString()" ReadOnly /></MudItem>
+                </MudGrid>
+                <ProjectParticipantFields Organization="@card.Participants.Organization" Contact="@card.Participants.Contact" />
+                <MudTextField T="string" Label="@ProjectResources.Owner" Value="@card.Owner" ReadOnly />
+                <MudTextField T="string" Label="@MainResources.Description" Value="@card.Description" ReadOnly Lines="@DescriptionLines" />
+            </MudStack>
+        </MudPaper>
+    }
+    <MudStack Row>
+        <MudButton Href="@ProjectRoutes.List" StartIcon="@Icons.Material.Filled.ArrowBack">@ProjectResources.BackToProjects</MudButton>
+    </MudStack>
+</MudStack>
+
+@code {
+    private const int DescriptionLines = 4;
+    [Parameter] public int LegacyId { get; set; }
+    private LegacyProjectCard? Card;
+
+    protected override Task OnInitializedAsync() => RunAsync(async token =>
+    {
+        Card = await Projects.GetLegacyAsync(LegacyId, LangService.CurrentLanguageId, token)
+            ?? throw new ProjectOperationException(ErrorMessagesResources.RecordNotFound);
+    });
+}

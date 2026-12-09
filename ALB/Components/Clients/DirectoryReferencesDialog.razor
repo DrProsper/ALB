@@ -1,4 +1,6 @@
 @inherits DirectoryDialogBase
+@using ALB.AppModel.Services.Projects
+@using ALB.Components.Projects
 
 <MudDialog>
     <TitleContent>@DirectoryResources.RelatedRecords</TitleContent>
@@ -9,7 +11,13 @@
         </MudSelect>
         <MudTable T="DirectoryBusinessReference" Items="Rows" Dense Hover>
             <HeaderContent><MudTh>@DirectoryResources.RecordNumber</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@MainResources.Notes</MudTh></HeaderContent>
-            <RowTemplate Context="row"><MudTd>@row.Number</MudTd><MudTd>@row.Date</MudTd><MudTd>
+            <RowTemplate Context="row"><MudTd>
+                @if (row.Kind == DirectoryReferenceKind.Project)
+                {
+                    <MudLink Href="@ProjectRoutes.Imported(row.LegacyId)">@(string.IsNullOrWhiteSpace(row.Number) ? MainResources.Open : row.Number)</MudLink>
+                }
+                else { @row.Number }
+            </MudTd><MudTd>@row.Date</MudTd><MudTd>
                 @if (row.IsWarning) { <MudIcon Color="Color.Warning" Icon="@Icons.Material.Filled.Warning" Title="@DirectoryResources.ServiceWarning" /> }
                 @row.Description</MudTd></RowTemplate>
             <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
@@ -19,7 +27,7 @@
             <MudText Typo="Typo.h6">@DirectoryResources.ProjectDraft</MudText>
             <MudTable T="ProjectDraft" Items="Drafts" Dense>
                 <HeaderContent><MudTh>@DirectoryResources.Name</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@MainResources.Notes</MudTh></HeaderContent>
-                <RowTemplate Context="row"><MudTd>@row.Title</MudTd><MudTd>@row.CreateTime.ToLocalTime()</MudTd><MudTd>@row.Notes</MudTd></RowTemplate>
+                <RowTemplate Context="row"><MudTd><MudLink Href="@ProjectRoutes.Draft(row.Id)">@row.Title</MudLink></MudTd><MudTd>@row.CreateTime.ToLocalTime()</MudTd><MudTd>@row.Notes</MudTd></RowTemplate>
             </MudTable>
         }
     </DialogContent>
@@ -36,7 +44,7 @@
 
     protected override async Task LoadAsync()
     {
-        var history = DirectoryRights.Allows(await Directory.GetPrincipalAsync(), DirectoryRights.ProjectHistory);
+        var history = ProjectAccess.CanViewHistory(await Directory.GetPrincipalAsync());
         Kinds = Enum.GetValues<DirectoryReferenceKind>().Where(k =>
             k != DirectoryReferenceKind.LastDdpOffer && (k != DirectoryReferenceKind.Project || history) && (k != DirectoryReferenceKind.Contract || ContactId is null)).ToArray();
         await ReloadAsync();

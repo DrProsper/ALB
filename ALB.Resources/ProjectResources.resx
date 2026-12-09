@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SearchHint" xml:space="preserve"><value>Project number, draft name, or description</value></data>
+  <data name="LegacyProject" xml:space="preserve"><value>Project from ALBASE</value></data>
+  <data name="LegacyReadOnly" xml:space="preserve"><value>This card shows the imported summary. It cannot be edited in ALB.</value></data>
+  <data name="Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="InvalidParticipants" xml:space="preserve"><value>Select an active organization and, if needed, an active contact from that organization.</value></data>
+  <data name="LoadFailed" xml:space="preserve"><value>Could not load project data.</value></data>
+  <data name="BackToProjects" xml:space="preserve"><value>Back to projects</value></data>
+  <data name="SelectParticipants" xml:space="preserve"><value>Select organization and contact</value></data>
+  <data name="CreateOnly" xml:space="preserve"><value>You can create a draft, but you do not have permission to browse projects.</value></data>
+</root>

@@ -1,0 +1,60 @@
+@inherits ProjectCardBase
+
+<MudStack Class="alb-directory-page" Spacing="3">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@(IsNew ? DirectoryResources.CreateProject : DirectoryResources.ProjectDraft)</MudText>
+
+    @if (Error is not null)
+    {
+        <MudAlert Severity="Severity.Error">@Error</MudAlert>
+    }
+    @if (Busy)
+    {
+        <MudProgressLinear Indeterminate />
+    }
+
+    @if (Draft is not null || IsNew && Permissions?.CanCreate == true)
+    {
+        <MudPaper Class="pa-4">
+            <MudStack Spacing="3">
+                <ProjectParticipantFields Organization="@Participants?.Organization" Contact="@Participants?.Contact" />
+                @if (IsNew)
+                {
+                    <MudStack Row>
+                        <MudButton OnClick="PickParticipantsAsync" Disabled="@Busy" Variant="Variant.Outlined"
+                                   StartIcon="@Icons.Material.Filled.Contacts">@ProjectResources.SelectParticipants</MudButton>
+                    </MudStack>
+                }
+                <MudTextField T="string" Label="@DirectoryResources.Name" @bind-Value="Title" Immediate
+                              Required="@Editing" ReadOnly="@(!Editing)" Disabled="@Busy" />
+                <MudTextField T="string" Label="@MainResources.Notes" @bind-Value="Notes" Immediate
+                              Lines="@NotesLines" ReadOnly="@(!Editing)" Disabled="@Busy" />
+                @if (Draft is { } draft)
+                {
+                    <MudGrid>
+                        <MudItem xs="12" sm="6"><MudTextField T="string" Label="@ProjectResources.Owner" Value="@draft.Owner" ReadOnly /></MudItem>
+                        <MudItem xs="12" sm="6"><MudTextField T="string" Label="@MainResources.Created" Value="@draft.CreatedAt.ToShortDateString()" ReadOnly /></MudItem>
+                    </MudGrid>
+                }
+                <MudStack Row Wrap="Wrap.Wrap">
+                    @if (Editing)
+                    {
+                        <ButtonSave Clicked="SaveAsync" Disabled="@(!CanSave)" />
+                        <ButtonCancel Clicked="CancelAsync" Disabled="@Busy" />
+                    }
+                    else if (Draft?.CanEdit == true)
+                    {
+                        <MudButton OnClick="BeginEdit" Disabled="@Busy" Color="Color.Primary" Variant="Variant.Filled"
+                                   StartIcon="@Icons.Material.Filled.Edit">@MainResources.Edit</MudButton>
+                    }
+                </MudStack>
+            </MudStack>
+        </MudPaper>
+    }
+
+    @if (!IsNew || Permissions?.CanCreate != true)
+    {
+        <MudStack Row>
+            <MudButton Href="@ProjectRoutes.List" StartIcon="@Icons.Material.Filled.ArrowBack">@ProjectResources.BackToProjects</MudButton>
+        </MudStack>
+    }
+</MudStack>

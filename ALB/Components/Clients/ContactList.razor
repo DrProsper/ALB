@@ -58,7 +58,7 @@
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SearchAsync">@DirectoryResources.Search</MudButton>
         <MudButton OnClick="@(() => OpenContactAsync(Person!.Id))" Disabled="@(Person is null || Busy)">@DirectoryResources.OpenContact</MudButton>
         @if (!PickMode && CanCreateProject)
-        { <MudButton Disabled="@(Person is not { IsDeleted: false })" OnClick="@(() => StartProjectAsync(Person!.ClientId,Person.Id,Person.ClientName))">@DirectoryResources.CreateProject</MudButton> }
+        { <MudButton Disabled="@(Person is not { IsDeleted: false })" OnClick="@(() => StartProject(Person!.ClientId, Person.Id))">@DirectoryResources.CreateProject</MudButton> }
         @if (PickMode)
         {
             <MudButton OnClick="ChooseContactAsync" Disabled="@(Person is null || Person.IsDeleted || Busy)">@MainResources.Select</MudButton>

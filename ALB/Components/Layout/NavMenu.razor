@@ -1,10 +1,13 @@
 ﻿@using ALB.Components.Admin
 
+@using ALB.AppModel.Services.Projects
 @using ALB.Components.Clients
+@using ALB.Components.Projects
+@using ALB.IdentityModel.Services
 
 <MudNavMenu>
     <MudNavLink Href="/" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
-    <AuthorizeView>
+    <AuthorizeView Context="auth">
         <Authorized>
             <MudNavGroup Title="@MainResources.Address" @bind-Expanded="@expanded"
                          ExpandIcon="@Icons.Material.Filled.ExpandMore">
@@ -19,6 +22,13 @@
             <MudNavLink Href="@ContactsFind.PageRoute" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Contacts">
                 @DirectoryResources.Contacts
             </MudNavLink>
+            @if (ProjectAccess.CanView(auth.User) ||
+                 DirectoryRights.Allows(auth.User, DirectoryRights.CreateProject))
+            {
+                <MudNavLink Href="@ProjectRoutes.List" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FolderOpen">
+                    @MainResources.Projects
+                </MudNavLink>
+            }
             <MudNavGroup Title="Account" Expanded="@(_section == "Account")" ExpandIcon="@Icons.Material.Filled.ExpandMore">
                 <MudNavLink Href="Account/Manage" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.List">
                     Manage

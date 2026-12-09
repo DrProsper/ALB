@@ -2,6 +2,7 @@
 
 - [Каталог сервисов и методов](Services.md)
 - [Методы справочника клиентов и контактов](Client_Directory_Service.md)
+- [Сервис Projects](Services.md#projects)
 - [Серверная виртуализация и общий буфер](Virtual_Grids.md)
 
 ## Улицы, организации и контакты

@@ -10,6 +10,7 @@
 | `Common` | `DirectoryScrollBuffer<TItem>`, `DirectorySearch`, `IUtilsService`, `UtilsService`. [Буфер](Virtual_Grids.md) |
 | `Diagnostics` | `IErrorService`, `ErrorService`, `ILoggingService`, `LoggingService` |
 | `Localization` | `ICultureService`, `CultureService` |
+| `Projects` | `ProjectService`, общая область доступа к проектам |
 | `Storage` | `ILocalStorage`, `LocalStorageService`, `LocalStorageResult<TValue>` |
 | `Users` | `IAuthUser`, `AuthUser`, `IUserSettingsService`, `UserSettingsService` |
 
@@ -75,6 +76,19 @@
 ## Localization
 
 `CultureService` реализует `ICultureService`. Свойство `Culture` начинается с `AppOptions.DefaultCulture`. `SetCulture(HttpContext)` при пустом значении пробует получить культуру прикладного профиля по Identity ID; при наличии культуры записывает её в cookie и устанавливает текущие формат и язык интерфейса. [CultureService](../../ALB.AppModel/Services/Localization/CultureService.cs)
+
+## Projects
+
+`ProjectService` зарегистрирован как scoped. На запрос он создаёт собственный `AlbDbContext`. `ProjectAccess` задаёт права просмотра и истории, а `ProjectAccessScope` согласует отбор по владельцу между реестром, карточками, клиентской историей и записью. [Сервис](../../ALB.AppModel/Services/Projects/ProjectService.cs) · [Область доступа](../../ALB.AppModel/Services/Projects/ProjectAccessScope.cs) · [Маршруты и проверка](../ALB/Projects.md)
+
+| Метод | Действие |
+| --- | --- |
+| `GetPermissionsAsync` | Возвращает признаки просмотра и добавления для показа команд. Серверные операции проверяют полномочия и активный профиль повторно. |
+| `SearchAsync` | Фильтрует черновики и краткие записи ALBASE, объединяет проекции в PostgreSQL, считает совпадения и читает диапазон после устойчивой сортировки по дате и ключам. `ILIKE` использует экранирование `DirectorySearch`. Дата черновика берётся из UTC-времени создания. |
+| `GetSelectionAsync` | Проверяет действующую организацию и принадлежность действующего контакта, возвращает отображаемые названия на языке интерфейса с резервным выбором перевода. |
+| `CreateDraftAsync` | Переиспользует `ClientDirectoryService.StartProjectAsync`. Проверка привязок, запись черновика, аудит и уведомление подписчиков выполняются в одной транзакции. |
+| `GetDraftAsync`, `GetLegacyAsync` | Возвращают только поля карточки. Недоступная по владельцу или отсутствующая запись не раскрывается. |
+| `UpdateDraftAsync` | Принимает название, примечание и исходный `xmin`. Разрешает запись владельцу с правом или `Root`; аудит сохраняется вместе с изменением. Не меняет организацию, контакт или владельца и не повторяет уведомление о создании. |
 
 ## Storage
 

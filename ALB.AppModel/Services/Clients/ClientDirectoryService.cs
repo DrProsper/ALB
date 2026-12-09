@@ -245,7 +245,7 @@ public sealed partial class ClientDirectoryService(
         return query;
     }
 
-    private static IQueryable<ClientRow> ClientRows(IQueryable<Client> query, LanguageId language) =>
+    internal static IQueryable<ClientRow> ClientRows(IQueryable<Client> query, LanguageId language) =>
         query.Select(c => new ClientRow
         {
             Id = c.Id,
@@ -264,7 +264,7 @@ public sealed partial class ClientDirectoryService(
             IsSanctionsChecked = c.IsSanctionsChecked
         });
 
-    private static IQueryable<ContactRow> ContactRows(IQueryable<Contact> query, LanguageId language) =>
+    internal static IQueryable<ContactRow> ContactRows(IQueryable<Contact> query, LanguageId language) =>
         from c in query
         // Выбираем нужный перевод один раз для всех колонок, включая ФИО и должность.
         from name in c.Translations.OrderBy(t => t.LanguageId == language ? 0 : t.LanguageId == c.PreferredLanguageId ? 1 : 2)

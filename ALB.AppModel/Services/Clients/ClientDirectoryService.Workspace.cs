@@ -329,15 +329,16 @@ public sealed partial class ClientDirectoryService
         await db.ClientSubscriptions.Where(s => s.Id == id && (mayAssign || s.RecipientId == actor)).ExecuteDeleteAsync();
     }
 
-    private static async Task NotifySubscribersAsync(AlbDbContext db, Guid clientId, DirectorySubscriptionKind kind, Guid? subjectId = null)
+    private static async Task NotifySubscribersAsync(AlbDbContext db, Guid clientId, DirectorySubscriptionKind kind,
+        Guid? subjectId = null, CancellationToken cancellationToken = default)
     {
         var recipients = await (from subscription in db.ClientSubscriptions
                                 join user in db.Users on subscription.RecipientId equals user.UserId
                                 where subscription.ClientId == clientId && subscription.Kind == kind && user.Active
-                                select user.UserId).Distinct().ToListAsync();
+                                select user.UserId).Distinct().ToListAsync(cancellationToken);
         var subject = subjectId ?? clientId;
         var open = await db.DirectoryNotifications.Where(n => n.ClientId == clientId && n.SubjectId == subject && n.Kind == kind && n.ClosedAt == null)
-            .ToDictionaryAsync(n => n.RecipientId);
+            .ToDictionaryAsync(n => n.RecipientId, cancellationToken);
         foreach (var recipient in recipients)
         {
             if (open.TryGetValue(recipient, out var item))

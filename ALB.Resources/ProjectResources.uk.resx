@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SearchHint" xml:space="preserve"><value>Номер проєкту, назва чернетки або опис</value></data>
+  <data name="LegacyProject" xml:space="preserve"><value>Проєкт з ALBASE</value></data>
+  <data name="LegacyReadOnly" xml:space="preserve"><value>У картці показано перенесені дані. Редагування в ALB недоступне.</value></data>
+  <data name="Owner" xml:space="preserve"><value>Власник</value></data>
+  <data name="InvalidParticipants" xml:space="preserve"><value>Виберіть активну організацію та, за потреби, її активний контакт.</value></data>
+  <data name="LoadFailed" xml:space="preserve"><value>Не вдалося завантажити дані проєктів.</value></data>
+  <data name="BackToProjects" xml:space="preserve"><value>До списку проєктів</value></data>
+  <data name="SelectParticipants" xml:space="preserve"><value>Вибрати організацію та контакт</value></data>
+  <data name="CreateOnly" xml:space="preserve"><value>Ви можете створити чернетку, але не маєте права переглядати проєкти.</value></data>
+</root>

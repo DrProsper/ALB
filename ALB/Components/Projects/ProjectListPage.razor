@@ -1,0 +1,68 @@
+@attribute [Route(ProjectRoutes.List)]
+@attribute [Authorize]
+
+<PageTitle>@MainResources.Projects</PageTitle>
+<MudStack Class="alb-directory-page" Spacing="3">
+    <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+        <MudText Typo="Typo.h4" HtmlTag="h1">@MainResources.Projects</MudText>
+        @if (Permissions?.CanCreate == true)
+        {
+            <MudButton Href="@ProjectRoutes.New" Color="Color.Primary" Variant="Variant.Filled"
+                       StartIcon="@Icons.Material.Filled.Add">@DirectoryResources.CreateProject</MudButton>
+        }
+    </MudStack>
+
+    @if (Permissions is null)
+    {
+        <MudProgressLinear Indeterminate />
+    }
+    else if (!Permissions.CanView)
+    {
+        <MudAlert Severity="Severity.Info">@(Permissions.CanCreate ? ProjectResources.CreateOnly : DirectoryResources.DirectoryAccessDenied)</MudAlert>
+    }
+    else
+    {
+        <form @onsubmit="SearchAsync" @onsubmit:preventDefault>
+            <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+                <MudTextField T="string" Label="@DirectoryResources.Search" Placeholder="@ProjectResources.SearchHint"
+                              @bind-Value="SearchText" Immediate />
+                <ButtonFind ButtonType="ButtonType.Submit" />
+                <ButtonClearConditions Clicked="ClearAsync" />
+            </MudStack>
+        </form>
+
+        @if (Error is not null)
+        {
+            <MudAlert Severity="Severity.Error">@Error</MudAlert>
+        }
+
+        <MudTable T="ProjectListRow" @ref="Table" ServerData="ReadPageAsync" Dense Hover Breakpoint="Breakpoint.Sm">
+            <HeaderContent>
+                <MudTh>@MainResources.Project_no</MudTh>
+                <MudTh>@MainResources.Description</MudTh>
+                <MudTh>@DirectoryResources.Organization</MudTh>
+                <MudTh>@MainResources.Date</MudTh>
+                <MudTh>@MainResources.Actions</MudTh>
+            </HeaderContent>
+            <RowTemplate Context="row">
+                <MudTd DataLabel="@MainResources.Project_no">@(row.DraftId.HasValue ? DirectoryResources.ProjectDraft : row.Number)</MudTd>
+                <MudTd DataLabel="@MainResources.Description">@row.Description</MudTd>
+                <MudTd DataLabel="@DirectoryResources.Organization">@row.Organization</MudTd>
+                <MudTd DataLabel="@MainResources.Date">@row.Date?.ToShortDateString()</MudTd>
+                <MudTd DataLabel="@MainResources.Actions">
+                    <MudLink Href="@(row.DraftId is { } id ? ProjectRoutes.Draft(id) : ProjectRoutes.Imported(row.LegacyId!.Value))">
+                        @MainResources.Open
+                    </MudLink>
+                </MudTd>
+            </RowTemplate>
+            <NoRecordsContent>
+                @if (Error is null)
+                {
+                    @MainResources.No_data
+                }
+            </NoRecordsContent>
+            <LoadingContent>@MainResources.Loading</LoadingContent>
+            <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+        </MudTable>
+    }
+</MudStack>

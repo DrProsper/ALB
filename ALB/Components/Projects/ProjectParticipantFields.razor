@@ -1,0 +1,13 @@
+<MudGrid>
+    <MudItem xs="12" sm="6">
+        <MudTextField T="string" Label="@DirectoryResources.Organization" Value="@Organization" ReadOnly />
+    </MudItem>
+    <MudItem xs="12" sm="6">
+        <MudTextField T="string" Label="@MainResources.Contact" Value="@Contact" ReadOnly />
+    </MudItem>
+</MudGrid>
+
+@code {
+    [Parameter] public string? Organization { get; set; }
+    [Parameter] public string? Contact { get; set; }
+}

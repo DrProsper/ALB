@@ -1,6 +1,8 @@
 using ALB.AppModel.Models.ClientModels;
+using ALB.AppModel.Services.Projects;
 using ALB.DataModel;
 using ALB.DataModel.ClientModels;
+using ALB.DataModel.Data;
 using ALB.DataModel.Enums;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
@@ -20,8 +22,8 @@ public sealed partial class ClientDirectoryService
         var rows = db.DirectoryBusinessReferences.AsNoTracking().Where(r => r.Kind == kind);
         if (kind == DirectoryReferenceKind.Project)
         {
-            var actor = await RequireActorAsync(DirectoryRights.ProjectHistory);
-            if (!DirectoryRights.Allows(principal, DirectoryRights.OtherProjects)) rows = rows.Where(r => r.OwnerId == actor);
+            var scope = await ProjectAccessScope.RequireAsync(principal, authUser, DirectoryRights.ProjectHistory);
+            rows = scope.VisibleReferences(rows);
             var family = await db.Clients.Where(c => c.Id == clientId).Select(c => c.ParentId ?? c.Id).SingleAsync();
             rows = rows.Where(r => r.ClientId.HasValue && db.Clients.Any(c => c.Id == r.ClientId && (c.Id == family || c.ParentId == family)));
         }
@@ -33,31 +35,45 @@ public sealed partial class ClientDirectoryService
 
     public async Task<IReadOnlyList<ProjectDraft>> GetProjectDraftsAsync(Guid clientId, Guid? contactId)
     {
-        var actor = await RequireActorAsync(DirectoryRights.ProjectHistory);
-        var all = DirectoryRights.Allows(await GetPrincipalAsync(), DirectoryRights.OtherProjects);
+        var scope = await ProjectAccessScope.RequireAsync(await GetPrincipalAsync(), authUser, DirectoryRights.ProjectHistory);
         await using var db = await contextFactory.CreateDbContextAsync();
-        return await db.ProjectDrafts.AsNoTracking().Where(p => p.ClientId == clientId && !p.IsDeleted &&
-            (contactId == null || p.ContactId == contactId) && (p.OwnerId == actor || all)).OrderByDescending(p => p.CreateTime).ToListAsync();
+        return await scope.VisibleDrafts(db.ProjectDrafts.AsNoTracking())
+            .Where(p => p.ClientId == clientId && (contactId == null || p.ContactId == contactId))
+            .OrderByDescending(p => p.CreateTime).ToListAsync();
     }
 
-    public async Task<Guid> StartProjectAsync(ClientContactSelection selection, string title, string? notes)
+    public async Task<Guid> StartProjectAsync(ClientContactSelection selection, string title, string? notes,
+        CancellationToken cancellationToken = default)
     {
-        var actor = await RequireActorAsync(DirectoryRights.CreateProject);
-        if (string.IsNullOrWhiteSpace(title)) throw new InvalidOperationException(string.Format(ErrorMessagesResources.Required, DirectoryResources.Name));
-        await using var db = await contextFactory.CreateDbContextAsync();
-        await using var transaction = await db.Database.BeginTransactionAsync();
-        await LockDirectoryAsync(db);
-        if (!await db.Clients.AnyAsync(c => c.Id == selection.ClientId && !c.IsDeleted) ||
-            selection.ContactId.HasValue && !await db.Contacts.AnyAsync(c => c.Id == selection.ContactId && c.ClientId == selection.ClientId && !c.IsDeleted))
-            throw new InvalidOperationException(DirectoryResources.ClientRequired);
+        var scope = await ProjectAccessScope.RequireAsync(await GetPrincipalAsync(), authUser, DirectoryRights.CreateProject);
+        var actor = scope.ActorId;
+        var name = RequireProjectTitle(title);
+        await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        // Повторная проверка под блокировкой не даёт сохранить выбор, устаревший после открытия формы.
+        await LockDirectoryAsync(db, cancellationToken);
+        await RequireActiveProjectSelectionAsync(db, selection, cancellationToken);
         var draft = new ProjectDraft { Id = Guid.NewGuid(), ClientId = selection.ClientId, ContactId = selection.ContactId,
-            AuthorId = actor, OwnerId = actor, Title = title.Trim(), Notes = Clean(notes) };
+            AuthorId = actor, OwnerId = actor, Title = name, Notes = Clean(notes) };
         db.ProjectDrafts.Add(draft);
         AddAudit(db, actor, draft.Id, TableId.Projects, DirectoryAuditAction.Add);
-        await NotifySubscribersAsync(db, selection.ClientId, DirectorySubscriptionKind.NewProject, draft.Id);
-        await db.SaveChangesAsync();
-        await transaction.CommitAsync();
+        await NotifySubscribersAsync(db, selection.ClientId, DirectorySubscriptionKind.NewProject, draft.Id, cancellationToken);
+        await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
         return draft.Id;
+    }
+
+    internal static string RequireProjectTitle(string title) => !string.IsNullOrWhiteSpace(title)
+        ? title.Trim()
+        : throw new ProjectOperationException(string.Format(ErrorMessagesResources.Required, DirectoryResources.Name));
+
+    internal static async Task RequireActiveProjectSelectionAsync(AlbDbContext db, ClientContactSelection selection,
+        CancellationToken cancellationToken)
+    {
+        if (!await db.Clients.AnyAsync(c => c.Id == selection.ClientId && !c.IsDeleted, cancellationToken) ||
+            selection.ContactId is { } contactId && !await db.Contacts.AnyAsync(
+                c => c.Id == contactId && c.ClientId == selection.ClientId && !c.IsDeleted, cancellationToken))
+            throw new ProjectOperationException(ProjectResources.InvalidParticipants);
     }
 
     public async Task<IReadOnlyList<CompetitorMatrixCaption>> GetMatrixCaptionsAsync()

@@ -79,7 +79,7 @@
                    Disabled="@(Organization is null || Busy)">@DirectoryResources.OpenOrganization</MudButton>
         <MudButton OnClick="ShowOrganizationContactsAsync" Disabled="@(Organization is null || Busy)">@DirectoryResources.ContactList</MudButton>
         @if (!PickMode && CanCreateProject)
-        { <MudButton Disabled="@(Organization is not { IsDeleted: false })" OnClick="@(() => StartProjectAsync(Organization!.Id,null,Organization.Name))">@DirectoryResources.CreateProject</MudButton> }
+        { <MudButton Disabled="@(Organization is not { IsDeleted: false })" OnClick="@(() => StartProject(Organization!.Id, null))">@DirectoryResources.CreateProject</MudButton> }
         @if (PickMode && AllowOrganizationOnly)
         {
             <MudButton OnClick="ChooseOrganizationAsync" Disabled="@(Organization is null || Organization.IsDeleted || Busy)">
