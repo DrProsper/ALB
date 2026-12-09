@@ -1,3 +1,4 @@
+using ALB.CommonLibrary;
 using System.Security.Claims;
 
 namespace ALB.IdentityModel.Services;
@@ -5,6 +6,7 @@ namespace ALB.IdentityModel.Services;
 public static class DirectoryRights
 {
     public const string RootRole = "Root";
+    public const string SuperuserRoles = AlbRoleNames.Administrator + "," + RootRole;
     public const string ClaimType = "ALB.Permission";
     public const string Edit = "Customers.Edit";
     public const string EditAddress = "Address.Edit";
@@ -25,8 +27,13 @@ public static class DirectoryRights
         ViewProjects, ProjectHistory, OtherProjects, CreateProject
     });
 
-    // Роли дают типовой набор прав, отдельное право также может прийти как claim пользователя.
-    public static bool Allows(ClaimsPrincipal principal, string right) =>
+    // По Р01 роль Guru сама даёт полный доступ. Root сохраняется для ранее выданных назначений.
+    public static bool IsSuperuser(ClaimsPrincipal principal) =>
         principal.Identity?.IsAuthenticated == true &&
-        (principal.IsInRole(RootRole) || principal.IsInRole(right) || principal.HasClaim(ClaimType, right));
+        (principal.IsInRole(AlbRoleNames.Administrator) || principal.IsInRole(RootRole));
+
+    public static bool Allows(ClaimsPrincipal principal, string right) =>
+        IsSuperuser(principal) ||
+        principal.Identity?.IsAuthenticated == true &&
+        (principal.IsInRole(right) || principal.HasClaim(ClaimType, right));
 }

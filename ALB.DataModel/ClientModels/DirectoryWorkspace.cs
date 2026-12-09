@@ -166,14 +166,6 @@ public sealed class DirectoryBusinessReference
     public bool IsWarning { get; set; }
 }
 
-public sealed class ProjectDraft : BaseDbObject
-{
-    public Guid ClientId { get; set; }
-    public Guid? ContactId { get; set; }
-    public string Title { get; set; } = string.Empty;
-    public string? Notes { get; set; }
-}
-
 public sealed class CompetitorMatrixCaption
 {
     public int Axis { get; set; }

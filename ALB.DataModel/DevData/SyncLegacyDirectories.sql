@@ -42,25 +42,23 @@ SET LOCAL client_min_messages = warning;
 
 -- До первого чтения albase сериализуем применяющие сеансы, иначе старый снимок мог бы перезаписать новый.
 DO $$ BEGIN PERFORM pg_advisory_xact_lock(hashtext('alb_directory_sync'), hashtext(current_database())); END $$;
-SELECT EXISTS (SELECT 1 FROM albase_directory_t0.load_info
+SELECT EXISTS (SELECT 1 FROM temp."LegacyDirectoryLoad"
     WHERE source_db = :'source_db' AND target_db = current_database()) AS baseline_matches \gset
 \if :baseline_matches
 \else
 DO $$ BEGIN RAISE EXCEPTION 'The saved T0 belongs to another source or target.'; END $$;
 \endif
 
-CREATE SCHEMA IF NOT EXISTS albase_directory_sync;
-REVOKE ALL ON SCHEMA albase_directory_sync FROM PUBLIC;
-CREATE TABLE IF NOT EXISTS albase_directory_sync.consumer (
+CREATE TABLE IF NOT EXISTS temp."LegacyDirectoryConsumer" (
     singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
     source_id uuid NOT NULL UNIQUE,
     source_db name NOT NULL,
     consumer_id uuid NOT NULL DEFAULT gen_random_uuid()
 );
-SELECT NOT EXISTS (SELECT 1 FROM albase_directory_sync.consumer) AS first_sync \gset
-INSERT INTO albase_directory_sync.consumer (source_id, source_db)
+SELECT NOT EXISTS (SELECT 1 FROM temp."LegacyDirectoryConsumer") AS first_sync \gset
+INSERT INTO temp."LegacyDirectoryConsumer" (source_id, source_db)
 SELECT :'source_id'::uuid, :'source_db' WHERE :'first_sync'::boolean;
-SELECT EXISTS (SELECT 1 FROM albase_directory_sync.consumer
+SELECT EXISTS (SELECT 1 FROM temp."LegacyDirectoryConsumer"
                WHERE source_id = :'source_id'::uuid AND source_db = :'source_db') AS consumer_matches \gset
 \if :consumer_matches
 \else
@@ -68,14 +66,14 @@ DO $$ BEGIN RAISE EXCEPTION 'This Alb synchronization state belongs to another s
 \endif
 
 -- Зеркало относится к одному источнику, идентификатор которого зафиксирован в consumer.
-CREATE TABLE IF NOT EXISTS albase_directory_sync.current_rows (
+CREATE TABLE IF NOT EXISTS temp."LegacyDirectoryRows" (
     source_schema name NOT NULL,
     source_table name NOT NULL,
     old_id integer NOT NULL,
     payload jsonb NOT NULL,
     PRIMARY KEY (source_schema, source_table, old_id)
 );
-CREATE TABLE IF NOT EXISTS albase_directory_sync.batches (
+CREATE TABLE IF NOT EXISTS temp."LegacyDirectoryBatches" (
     batch_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     started_at timestamptz NOT NULL,
     applied_at timestamptz,
@@ -85,8 +83,8 @@ CREATE TABLE IF NOT EXISTS albase_directory_sync.batches (
     deletes bigint NOT NULL,
     source_events bigint NOT NULL
 );
-CREATE TABLE IF NOT EXISTS albase_directory_sync.row_changes (
-    batch_id bigint NOT NULL REFERENCES albase_directory_sync.batches,
+CREATE TABLE IF NOT EXISTS temp."LegacyDirectoryRowChanges" (
+    batch_id bigint NOT NULL REFERENCES temp."LegacyDirectoryBatches",
     source_schema name NOT NULL,
     source_table name NOT NULL,
     old_id integer NOT NULL,
@@ -94,10 +92,10 @@ CREATE TABLE IF NOT EXISTS albase_directory_sync.row_changes (
     after_data jsonb,
     PRIMARY KEY (batch_id, source_schema, source_table, old_id)
 );
-CREATE TABLE IF NOT EXISTS albase_directory_sync.applied_events (
+CREATE TABLE IF NOT EXISTS temp."LegacyDirectoryAppliedEvents" (
     source_id uuid NOT NULL,
     event_id bigint NOT NULL,
-    batch_id bigint NOT NULL REFERENCES albase_directory_sync.batches,
+    batch_id bigint NOT NULL REFERENCES temp."LegacyDirectoryBatches",
     source_tx bigint NOT NULL,
     changed_at timestamptz NOT NULL,
     table_schema name NOT NULL,
@@ -109,7 +107,7 @@ CREATE TABLE IF NOT EXISTS albase_directory_sync.applied_events (
     after_data jsonb,
     PRIMARY KEY (source_id, event_id)
 );
-CREATE INDEX IF NOT EXISTS ix_directory_events_batch ON albase_directory_sync.applied_events(batch_id);
+CREATE INDEX IF NOT EXISTS ix_directory_events_batch ON temp."LegacyDirectoryAppliedEvents"(batch_id);
 
 -- Десять наборов читаются с одного FDW-сервера в одной удалённой транзакции.
 SELECT clock_timestamp() AS sync_started_at,
@@ -118,14 +116,6 @@ CREATE EXTENSION IF NOT EXISTS postgres_fdw WITH SCHEMA public;
 CREATE SERVER alb_directory_pull FOREIGN DATA WRAPPER postgres_fdw
     OPTIONS (dbname :'source_db', options '-c default_transaction_read_only=on', fetch_size '1000');
 CREATE USER MAPPING FOR CURRENT_USER SERVER alb_directory_pull OPTIONS (user :'source_user');
-CREATE SCHEMA alb_directory_pull_public;
-CREATE SCHEMA alb_directory_pull_deleted;
-
-IMPORT FOREIGN SCHEMA public LIMIT TO (country, region, city, streets, clients, contacts, users)
-    FROM SERVER alb_directory_pull INTO alb_directory_pull_public;
-IMPORT FOREIGN SCHEMA deleted LIMIT TO (city, clients, contacts)
-    FROM SERVER alb_directory_pull INTO alb_directory_pull_deleted;
-
 CREATE TEMP TABLE sync_scope ON COMMIT DROP AS
 SELECT * FROM (VALUES
     ('public', 'country', 'countryid', 'country'),
@@ -139,46 +129,57 @@ SELECT * FROM (VALUES
     ('deleted', 'clients', 'clientid', 'deleted_clients'),
     ('deleted', 'contacts', 'contactid', 'deleted_contacts')
 ) AS scope(source_schema, source_table, key_name, snapshot_table);
-CREATE TEMP TABLE sync_snapshot (LIKE albase_directory_sync.current_rows INCLUDING ALL) ON COMMIT DROP;
+CREATE TEMP TABLE sync_snapshot (LIKE temp."LegacyDirectoryRows" INCLUDING ALL) ON COMMIT DROP;
 
 \if :first_sync
-DO $$
-DECLARE
-    item record;
-BEGIN
-    FOR item IN SELECT * FROM sync_scope LOOP
-        EXECUTE format('INSERT INTO albase_directory_sync.current_rows SELECT $1, $2, raw.%I, to_jsonb(raw)
-                        FROM albase_directory_t0.%I raw', item.key_name, item.snapshot_table)
-            USING item.source_schema, item.source_table;
-    END LOOP;
-END $$;
+INSERT INTO temp."LegacyDirectoryRows" (source_schema, source_table, old_id, payload)
+SELECT scope.source_schema, scope.source_table, (row_data.payload->>scope.key_name)::integer, row_data.payload
+FROM sync_scope AS scope
+CROSS JOIN temp."LegacyDirectoryLoad" AS baseline
+CROSS JOIN LATERAL jsonb_array_elements(baseline.snapshot->scope.snapshot_table->'rows') AS row_data(payload);
 \endif
 
+-- Одинаковые имена активных и архивных таблиц освобождаются перед вторым импортом.
+IMPORT FOREIGN SCHEMA public LIMIT TO (country, region, city, streets, clients, contacts, users)
+    FROM SERVER alb_directory_pull INTO pg_temp;
 CREATE TEMP TABLE sync_raw_users ON COMMIT DROP AS
 SELECT userid, user_name, nick, male, e_mail, active, culture,
        first_name1, middle_name1, last_name1, first_name2, middle_name2, last_name2,
        first_name3, middle_name3, last_name3
-FROM alb_directory_pull_public.users;
+FROM pg_temp.users;
+
+DO $$
+DECLARE
+    scope_row record;
+BEGIN
+    FOR scope_row IN SELECT * FROM sync_scope WHERE source_schema = 'public' AND source_table <> 'users' LOOP
+        EXECUTE format('CREATE TEMP TABLE %I ON COMMIT DROP AS TABLE pg_temp.%I',
+            'sync_raw_' || scope_row.snapshot_table, scope_row.source_table);
+    END LOOP;
+END $$;
+DROP FOREIGN TABLE pg_temp.country, pg_temp.region, pg_temp.city, pg_temp.streets,
+    pg_temp.clients, pg_temp.contacts, pg_temp.users;
+
+IMPORT FOREIGN SCHEMA deleted LIMIT TO (city, clients, contacts)
+    FROM SERVER alb_directory_pull INTO pg_temp;
+CREATE TEMP TABLE sync_raw_deleted_city ON COMMIT DROP AS TABLE pg_temp.city;
+CREATE TEMP TABLE sync_raw_deleted_clients ON COMMIT DROP AS TABLE pg_temp.clients;
+CREATE TEMP TABLE sync_raw_deleted_contacts ON COMMIT DROP AS TABLE pg_temp.contacts;
+DROP FOREIGN TABLE pg_temp.city, pg_temp.clients, pg_temp.contacts;
 
 DO $$
 DECLARE
     scope_row record;
     temp_name text;
-    baseline_table regclass;
+    expected_types jsonb;
     pulled_table regclass;
 BEGIN
     FOR scope_row IN SELECT * FROM sync_scope LOOP
         temp_name := 'sync_raw_' || scope_row.snapshot_table;
-        IF scope_row.source_table <> 'users' THEN
-            EXECUTE format('CREATE TEMP TABLE %I ON COMMIT DROP AS TABLE %I.%I',
-                temp_name, 'alb_directory_pull_' || scope_row.source_schema, scope_row.source_table);
-        END IF;
         EXECUTE format('ALTER TABLE %I ADD PRIMARY KEY (%I)', temp_name, scope_row.key_name);
-        baseline_table := format('albase_directory_t0.%I', scope_row.snapshot_table)::regclass;
         pulled_table := format('pg_temp.%I', temp_name)::regclass;
-        IF (SELECT jsonb_object_agg(attname, format_type(atttypid, atttypmod))
-            FROM pg_attribute WHERE attrelid = baseline_table AND attnum > 0 AND NOT attisdropped)
-           IS DISTINCT FROM
+        SELECT snapshot->scope_row.snapshot_table->'types' INTO expected_types FROM temp."LegacyDirectoryLoad";
+        IF expected_types IS DISTINCT FROM
            (SELECT jsonb_object_agg(attname, format_type(atttypid, atttypmod))
             FROM pg_attribute WHERE attrelid = pulled_table AND attnum > 0 AND NOT attisdropped) THEN
             RAISE EXCEPTION 'Source shape changed for %.%. Review the mapping before applying.',
@@ -196,15 +197,14 @@ SELECT COALESCE(old.source_schema, fresh.source_schema) AS source_schema,
        COALESCE(old.source_table, fresh.source_table) AS source_table,
        COALESCE(old.old_id, fresh.old_id) AS old_id,
        old.payload AS before_data, fresh.payload AS after_data
-FROM albase_directory_sync.current_rows old
+FROM temp."LegacyDirectoryRows" old
 FULL JOIN sync_snapshot fresh USING (source_schema, source_table, old_id)
 WHERE old.payload IS DISTINCT FROM fresh.payload;
 
 \if :journal
-CREATE SCHEMA alb_directory_pull_journal;
 IMPORT FOREIGN SCHEMA alb_directory_journal LIMIT TO (source, events, receipts, capture_scope)
-    FROM SERVER alb_directory_pull INTO alb_directory_pull_journal;
-SELECT EXISTS (SELECT 1 FROM alb_directory_pull_journal.source WHERE source_id = :'source_id'::uuid)
+    FROM SERVER alb_directory_pull INTO pg_temp;
+SELECT EXISTS (SELECT 1 FROM pg_temp.source WHERE source_id = :'source_id'::uuid)
     AS journal_matches \gset
 \if :journal_matches
 \else
@@ -214,7 +214,7 @@ DO $$
 BEGIN
     IF EXISTS (
         SELECT 1 FROM sync_scope expected
-        LEFT JOIN alb_directory_pull_journal.capture_scope capture
+        LEFT JOIN pg_temp.capture_scope capture
           ON (capture.schema_name, capture.table_name, capture.key_name) =
              (expected.source_schema, expected.source_table, expected.key_name)
         WHERE capture.enabled IS DISTINCT FROM true
@@ -222,14 +222,14 @@ BEGIN
         RAISE EXCEPTION 'The source journal is not capturing all directory relations.';
     END IF;
 END $$;
-CREATE TEMP TABLE sync_remote_events ON COMMIT DROP AS TABLE alb_directory_pull_journal.events;
+CREATE TEMP TABLE sync_remote_events ON COMMIT DROP AS TABLE pg_temp.events;
 ALTER TABLE sync_remote_events ADD PRIMARY KEY (event_id);
 
 -- Повтор события допустим с тем же payload. Пропажа или пересечение ID указывает на замену истории источника.
 DO $$
 BEGIN
     IF EXISTS (
-        SELECT 1 FROM albase_directory_sync.applied_events applied
+        SELECT 1 FROM temp."LegacyDirectoryAppliedEvents" applied
         LEFT JOIN sync_remote_events remote USING (event_id)
         WHERE remote.event_id IS NULL
            OR (applied.source_tx, applied.changed_at, applied.table_schema, applied.table_name, applied.operation,
@@ -244,12 +244,12 @@ END $$;
 
 CREATE TEMP TABLE sync_events ON COMMIT DROP AS
 SELECT remote.* FROM sync_remote_events remote
-LEFT JOIN albase_directory_sync.applied_events applied USING (event_id)
+LEFT JOIN temp."LegacyDirectoryAppliedEvents" applied USING (event_id)
 WHERE applied.event_id IS NULL;
 \else
 CREATE TEMP TABLE sync_events ON COMMIT DROP AS
 SELECT event_id, source_tx, changed_at, table_schema, table_name, operation, old_key, new_key, before_data, after_data
-FROM albase_directory_sync.applied_events WHERE false;
+FROM temp."LegacyDirectoryAppliedEvents" WHERE false;
 \endif
 
 SELECT EXISTS (SELECT 1 FROM sync_diff WHERE source_schema = 'public') AS project_changes,
@@ -361,7 +361,7 @@ SELECT place.id AS "Id", place.kind AS "ObjectType", false AS "IsDeleted",
        COALESCE(existing."AuthorId", load_info.import_author_id) AS "AuthorId",
        COALESCE(existing."OwnerId", load_info.import_author_id) AS "OwnerId"
 FROM (SELECT id, kind FROM sync_places UNION ALL SELECT id, kind FROM sync_types) place
-CROSS JOIN albase_directory_t0.load_info
+CROSS JOIN temp."LegacyDirectoryLoad" AS load_info
 LEFT JOIN "AddressObjects" existing ON existing."Id" = place.id;
 
 CREATE TEMP TABLE sync_place_names ON COMMIT DROP AS
@@ -511,7 +511,7 @@ SELECT mapped.id AS "Id", raw.clientid AS "ClientIdOld", mapped.address_id AS "A
 FROM sync_raw_clients raw JOIN sync_client_keys mapped USING (clientid)
 LEFT JOIN sync_client_keys parent ON parent.clientid = NULLIF(raw.parentid, 0)
 LEFT JOIN "Clients" existing ON existing."Id" = mapped.id
-CROSS JOIN albase_directory_t0.load_info
+CROSS JOIN temp."LegacyDirectoryLoad" AS load_info
 LEFT JOIN "Users" author ON author."UserIdOld" = raw.authorid
 LEFT JOIN "Users" editor ON editor."UserIdOld" = raw.modifyed;
 
@@ -529,7 +529,7 @@ SELECT mapped.id AS "Id", raw.contactid AS "ContactIdOld", client.id AS "ClientI
 FROM sync_raw_contacts raw JOIN sync_contact_keys mapped USING (contactid)
 JOIN sync_client_keys client USING (clientid)
 LEFT JOIN "Contacts" existing ON existing."Id" = mapped.id
-CROSS JOIN albase_directory_t0.load_info
+CROSS JOIN temp."LegacyDirectoryLoad" AS load_info
 LEFT JOIN "Users" author ON author."UserIdOld" = raw.authorid
 LEFT JOIN "Users" editor ON editor."UserIdOld" = raw.modifyed;
 
@@ -604,7 +604,7 @@ WHERE diff.source_schema = 'public' AND stored."Id" = place.id;
 \endif
 
 \if :has_batch
-INSERT INTO albase_directory_sync.batches (started_at, applied_at, mapping_version, inserts, updates, deletes, source_events)
+INSERT INTO temp."LegacyDirectoryBatches" (started_at, applied_at, mapping_version, inserts, updates, deletes, source_events)
 SELECT :'sync_started_at'::timestamptz, clock_timestamp(), 1,
        count(*) FILTER (WHERE before_data IS NULL),
        count(*) FILTER (WHERE before_data IS NOT NULL AND after_data IS NOT NULL),
@@ -612,32 +612,32 @@ SELECT :'sync_started_at'::timestamptz, clock_timestamp(), 1,
        (SELECT count(*) FROM sync_events)
 FROM sync_diff RETURNING batch_id \gset
 
-INSERT INTO albase_directory_sync.row_changes
+INSERT INTO temp."LegacyDirectoryRowChanges"
 SELECT :batch_id, source_schema, source_table, old_id, before_data, after_data FROM sync_diff;
-INSERT INTO albase_directory_sync.applied_events
+INSERT INTO temp."LegacyDirectoryAppliedEvents"
 SELECT :'source_id'::uuid, event_id, :batch_id, source_tx, changed_at, table_schema, table_name,
        operation, old_key, new_key, before_data, after_data
 FROM sync_events;
 
-DELETE FROM albase_directory_sync.current_rows mirror
+DELETE FROM temp."LegacyDirectoryRows" mirror
 USING sync_diff diff
 WHERE (mirror.source_schema, mirror.source_table, mirror.old_id) = (diff.source_schema, diff.source_table, diff.old_id)
   AND diff.after_data IS NULL;
-INSERT INTO albase_directory_sync.current_rows SELECT source_schema, source_table, old_id, after_data
+INSERT INTO temp."LegacyDirectoryRows" SELECT source_schema, source_table, old_id, after_data
 FROM sync_diff WHERE after_data IS NOT NULL
 ON CONFLICT (source_schema, source_table, old_id) DO UPDATE SET payload = EXCLUDED.payload;
 
 DO $$
 BEGIN
     IF EXISTS (
-        (TABLE sync_snapshot EXCEPT ALL TABLE albase_directory_sync.current_rows)
-        UNION ALL (TABLE albase_directory_sync.current_rows EXCEPT ALL TABLE sync_snapshot)
+        (TABLE sync_snapshot EXCEPT ALL TABLE temp."LegacyDirectoryRows")
+        UNION ALL (TABLE temp."LegacyDirectoryRows" EXCEPT ALL TABLE sync_snapshot)
     ) THEN
         RAISE EXCEPTION 'The Alb mirror does not match the consistent source snapshot.';
     END IF;
 END $$;
 
-SELECT batch_id, inserts, updates, deletes, source_events FROM albase_directory_sync.batches WHERE batch_id = :batch_id;
+SELECT batch_id, inserts, updates, deletes, source_events FROM temp."LegacyDirectoryBatches" WHERE batch_id = :batch_id;
 \else
 \echo No new directory changes or source events.
 \endif
@@ -646,22 +646,15 @@ SELECT batch_id, inserts, updates, deletes, source_events FROM albase_directory_
 SELECT c.consumer_id, COALESCE(array_agg(e.event_id ORDER BY e.event_id) FILTER (WHERE e.event_id IS NOT NULL
                   AND r.event_id IS NULL), '{}'::bigint[])::text AS receipt_ids,
        :'ack_source'::boolean AND count(e.event_id) FILTER (WHERE r.event_id IS NULL) > 0 AS send_receipts
-FROM albase_directory_sync.consumer c
-LEFT JOIN albase_directory_sync.applied_events e ON e.source_id = c.source_id
-LEFT JOIN alb_directory_pull_journal.receipts r ON r.consumer_id = c.consumer_id AND r.event_id = e.event_id
+FROM temp."LegacyDirectoryConsumer" c
+LEFT JOIN temp."LegacyDirectoryAppliedEvents" e ON e.source_id = c.source_id
+LEFT JOIN pg_temp.receipts r ON r.consumer_id = c.consumer_id AND r.event_id = e.event_id
 GROUP BY c.consumer_id \gset
-DROP FOREIGN TABLE alb_directory_pull_journal.source, alb_directory_pull_journal.events,
-    alb_directory_pull_journal.receipts, alb_directory_pull_journal.capture_scope;
-DROP SCHEMA alb_directory_pull_journal;
+DROP FOREIGN TABLE pg_temp.source, pg_temp.events, pg_temp.receipts, pg_temp.capture_scope;
 \else
 \set send_receipts off
 \endif
 
-DROP FOREIGN TABLE alb_directory_pull_public.country, alb_directory_pull_public.region, alb_directory_pull_public.city,
-    alb_directory_pull_public.streets, alb_directory_pull_public.clients, alb_directory_pull_public.contacts,
-    alb_directory_pull_public.users, alb_directory_pull_deleted.city, alb_directory_pull_deleted.clients,
-    alb_directory_pull_deleted.contacts;
-DROP SCHEMA alb_directory_pull_public, alb_directory_pull_deleted;
 DROP USER MAPPING FOR CURRENT_USER SERVER alb_directory_pull;
 DROP SERVER alb_directory_pull;
 \if :created_fdw

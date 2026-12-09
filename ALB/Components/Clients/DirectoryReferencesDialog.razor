@@ -1,6 +1,8 @@
 @inherits DirectoryDialogBase
+@using ALB.AppModel.Models.ProjectModels
 @using ALB.AppModel.Services.Projects
 @using ALB.Components.Projects
+@inject ProjectService Projects
 
 <MudDialog>
     <TitleContent>@DirectoryResources.RelatedRecords</TitleContent>
@@ -9,25 +11,28 @@
         <MudSelect T="DirectoryReferenceKind" Value="Kind" ValueChanged="ChangeAsync" Label="@DirectoryResources.RelatedRecords">
             @foreach (var value in Kinds) { <MudSelectItem Value="@value">@Label(value)</MudSelectItem> }
         </MudSelect>
-        <MudTable T="DirectoryBusinessReference" Items="Rows" Dense Hover>
-            <HeaderContent><MudTh>@DirectoryResources.RecordNumber</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@MainResources.Notes</MudTh></HeaderContent>
-            <RowTemplate Context="row"><MudTd>
-                @if (row.Kind == DirectoryReferenceKind.Project)
-                {
-                    <MudLink Href="@ProjectRoutes.Imported(row.LegacyId)">@(string.IsNullOrWhiteSpace(row.Number) ? MainResources.Open : row.Number)</MudLink>
-                }
-                else { @row.Number }
-            </MudTd><MudTd>@row.Date</MudTd><MudTd>
-                @if (row.IsWarning) { <MudIcon Color="Color.Warning" Icon="@Icons.Material.Filled.Warning" Title="@DirectoryResources.ServiceWarning" /> }
-                @row.Description</MudTd></RowTemplate>
-            <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
-        </MudTable>
-        @if (Kind == DirectoryReferenceKind.Project && Drafts.Count > 0)
+        @if (Kind == DirectoryReferenceKind.Project)
         {
-            <MudText Typo="Typo.h6">@DirectoryResources.ProjectDraft</MudText>
-            <MudTable T="ProjectDraft" Items="Drafts" Dense>
-                <HeaderContent><MudTh>@DirectoryResources.Name</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@MainResources.Notes</MudTh></HeaderContent>
-                <RowTemplate Context="row"><MudTd><MudLink Href="@ProjectRoutes.Draft(row.Id)">@row.Title</MudLink></MudTd><MudTd>@row.CreateTime.ToLocalTime()</MudTd><MudTd>@row.Notes</MudTd></RowTemplate>
+            <MudTable T="ProjectHistoryRow" Items="History" Dense Hover>
+                <HeaderContent><MudTh>@MainResources.Projects</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@MainResources.Notes</MudTh></HeaderContent>
+                <RowTemplate Context="row">
+                    <MudTd><MudLink Href="@(row.LegacyId is { } id ? ProjectRoutes.Imported(id) : ProjectRoutes.Draft(row.Id))">
+                        @(string.IsNullOrWhiteSpace(row.Label) ? MainResources.Open : row.Label)
+                    </MudLink></MudTd>
+                    <MudTd>@(row.DraftCreatedAt?.ToLocalTime().ToString() ?? row.Date?.ToShortDateString())</MudTd>
+                    <MudTd>@row.Description</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
+            </MudTable>
+        }
+        else
+        {
+            <MudTable T="DirectoryBusinessReference" Items="Rows" Dense Hover>
+                <HeaderContent><MudTh>@DirectoryResources.RecordNumber</MudTh><MudTh>@MainResources.Date</MudTh><MudTh>@MainResources.Notes</MudTh></HeaderContent>
+                <RowTemplate Context="row"><MudTd>@row.Number</MudTd><MudTd>@row.Date</MudTd><MudTd>
+                    @if (row.IsWarning) { <MudIcon Color="Color.Warning" Icon="@Icons.Material.Filled.Warning" Title="@DirectoryResources.ServiceWarning" /> }
+                    @row.Description</MudTd></RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent><PagerContent><MudTablePager /></PagerContent>
             </MudTable>
         }
     </DialogContent>
@@ -40,7 +45,7 @@
     private DirectoryReferenceKind Kind = DirectoryReferenceKind.Installation;
     private DirectoryReferenceKind[] Kinds = [];
     private IReadOnlyList<DirectoryBusinessReference> Rows = [];
-    private IReadOnlyList<ProjectDraft> Drafts = [];
+    private IReadOnlyList<ProjectHistoryRow> History = [];
 
     protected override async Task LoadAsync()
     {
@@ -53,8 +58,8 @@
     private Task ChangeAsync(DirectoryReferenceKind kind) => RunAsync(async () => { Kind = kind; await ReloadAsync(); });
     private async Task ReloadAsync()
     {
-        Rows = await Directory.GetReferencesAsync(ClientId, ContactId, Kind);
-        if (Kind == DirectoryReferenceKind.Project) Drafts = await Directory.GetProjectDraftsAsync(ClientId, ContactId);
+        if (Kind == DirectoryReferenceKind.Project) History = await Projects.GetHistoryAsync(ClientId, ContactId);
+        else Rows = await Directory.GetReferencesAsync(ClientId, ContactId, Kind);
     }
     private static string Label(DirectoryReferenceKind kind) => kind switch
     {

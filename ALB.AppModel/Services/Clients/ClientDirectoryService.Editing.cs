@@ -250,9 +250,9 @@ public sealed partial class ClientDirectoryService
             ?? throw new InvalidOperationException(ErrorMessagesResources.RecordNotFound);
         if (client.IsDeleted == deleted) return;
         if (deleted && (await db.DirectoryBusinessReferences.AnyAsync(r => r.ClientId == clientId &&
-            (r.Kind == DirectoryReferenceKind.Project || r.Kind == DirectoryReferenceKind.Installation || r.Kind == DirectoryReferenceKind.HistoricalInstallation)
+            (r.Kind == DirectoryReferenceKind.Installation || r.Kind == DirectoryReferenceKind.HistoricalInstallation)
             || r.ContactId != null && db.Contacts.Any(c => c.Id == r.ContactId && c.ClientId == clientId) && r.Kind == DirectoryReferenceKind.Installation) ||
-            await db.ProjectDrafts.AnyAsync(p => !p.IsDeleted && p.ClientId == clientId)))
+            await db.Projects.AnyAsync(p => !p.IsDeleted && p.ClientId == clientId)))
             throw new InvalidOperationException(DirectoryResources.ReferencedInDocuments);
         // Связанные контакты скрываются вместе с организацией, сохраняя собственную пометку.
         client.IsDeleted = deleted;
@@ -271,8 +271,9 @@ public sealed partial class ClientDirectoryService
         var contact = await db.Contacts.Include(c => c.Client).SingleOrDefaultAsync(c => c.Id == contactId)
             ?? throw new InvalidOperationException(ErrorMessagesResources.RecordNotFound);
         if (contact.IsDeleted == deleted) return;
-        if (deleted && (await db.DirectoryBusinessReferences.AnyAsync(r => r.ContactId == contactId && r.Kind != DirectoryReferenceKind.Contract)
-            || await db.ProjectDrafts.AnyAsync(p => !p.IsDeleted && p.ContactId == contactId)))
+        if (deleted && (await db.DirectoryBusinessReferences.AnyAsync(r => r.ContactId == contactId &&
+            r.Kind != DirectoryReferenceKind.Contract && r.Kind != DirectoryReferenceKind.Project)
+            || await db.Projects.AnyAsync(p => !p.IsDeleted && p.ContactId == contactId)))
             throw new InvalidOperationException(DirectoryResources.ReferencedInDocuments);
         if (!deleted && contact.Client.IsDeleted)
             throw new InvalidOperationException(DirectoryResources.ClientRequired);

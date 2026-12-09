@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="SearchHint" xml:space="preserve"><value>Номер проекта, название черновика или описание</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Номер, название или описание</value></data>
   <data name="LegacyProject" xml:space="preserve"><value>Проект из ALBASE</value></data>
   <data name="LegacyReadOnly" xml:space="preserve"><value>В карточке показаны перенесённые данные. Редактирование в ALB недоступно.</value></data>
   <data name="Owner" xml:space="preserve"><value>Владелец</value></data>
@@ -13,4 +13,29 @@
   <data name="BackToProjects" xml:space="preserve"><value>К списку проектов</value></data>
   <data name="SelectParticipants" xml:space="preserve"><value>Выбрать организацию и контакт</value></data>
   <data name="CreateOnly" xml:space="preserve"><value>Вы можете создать черновик, но у вас нет права на просмотр проектов.</value></data>
+  <data name="SearchMode" xml:space="preserve"><value>Режим поиска</value></data>
+  <data name="QuickSearch" xml:space="preserve"><value>Быстрый поиск</value></data>
+  <data name="Nickname" xml:space="preserve"><value>Название проекта</value></data>
+  <data name="Configuration" xml:space="preserve"><value>Конфигурация</value></data>
+  <data name="OrganizationCity" xml:space="preserve"><value>Организация и город</value></data>
+  <data name="MixNumber" xml:space="preserve"><value>Номер MIX</value></data>
+  <data name="SharkId" xml:space="preserve"><value>Shark ID</value></data>
+  <data name="DateFrom" xml:space="preserve"><value>Дата проекта с</value></data>
+  <data name="DateTo" xml:space="preserve"><value>Дата проекта по</value></data>
+  <data name="AnyStatus" xml:space="preserve"><value>Любой статус</value></data>
+  <data name="IncludeStandardStatuses" xml:space="preserve"><value>Включить все статусы кроме «Тест» и «Шаблон»</value></data>
+  <data name="InvalidSearchNumber" xml:space="preserve"><value>Введите целый номер, используя только цифры.</value></data>
+  <data name="InvalidDateRange" xml:space="preserve"><value>Дата начала должна быть не позже даты окончания.</value></data>
+  <data name="EquipmentLevel" xml:space="preserve"><value>Уровень оборудования {0}</value></data>
+  <data name="TwoYears" xml:space="preserve"><value>2 года</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Активный</value></data>
+  <data name="StatusFrozen" xml:space="preserve"><value>Заморожен</value></data>
+  <data name="StatusOrder" xml:space="preserve"><value>Заказ</value></data>
+  <data name="StatusWarranty" xml:space="preserve"><value>Гарантия</value></data>
+  <data name="StatusClosed" xml:space="preserve"><value>Закрыт</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Отменён</value></data>
+  <data name="StatusLost" xml:space="preserve"><value>Проигран</value></data>
+  <data name="StatusLostForAlt" xml:space="preserve"><value>Проигран ALT</value></data>
+  <data name="StatusTest" xml:space="preserve"><value>Тест</value></data>
+  <data name="StatusPattern" xml:space="preserve"><value>Шаблон</value></data>
 </root>

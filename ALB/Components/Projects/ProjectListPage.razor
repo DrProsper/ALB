@@ -1,5 +1,7 @@
 @attribute [Route(ProjectRoutes.List)]
 @attribute [Authorize]
+@using ALB.DataModel.Enums
+@implements IDisposable
 
 <PageTitle>@MainResources.Projects</PageTitle>
 <MudStack Class="alb-directory-page" Spacing="3">
@@ -23,11 +25,102 @@
     else
     {
         <form @onsubmit="SearchAsync" @onsubmit:preventDefault>
-            <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
-                <MudTextField T="string" Label="@DirectoryResources.Search" Placeholder="@ProjectResources.SearchHint"
-                              @bind-Value="SearchText" Immediate />
-                <ButtonFind ButtonType="ButtonType.Submit" />
-                <ButtonClearConditions Clicked="ClearAsync" />
+            <MudStack Spacing="2">
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="4">
+                        <MudSelect T="ProjectSearchMode" Label="@ProjectResources.SearchMode" @bind-Value="SearchMode">
+                            @foreach (var mode in SearchModes)
+                            {
+                                <MudSelectItem T="ProjectSearchMode" Value="mode">@ModeLabel(mode)</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                    @if (SearchMode == ProjectSearchMode.OrganizationCity)
+                    {
+                        <MudItem xs="12" sm="4">
+                            <MudTextField T="string" Label="@DirectoryResources.Organization" @bind-Value="Organization" Immediate Clearable />
+                        </MudItem>
+                        <MudItem xs="12" sm="4">
+                            <MudTextField T="string" Label="@AddressResources.City" @bind-Value="City" Immediate Clearable />
+                        </MudItem>
+                    }
+                    else
+                    {
+                        <MudItem xs="12" sm="8">
+                            <MudTextField T="string" Label="@(SearchMode == ProjectSearchMode.Text ? DirectoryResources.Search : ModeLabel(SearchMode))"
+                                          Placeholder="@(SearchMode == ProjectSearchMode.Text ? ProjectResources.SearchHint : null)"
+                                          @bind-Value="SearchText" Immediate Clearable />
+                        </MudItem>
+                    }
+                </MudGrid>
+                @if (ShowListFilters || ShowOwnerFilter)
+                {
+                    <MudExpansionPanels Dense Elevation="0">
+                        <MudExpansionPanel Text="@DirectoryResources.FilterResults" ExpandedChanged="LoadOptionsAsync">
+                            @if (OptionsError is not null)
+                            {
+                                <MudAlert Severity="Severity.Error">@OptionsError</MudAlert>
+                            }
+                            <MudGrid Spacing="2">
+                                @if (ShowOwnerFilter)
+                                {
+                                    <MudItem xs="12" sm="6" md="3">
+                                        <DirectoryLookupSelect Label="@ProjectResources.Owner" Options="@(SearchOptions?.Owners ?? [])"
+                                                               Disabled="@(SearchOptions is null)" @bind-Value="OwnerId" />
+                                    </MudItem>
+                                }
+                                @if (ShowListFilters)
+                                {
+                                    <MudItem xs="12" sm="6" md="3">
+                                        <MudSelect T="ProjectStatus?" Label="@MainResources.Status" Placeholder="@ProjectResources.AnyStatus"
+                                                   @bind-Value="Status" Clearable>
+                                            @foreach (var status in Statuses)
+                                            {
+                                                <MudSelectItem T="ProjectStatus?" Value="@((ProjectStatus?)status)">@StatusLabel(status)</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6" md="3">
+                                        <MudDatePicker Label="@ProjectResources.DateFrom" @bind-Date="From" Editable Clearable />
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6" md="3">
+                                        <MudDatePicker Label="@ProjectResources.DateTo" @bind-Date="To" Editable Clearable />
+                                    </MudItem>
+                                    <MudItem xs="12">
+                                        <MudStack Row AlignItems="AlignItems.Center" Wrap="Wrap.Wrap">
+                                            <MudCheckBox T="bool" Label="@ProjectResources.IncludeStandardStatuses" @bind-Value="IncludeStandardStatuses" />
+                                            @foreach (var period in DatePresets)
+                                            {
+                                                <MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="@(() => SetPeriod(period.Months))">@period.Label</MudButton>
+                                            }
+                                        </MudStack>
+                                    </MudItem>
+                                    @foreach (var level in EquipmentLevels)
+                                    {
+                                        <MudItem xs="12" sm="6" md="3">
+                                            <MudSelect T="int?" Label="@string.Format(ProjectResources.EquipmentLevel, level)"
+                                                       Value="@SelectedEquipment(level)" ValueChanged="@(value => SetEquipment(level, value))"
+                                                       Clearable Disabled="@(SearchOptions is null)">
+                                                @foreach (var option in EquipmentChoices(level))
+                                                {
+                                                    <MudSelectItem T="int?" Value="option.Id">@(option.Name ?? option.Id?.ToString())</MudSelectItem>
+                                                }
+                                            </MudSelect>
+                                        </MudItem>
+                                    }
+                                }
+                            </MudGrid>
+                            @if (LoadingOptions)
+                            {
+                                <MudProgressLinear Indeterminate />
+                            }
+                        </MudExpansionPanel>
+                    </MudExpansionPanels>
+                }
+                <MudStack Row Wrap="Wrap.Wrap">
+                    <ButtonFind ButtonType="ButtonType.Submit" />
+                    <ButtonClearConditions Clicked="ClearAsync" />
+                </MudStack>
             </MudStack>
         </form>
 
@@ -41,13 +134,23 @@
                 <MudTh>@MainResources.Project_no</MudTh>
                 <MudTh>@MainResources.Description</MudTh>
                 <MudTh>@DirectoryResources.Organization</MudTh>
+                <MudTh>@MainResources.Status</MudTh>
+                <MudTh>@ProjectResources.Owner</MudTh>
                 <MudTh>@MainResources.Date</MudTh>
                 <MudTh>@MainResources.Actions</MudTh>
             </HeaderContent>
             <RowTemplate Context="row">
                 <MudTd DataLabel="@MainResources.Project_no">@(row.DraftId.HasValue ? DirectoryResources.ProjectDraft : row.Number)</MudTd>
-                <MudTd DataLabel="@MainResources.Description">@row.Description</MudTd>
+                <MudTd DataLabel="@MainResources.Description">
+                    @if (!string.IsNullOrWhiteSpace(row.Nickname))
+                    {
+                        <MudText Typo="Typo.body2">@row.Nickname</MudText>
+                    }
+                    @row.Description
+                </MudTd>
                 <MudTd DataLabel="@DirectoryResources.Organization">@row.Organization</MudTd>
+                <MudTd DataLabel="@MainResources.Status">@(row.Status is { } status ? StatusLabel(status) : null)</MudTd>
+                <MudTd DataLabel="@ProjectResources.Owner">@row.Owner</MudTd>
                 <MudTd DataLabel="@MainResources.Date">@row.Date?.ToShortDateString()</MudTd>
                 <MudTd DataLabel="@MainResources.Actions">
                     <MudLink Href="@(row.DraftId is { } id ? ProjectRoutes.Draft(id) : ProjectRoutes.Imported(row.LegacyId!.Value))">

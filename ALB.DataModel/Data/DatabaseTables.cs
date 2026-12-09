@@ -13,6 +13,7 @@ internal static class DatabaseTables
     public const string Clients = "Clients";
     public const string ClientTranslations = "ClientTranslations";
     public const string Contacts = "Contacts";
+    public const string Projects = "Projects";
     public const string ContactTranslations = "ContactTranslations";
     public const string Languages = "Languages";
     public const string Users = "Users";

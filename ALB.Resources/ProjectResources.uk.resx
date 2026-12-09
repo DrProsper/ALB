@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="SearchHint" xml:space="preserve"><value>Номер проєкту, назва чернетки або опис</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Номер, назва або опис</value></data>
   <data name="LegacyProject" xml:space="preserve"><value>Проєкт з ALBASE</value></data>
   <data name="LegacyReadOnly" xml:space="preserve"><value>У картці показано перенесені дані. Редагування в ALB недоступне.</value></data>
   <data name="Owner" xml:space="preserve"><value>Власник</value></data>
@@ -13,4 +13,29 @@
   <data name="BackToProjects" xml:space="preserve"><value>До списку проєктів</value></data>
   <data name="SelectParticipants" xml:space="preserve"><value>Вибрати організацію та контакт</value></data>
   <data name="CreateOnly" xml:space="preserve"><value>Ви можете створити чернетку, але не маєте права переглядати проєкти.</value></data>
+  <data name="SearchMode" xml:space="preserve"><value>Режим пошуку</value></data>
+  <data name="QuickSearch" xml:space="preserve"><value>Швидкий пошук</value></data>
+  <data name="Nickname" xml:space="preserve"><value>Назва проєкту</value></data>
+  <data name="Configuration" xml:space="preserve"><value>Конфігурація</value></data>
+  <data name="OrganizationCity" xml:space="preserve"><value>Організація та місто</value></data>
+  <data name="MixNumber" xml:space="preserve"><value>Номер MIX</value></data>
+  <data name="SharkId" xml:space="preserve"><value>Shark ID</value></data>
+  <data name="DateFrom" xml:space="preserve"><value>Дата проєкту з</value></data>
+  <data name="DateTo" xml:space="preserve"><value>Дата проєкту до</value></data>
+  <data name="AnyStatus" xml:space="preserve"><value>Будь-який статус</value></data>
+  <data name="IncludeStandardStatuses" xml:space="preserve"><value>Включити всі статуси крім «Тест» і «Шаблон»</value></data>
+  <data name="InvalidSearchNumber" xml:space="preserve"><value>Введіть цілий номер, використовуючи лише цифри.</value></data>
+  <data name="InvalidDateRange" xml:space="preserve"><value>Дата початку має бути не пізнішою за дату завершення.</value></data>
+  <data name="EquipmentLevel" xml:space="preserve"><value>Рівень обладнання {0}</value></data>
+  <data name="TwoYears" xml:space="preserve"><value>2 роки</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Активний</value></data>
+  <data name="StatusFrozen" xml:space="preserve"><value>Заморожено</value></data>
+  <data name="StatusOrder" xml:space="preserve"><value>Замовлення</value></data>
+  <data name="StatusWarranty" xml:space="preserve"><value>Гарантія</value></data>
+  <data name="StatusClosed" xml:space="preserve"><value>Закрито</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Скасовано</value></data>
+  <data name="StatusLost" xml:space="preserve"><value>Програно</value></data>
+  <data name="StatusLostForAlt" xml:space="preserve"><value>Програно ALT</value></data>
+  <data name="StatusTest" xml:space="preserve"><value>Тест</value></data>
+  <data name="StatusPattern" xml:space="preserve"><value>Шаблон</value></data>
 </root>

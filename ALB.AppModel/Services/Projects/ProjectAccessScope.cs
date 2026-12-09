@@ -1,12 +1,12 @@
 using ALB.AppModel.Services.Users;
-using ALB.DataModel.ClientModels;
+using ALB.DataModel.ProjectModels;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
 using System.Security.Claims;
 
 namespace ALB.AppModel.Services.Projects;
 
-internal sealed record ProjectAccessScope(Guid ActorId, bool ViewOthers, bool CanCreate, bool IsRoot)
+internal sealed record ProjectAccessScope(Guid ActorId, bool ViewOthers, bool CanCreate, bool IsSuperuser)
 {
     public static async Task<ProjectAccessScope> RequireAsync(ClaimsPrincipal principal, IAuthUser authUser, string right)
     {
@@ -21,17 +21,14 @@ internal sealed record ProjectAccessScope(Guid ActorId, bool ViewOthers, bool Ca
             throw new ProjectOperationException(AdminResources.UserProfileRequired);
 
         return new(user.UserId, DirectoryRights.Allows(principal, DirectoryRights.OtherProjects),
-            DirectoryRights.Allows(principal, DirectoryRights.CreateProject), principal.IsInRole(DirectoryRights.RootRole));
+            DirectoryRights.Allows(principal, DirectoryRights.CreateProject), DirectoryRights.IsSuperuser(principal));
     }
 
-    public IQueryable<ProjectDraft> VisibleDrafts(IQueryable<ProjectDraft> query) =>
+    public IQueryable<Project> VisibleProjects(IQueryable<Project> query) =>
         query.Where(p => !p.IsDeleted && (ViewOthers || p.OwnerId == ActorId));
 
-    public IQueryable<DirectoryBusinessReference> VisibleReferences(IQueryable<DirectoryBusinessReference> query) =>
-        query.Where(p => p.Kind == DirectoryReferenceKind.Project && (ViewOthers || p.OwnerId == ActorId));
-
-    // ViewOthers не даёт права правки; исключение для Root определено общим правилом Р01.
-    public bool CanEditDraft(Guid ownerId) => CanCreate && (ownerId == ActorId || IsRoot);
+    // Для правки чужого черновика применяются полномочия суперадминистратора по Р01.
+    public bool CanEditDraft(Guid ownerId) => CanCreate && (ownerId == ActorId || IsSuperuser);
 }
 
 public sealed class ProjectOperationException(string message) : InvalidOperationException(message);

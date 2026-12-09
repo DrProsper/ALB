@@ -1,64 +1,44 @@
 using ALB.AppModel.Models.ClientModels;
 using ALB.AppModel.Models.ProjectModels;
 using ALB.AppModel.Services.Clients;
-using ALB.AppModel.Services.Common;
 using ALB.AppModel.Services.Users;
-using ALB.CommonLibrary;
 using ALB.DataModel.ClientModels;
 using ALB.DataModel.Data;
 using ALB.DataModel.Enums;
 using ALB.DataModel.Localization;
+using ALB.DataModel.ProjectModels;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
 using Microsoft.EntityFrameworkCore;
 
 namespace ALB.AppModel.Services.Projects;
 
-public sealed class ProjectService(IDbContextFactory<AlbDbContext> contextFactory, ClientDirectoryService directory,
+public sealed partial class ProjectService(IDbContextFactory<AlbDbContext> contextFactory, ClientDirectoryService directory,
     IAuthUser authUser)
 {
     public async Task<ProjectPermissions> GetPermissionsAsync()
     {
         var principal = await directory.GetPrincipalAsync();
-        return new(ProjectAccess.CanView(principal), DirectoryRights.Allows(principal, DirectoryRights.CreateProject));
+        return new(ProjectAccess.CanView(principal), DirectoryRights.Allows(principal, DirectoryRights.CreateProject),
+            DirectoryRights.Allows(principal, DirectoryRights.OtherProjects));
     }
 
-    public async Task<ListData<ProjectListRow>> SearchAsync(string? search, LanguageId language, int offset, int limit,
+    public async Task<IReadOnlyList<ProjectHistoryRow>> GetHistoryAsync(Guid clientId, Guid? contactId,
         CancellationToken cancellationToken = default)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(offset);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(limit);
-        var scope = await RequireAccessAsync(DirectoryRights.ViewProjects);
+        var scope = await RequireAccessAsync(DirectoryRights.ProjectHistory);
         await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
-        var drafts = scope.VisibleDrafts(db.ProjectDrafts.AsNoTracking());
-        var history = scope.VisibleReferences(db.DirectoryBusinessReferences.AsNoTracking());
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var pattern = DirectorySearch.ContainsPattern(search);
-            drafts = drafts.Where(p => EF.Functions.ILike(p.Title, pattern, @"\"));
-            history = history.Where(p => EF.Functions.ILike(p.Number, pattern, @"\") ||
-                EF.Functions.ILike(p.Description!, pattern, @"\"));
-        }
-
-        // GUID черновика и ключ ALBASE различаются; объединяем только поля для списка, не сущности.
-        var rows = drafts.Select(p => new ProjectListItem
-            {
-                DraftId = p.Id, LegacyId = null, Number = null, Description = p.Title, ClientId = p.ClientId,
-                Date = DateOnly.FromDateTime(p.CreateTime)
-            })
-            .Concat(history.Select(p => new ProjectListItem
-            {
-                DraftId = null, LegacyId = p.LegacyId, Number = p.Number, Description = p.Description,
-                ClientId = p.ClientId, Date = p.Date
-            }));
-        var total = await rows.CountAsync(cancellationToken);
-        var clients = ClientDirectoryService.ClientRows(db.Clients.AsNoTracking(), language);
-        var items = await rows.OrderByDescending(p => p.Date.HasValue).ThenByDescending(p => p.Date)
-            .ThenByDescending(p => p.LegacyId).ThenBy(p => p.DraftId).Skip(offset).Take(limit)
-            .Select(p => new ProjectListRow(p.DraftId, p.LegacyId, p.Number, p.Description,
-                clients.Where(c => c.Id == p.ClientId).Select(c => c.Name).FirstOrDefault(), p.Date))
+        var family = await db.Clients.Where(c => c.Id == clientId)
+            .Select(c => c.ParentId ?? c.Id).SingleAsync(cancellationToken);
+        var projects = scope.VisibleProjects(db.Projects.AsNoTracking())
+            .Where(p => (contactId == null || p.ContactId == contactId) &&
+                (p.LegacyId == null ? p.ClientId == clientId :
+                    db.Clients.Any(c => c.Id == p.ClientId && (c.Id == family || c.ParentId == family))));
+        return await ProjectRows(projects)
+            .OrderByDescending(p => p.Date.HasValue).ThenByDescending(p => p.Date).ThenBy(p => p.Id)
+            .Select(p => new ProjectHistoryRow(p.Id, p.LegacyId, p.Number ?? p.Description ?? string.Empty,
+                p.LegacyId.HasValue ? p.Description : p.Notes, p.Date, p.DraftCreatedAt))
             .ToListAsync(cancellationToken);
-        return new ListData<ProjectListRow> { Items = items, TotalItems = total };
     }
 
     public async Task<ProjectParticipants> GetSelectionAsync(ClientContactSelection selection, LanguageId language,
@@ -78,15 +58,16 @@ public sealed class ProjectService(IDbContextFactory<AlbDbContext> contextFactor
     {
         var scope = await RequireAccessAsync(DirectoryRights.ViewProjects);
         await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
-        var row = await scope.VisibleDrafts(db.ProjectDrafts.AsNoTracking())
-            .Where(p => p.Id == id)
+        var row = await scope.VisibleProjects(db.Projects.AsNoTracking())
+            .Where(p => p.Id == id && p.LegacyId == null)
             .Select(p => new { p.Id, p.Title, p.Notes, p.ClientId, p.ContactId, p.OwnerId,
                 Owner = p.Owner.UserName, p.CreateTime, p.Xmin })
             .SingleOrDefaultAsync(cancellationToken);
         if (row is null) return null;
 
         var participants = await ReadParticipantsAsync(db, row.ClientId, row.ContactId, language, cancellationToken);
-        return new(row.Id, row.Title, row.Notes, participants, row.Owner, row.CreateTime, row.Xmin, scope.CanEditDraft(row.OwnerId));
+        return new(row.Id, row.Title ?? string.Empty, row.Notes, participants, row.Owner, row.CreateTime, row.Xmin,
+            scope.CanEditDraft(row.OwnerId));
     }
 
     public async Task UpdateDraftAsync(Guid id, uint version, string title, string? notes,
@@ -95,7 +76,8 @@ public sealed class ProjectService(IDbContextFactory<AlbDbContext> contextFactor
         var scope = await RequireAccessAsync(DirectoryRights.ViewProjects);
         if (!scope.CanCreate) throw new ProjectOperationException(DirectoryResources.DirectoryAccessDenied);
         await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
-        var draft = await scope.VisibleDrafts(db.ProjectDrafts).SingleOrDefaultAsync(p => p.Id == id, cancellationToken);
+        var draft = await scope.VisibleProjects(db.Projects)
+            .SingleOrDefaultAsync(p => p.Id == id && p.LegacyId == null, cancellationToken);
         if (draft is null) throw new ProjectOperationException(ErrorMessagesResources.RecordNotFound);
         if (!scope.CanEditDraft(draft.OwnerId))
             throw new ProjectOperationException(DirectoryResources.DirectoryAccessDenied);
@@ -117,7 +99,7 @@ public sealed class ProjectService(IDbContextFactory<AlbDbContext> contextFactor
     {
         var scope = await RequireAccessAsync(DirectoryRights.ViewProjects);
         await using var db = await contextFactory.CreateDbContextAsync(cancellationToken);
-        var row = await scope.VisibleReferences(db.DirectoryBusinessReferences.AsNoTracking())
+        var row = await ProjectRows(scope.VisibleProjects(db.Projects.AsNoTracking()))
             .Where(p => p.LegacyId == id)
             .Select(p => new { p.Number, p.Description, p.ClientId, p.ContactId, p.Date,
                 Owner = db.Users.Where(u => u.UserId == p.OwnerId).Select(u => u.UserName).FirstOrDefault() })
@@ -125,8 +107,25 @@ public sealed class ProjectService(IDbContextFactory<AlbDbContext> contextFactor
         if (row is null) return null;
 
         var participants = await ReadParticipantsAsync(db, row.ClientId, row.ContactId, language, cancellationToken);
-        return new(row.Number, row.Description, participants, row.Owner, row.Date);
+        return new(row.Number ?? string.Empty, row.Description, participants, row.Owner, row.Date);
     }
+
+    private static IQueryable<ProjectListItem> ProjectRows(IQueryable<Project> projects) =>
+        projects.Select(p => new ProjectListItem
+        {
+            Id = p.Id,
+            LegacyId = p.LegacyId,
+            ClientId = p.ClientId,
+            ContactId = p.ContactId,
+            OwnerId = p.OwnerId,
+            Number = p.ProjectNumber.HasValue ? (p.Prefix ?? string.Empty).Trim() + p.ProjectNumber.Value.ToString() : null,
+            Nickname = p.LegacyId.HasValue ? p.Title : null,
+            Description = p.LegacyId.HasValue ? p.Instruments : p.Title,
+            Status = p.Status,
+            Notes = p.Notes,
+            Date = p.LegacyId.HasValue ? p.ProjectDate : DateOnly.FromDateTime(p.CreateTime),
+            DraftCreatedAt = p.LegacyId.HasValue ? null : p.CreateTime
+        });
 
     private async Task<ProjectAccessScope> RequireAccessAsync(string right) =>
         await ProjectAccessScope.RequireAsync(await directory.GetPrincipalAsync(), authUser, right);
@@ -147,11 +146,17 @@ public sealed class ProjectService(IDbContextFactory<AlbDbContext> contextFactor
 
     private sealed class ProjectListItem
     {
-        public Guid? DraftId { get; init; }
+        public Guid Id { get; init; }
         public int? LegacyId { get; init; }
         public Guid? ClientId { get; init; }
+        public Guid? ContactId { get; init; }
+        public Guid OwnerId { get; init; }
         public string? Number { get; init; }
+        public string? Nickname { get; init; }
         public string? Description { get; init; }
+        public ProjectStatus? Status { get; init; }
+        public string? Notes { get; init; }
         public DateOnly? Date { get; init; }
+        public DateTime? DraftCreatedAt { get; init; }
     }
 }

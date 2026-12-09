@@ -1,3 +1,5 @@
+using ALB.DataModel.ProjectModels;
+
 namespace ALB.DataModel.Data;
 
 public class AlbDbContext : DbContext
@@ -48,7 +50,7 @@ public class AlbDbContext : DbContext
     public DbSet<ClientReviewAssignment> ClientReviewAssignments { get; set; } = null!;
     public DbSet<DirectoryAuditEntry> DirectoryAuditEntries { get; set; } = null!;
     public DbSet<DirectoryBusinessReference> DirectoryBusinessReferences => Set<DirectoryBusinessReference>();
-    public DbSet<ProjectDraft> ProjectDrafts => Set<ProjectDraft>();
+    public DbSet<Project> Projects => Set<Project>();
     public DbSet<CompetitorMatrixCaption> CompetitorMatrixCaptions => Set<CompetitorMatrixCaption>();
 
     public virtual DbSet<User> Users { get; set; } = null!;
@@ -63,6 +65,7 @@ public class AlbDbContext : DbContext
         modelBuilder.ConfigureAddressModel();
         modelBuilder.ConfigureClientModel();
         modelBuilder.ConfigureDirectoryWorkspace();
+        modelBuilder.ConfigureProjects();
 
         modelBuilder.Entity<User>(entity =>
         {

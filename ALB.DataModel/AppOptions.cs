@@ -10,5 +10,5 @@ public static class AppOptions
     public const LanguageId DefaultLanguage = LanguageId.Russian;
 
     public const string PagerSuffix = "Pager";
-    public const string AdminRole = "Guru";
+    public const string AdminRole = ALB.CommonLibrary.AlbRoleNames.Administrator;
 }

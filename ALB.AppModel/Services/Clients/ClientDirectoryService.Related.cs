@@ -1,9 +1,9 @@
 using ALB.AppModel.Models.ClientModels;
 using ALB.AppModel.Services.Projects;
-using ALB.DataModel;
 using ALB.DataModel.ClientModels;
 using ALB.DataModel.Data;
 using ALB.DataModel.Enums;
+using ALB.DataModel.ProjectModels;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
 using Microsoft.EntityFrameworkCore;
@@ -16,30 +16,14 @@ public sealed partial class ClientDirectoryService
 
     public async Task<IReadOnlyList<DirectoryBusinessReference>> GetReferencesAsync(Guid clientId, Guid? contactId, DirectoryReferenceKind kind)
     {
+        if (kind == DirectoryReferenceKind.Project) throw new ArgumentOutOfRangeException(nameof(kind));
         var principal = await GetPrincipalAsync();
         if (principal.Identity?.IsAuthenticated != true) throw new InvalidOperationException(DirectoryResources.DirectoryAccessDenied);
         await using var db = await contextFactory.CreateDbContextAsync();
         var rows = db.DirectoryBusinessReferences.AsNoTracking().Where(r => r.Kind == kind);
-        if (kind == DirectoryReferenceKind.Project)
-        {
-            var scope = await ProjectAccessScope.RequireAsync(principal, authUser, DirectoryRights.ProjectHistory);
-            rows = scope.VisibleReferences(rows);
-            var family = await db.Clients.Where(c => c.Id == clientId).Select(c => c.ParentId ?? c.Id).SingleAsync();
-            rows = rows.Where(r => r.ClientId.HasValue && db.Clients.Any(c => c.Id == r.ClientId && (c.Id == family || c.ParentId == family)));
-        }
-        else
-            rows = rows.Where(r => r.ClientId == clientId || kind == DirectoryReferenceKind.Contract && r.LegacyId == ContractPlaceholder);
+        rows = rows.Where(r => r.ClientId == clientId || kind == DirectoryReferenceKind.Contract && r.LegacyId == ContractPlaceholder);
         if (contactId.HasValue) rows = rows.Where(r => r.ContactId == contactId);
         return await rows.OrderByDescending(r => r.Date).ThenByDescending(r => r.LegacyId).ToListAsync();
-    }
-
-    public async Task<IReadOnlyList<ProjectDraft>> GetProjectDraftsAsync(Guid clientId, Guid? contactId)
-    {
-        var scope = await ProjectAccessScope.RequireAsync(await GetPrincipalAsync(), authUser, DirectoryRights.ProjectHistory);
-        await using var db = await contextFactory.CreateDbContextAsync();
-        return await scope.VisibleDrafts(db.ProjectDrafts.AsNoTracking())
-            .Where(p => p.ClientId == clientId && (contactId == null || p.ContactId == contactId))
-            .OrderByDescending(p => p.CreateTime).ToListAsync();
     }
 
     public async Task<Guid> StartProjectAsync(ClientContactSelection selection, string title, string? notes,
@@ -53,9 +37,9 @@ public sealed partial class ClientDirectoryService
         // Повторная проверка под блокировкой не даёт сохранить выбор, устаревший после открытия формы.
         await LockDirectoryAsync(db, cancellationToken);
         await RequireActiveProjectSelectionAsync(db, selection, cancellationToken);
-        var draft = new ProjectDraft { Id = Guid.NewGuid(), ClientId = selection.ClientId, ContactId = selection.ContactId,
+        var draft = new Project { Id = Guid.NewGuid(), ClientId = selection.ClientId, ContactId = selection.ContactId,
             AuthorId = actor, OwnerId = actor, Title = name, Notes = Clean(notes) };
-        db.ProjectDrafts.Add(draft);
+        db.Projects.Add(draft);
         AddAudit(db, actor, draft.Id, TableId.Projects, DirectoryAuditAction.Add);
         await NotifySubscribersAsync(db, selection.ClientId, DirectorySubscriptionKind.NewProject, draft.Id, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
@@ -85,7 +69,7 @@ public sealed partial class ClientDirectoryService
     public async Task SaveMatrixCaptionsAsync(IReadOnlyCollection<CompetitorMatrixCaption> captions)
     {
         var principal = await GetPrincipalAsync();
-        if (!principal.IsInRole(AppOptions.AdminRole) && !principal.IsInRole(DirectoryRights.RootRole))
+        if (!DirectoryRights.IsSuperuser(principal))
             throw new InvalidOperationException(DirectoryResources.DirectoryAccessDenied);
         await using var db = await contextFactory.CreateDbContextAsync();
         await using var transaction = await db.Database.BeginTransactionAsync();

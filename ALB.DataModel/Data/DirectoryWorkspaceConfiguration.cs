@@ -11,11 +11,6 @@ internal static class DirectoryWorkspaceConfiguration
             entity.HasOne<Contact>().WithMany().HasForeignKey(x => x.ContactId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne<User>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Restrict);
         });
-        builder.Entity<ProjectDraft>(entity =>
-        {
-            entity.HasOne<Client>().WithMany().HasForeignKey(x => x.ClientId).OnDelete(DeleteBehavior.Restrict);
-            entity.HasOne<Contact>().WithMany().HasForeignKey(x => x.ContactId).OnDelete(DeleteBehavior.Restrict);
-        });
         builder.Entity<CompetitorMatrixCaption>().HasKey(x => new { x.Axis, x.Position });
         builder.Entity<DirectoryLookup>(entity =>
         {
