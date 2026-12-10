@@ -19,4 +19,16 @@ internal static class DatabaseTables
     public const string Users = "Users";
     public const string UserNames = "UserNames";
     public const string UserStorages = "UserStorages";
+    public const string PriceCurrencies = "PriceCurrencies";
+    public const string PriceSuppliers = "PriceSuppliers";
+    public const string PriceSupplierTranslations = "PriceSupplierTranslations";
+    public const string PriceUnits = "PriceUnits";
+    public const string PriceUnitTranslations = "PriceUnitTranslations";
+    public const string PriceTaxCodes = "PriceTaxCodes";
+    public const string PriceGroups = "PriceGroups";
+    public const string PriceProducts = "PriceProducts";
+    public const string PriceProductTranslations = "PriceProductTranslations";
+    public const string PriceBundleComponents = "PriceBundleComponents";
+    public const string PriceWeights = "PriceWeights";
+    public const string PriceBrokerAssignments = "PriceBrokerAssignments";
 }

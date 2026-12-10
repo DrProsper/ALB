@@ -21,10 +21,11 @@ public static class DirectoryRights
     public const string ProjectHistory = "Projects.ViewHistory";
     public const string OtherProjects = "Projects.ViewOthers";
     public const string CreateProject = "Projects.Add";
+    public const string CheckPrice = "PriceList.CanCheck";
     public static IReadOnlyList<string> ModuleRoles { get; } = Array.AsReadOnly(new[]
     {
         EditAddress, Edit, Checked, ExportList, ExportMailing, ExportEvent, ExportShark, Review, AssignSubscriptions,
-        ViewProjects, ProjectHistory, OtherProjects, CreateProject
+        ViewProjects, ProjectHistory, OtherProjects, CreateProject, CheckPrice
     });
 
     // По Р01 роль Guru сама даёт полный доступ. Root сохраняется для ранее выданных назначений.

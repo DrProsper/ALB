@@ -1,8 +1,9 @@
-﻿@using ALB.Components.Admin
+@using ALB.Components.Admin
 
 @using ALB.AppModel.Services.Projects
 @using ALB.Components.Clients
 @using ALB.Components.Projects
+@using ALB.Components.Prices
 @using ALB.IdentityModel.Services
 
 <MudNavMenu>
@@ -29,6 +30,9 @@
                     @MainResources.Projects
                 </MudNavLink>
             }
+            <MudNavLink Href="@PriceRoutes.List" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.PriceChange">
+                @PriceResources.Title
+            </MudNavLink>
             <MudNavGroup Title="Account" Expanded="@(_section == "Account")" ExpandIcon="@Icons.Material.Filled.ExpandMore">
                 <MudNavLink Href="Account/Manage" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.List">
                     Manage

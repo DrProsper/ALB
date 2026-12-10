@@ -1,0 +1,88 @@
+@attribute [Route(PriceRoutes.ProductPattern)]
+@attribute [Authorize]
+@implements IDisposable
+@inject PriceHistoryReader History
+
+<PageTitle>@(Item?.Product.Code ?? PriceResources.Details)</PageTitle>
+@if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+@if (Item is { Product: var p } item)
+{
+    <MudStack Spacing="3" Class="alb-directory-page">
+        <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+            <MudButton Href="@(p.GroupId.HasValue ? PriceRoutes.Group(p.GroupId.Value) : PriceRoutes.List)" StartIcon="@Icons.Material.Filled.ArrowBack">
+                @(item.Group ?? PriceResources.Groups)
+            </MudButton>
+            <MudText Typo="Typo.h4" HtmlTag="h1">@p.Code</MudText>
+            <MudText>@(p.IsBundle == true ? PriceResources.Bundle : p.IsImport == false ? "DDP" : "NET")</MudText>
+            @if (p.IsClosed == true) { <MudChip T="string">@PriceResources.Closed</MudChip> }
+            <MudButton Href="@(PriceRoutes.Product(p.Id) + "/Edit")">@PriceResources.Edit</MudButton>
+            <MudButton Href="@PriceRoutes.Copy(p.Id)">@PriceResources.SaveAs</MudButton>
+        </MudStack>
+        <MudText Typo="Typo.h6">@p.ShortDescription</MudText>
+        <MudText>@p.LongDescription</MudText>
+        <dl class="price-fields">
+            <dt>@PriceResources.Supplier</dt><dd>@item.Supplier</dd><dt>@PriceResources.Article</dt><dd>@p.Article</dd>
+            <dt>@PriceResources.OriginalCode</dt><dd>@p.OriginalCode</dd>
+            <dt>@PriceResources.Base</dt><dd>@p.BasePrice @item.Currency</dd><dt>@PriceResources.Special</dt><dd>@p.SpecialPrice @item.Currency</dd>
+            <dt>NET</dt><dd>@p.NetPrice @item.Currency</dd><dt>CIP</dt><dd>@p.CipPrice @item.Currency</dd>
+            <dt>@PriceResources.Discount</dt><dd>@p.Discount</dd><dt>@PriceResources.Markup</dt><dd>@p.ExtraCharge</dd>
+            <dt>@PriceResources.ICB</dt><dd>@p.IcbDiscount</dd><dt>@PriceResources.MinProfit</dt><dd>@p.MinimumProfit</dd>
+            <dt>@PriceResources.PriceDate</dt><dd>@p.PriceDate</dd><dt>@PriceResources.Previous</dt><dd>@p.PreviousBasePrice @item.Currency @p.PreviousPriceDate</dd>
+            <dt>@PriceResources.TaxCode</dt><dd>@(item.TaxCode ?? p.LegacyTaxCodeId?.ToString())</dd><dt>@PriceResources.Duty</dt><dd>@p.DutyPercent</dd>
+            <dt>@PriceResources.Unit</dt><dd>@item.Unit</dd><dt>@PriceResources.Weight</dt><dd>@string.Join(", ", item.Weights)</dd>
+            <dt>@PriceResources.CountryOfOrigin</dt><dd>@item.Country</dd>
+        </dl>
+        @if (!string.IsNullOrWhiteSpace(p.Details)) { <MudText>@p.Details</MudText> }
+        @if (p.IsBlocked == true || p.NeedsCheck == true)
+        {
+            <MudText>@(p.NeedsCheck == true ? PriceResources.NeedsCheck : PriceResources.Checked)</MudText>
+            <AuthorizeView Context="auth">
+                @if (DirectoryRights.Allows(auth.User, DirectoryRights.CheckPrice))
+                {
+                    @if (p.NeedsCheck == true) { <MudButton OnClick="() => ChangeReviewAsync(false)">@PriceResources.Check</MudButton> }
+                    @if (p.IsBlocked == true) { <MudButton OnClick="() => ChangeReviewAsync(true)">@PriceResources.Unlock</MudButton> }
+                }
+            </AuthorizeView>
+        }
+        @if (!string.IsNullOrEmpty(p.CurrentShortDescription) || !string.IsNullOrEmpty(p.CurrentLongDescription))
+        {
+            <MudText Typo="Typo.subtitle2">@PriceResources.CurrentText</MudText>
+            <MudText>@p.CurrentShortDescription</MudText><MudText>@p.CurrentLongDescription</MudText>
+        }
+        @foreach (var tr in item.Translations.Where(t => !string.IsNullOrEmpty(t.ShortDescription) || !string.IsNullOrEmpty(t.LongDescription)))
+        {
+            <MudText Typo="Typo.subtitle2">@(Languages.List.TryGetValue(tr.LanguageId, out var language) ? language.Name : tr.LanguageId.ToString())</MudText>
+            <MudText>@tr.ShortDescription</MudText><MudText>@tr.LongDescription</MudText>
+        }
+        @if (p.IsBundle == true || item.Components.Count > 0)
+        {
+            <MudText Typo="Typo.h6">@PriceResources.Components</MudText>
+            <MudTable Items="item.Components" T="BundleRow" Dense>
+                <HeaderContent><MudTh>@PriceResources.Code</MudTh><MudTh>@MainResources.Description</MudTh><MudTh>@PriceResources.Base</MudTh></HeaderContent>
+                <RowTemplate Context="part">
+                    <MudTd>@if (part.Id is int id) { <MudLink Href="@PriceRoutes.Product(id)">@part.Code</MudLink> } else { @part.Code }</MudTd>
+                    <MudTd>@part.Description</MudTd><MudTd>@part.Base</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+            </MudTable>
+        }
+        <PriceJournal @key="p.Id" Product="@p.Id" />
+        <MudText Typo="Typo.h6">@PriceResources.History</MudText>
+        <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+            <MudDatePicker Label="@PriceResources.AsOf" @bind-Date="Day" Clearable />
+            <MudButton OnClick="() => ReadHistoryAsync(true)" Disabled="@(HistoryBusy || Day is null)">@PriceResources.AsOf</MudButton>
+            <MudButton OnClick="() => ReadHistoryAsync(false)" Disabled="HistoryBusy">@PriceResources.AllHistory</MudButton>
+        </MudStack>
+        @if (HistoryError) { <MudAlert Severity="Severity.Warning">@PriceResources.ArchiveError</MudAlert> }
+        @if (Points is not null)
+        {
+            <MudTable Items="Points" T="PricePoint" Dense>
+                <HeaderContent><MudTh>@PriceResources.DateSnapshot</MudTh><MudTh>@PriceResources.Snapshot</MudTh><MudTh>@PriceResources.PriceDate</MudTh><MudTh>@PriceResources.Base</MudTh><MudTh>@PriceResources.Special</MudTh></HeaderContent>
+                <RowTemplate Context="pt"><MudTd>@pt.SnapshotDate</MudTd><MudTd>@pt.SnapshotId</MudTd><MudTd>@pt.PriceDate</MudTd><MudTd>@pt.Base</MudTd><MudTd>@pt.Special</MudTd></RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+                <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+            </MudTable>
+        }
+    </MudStack>
+}
+else if (Error is null) { <MudProgressLinear Indeterminate /> }

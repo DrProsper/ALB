@@ -3,6 +3,7 @@
 - [Каталог сервисов и методов](Services.md)
 - [Методы справочника клиентов и контактов](Client_Directory_Service.md)
 - [Сервис Projects](Services.md#projects)
+- [Каталог и ручное редактирование прайса](Services.md#prices)
 - [Серверная виртуализация и общий буфер](Virtual_Grids.md)
 
 ## Улицы, организации и контакты
@@ -28,3 +29,7 @@
 Настройки темы и отображения хранятся по прикладному `UserId`. Кэш также учитывает `UserId`. Для сеанса без профиля текущие настройки живут в пределах сеанса. Редакторы страны, региона и города получают автора и владельца через `IAuthUser` и показывают ошибку при отсутствии профиля. Выбранная через интерфейс локаль записывается по `UserId` до HTTP-перехода, который обновляет cookie. [Хранилище](../../ALB.AppModel/Services/Storage/LocalStorage.cs) · [Редактор города](../../ALB.AppModel/Models/AddressModels/CityEditModel.cs) · [Переключение языка](../../ALB/Components/Layout/ChangeLanguage.razor.cs)
 
 Для проверки настройку `ShowDeletedRecords` можно задать по прикладному GUID и войти с изменённым логином. Переключатель в раскладке должен принять значение из этого профиля. [Сценарий проверки](../ALB/Admin.md#проверка)
+
+## Обновление NuGet
+
+ASP.NET Core Components, Components.Authorization и EF Core обновлены до `10.0.16`, Http.Abstractions до `2.3.15`. Версии платформенных пакетов согласованы для .NET 10. Проверка: `dotnet build ALB.sln --disable-build-servers -v quiet` завершилась без ошибок.

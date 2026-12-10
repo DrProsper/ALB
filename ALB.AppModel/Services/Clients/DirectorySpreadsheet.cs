@@ -17,7 +17,7 @@ internal static class DirectorySpreadsheet
     private const string ContactHeaderStyle = "1";
     private const string OrganizationHeaderStyle = "2";
 
-    public static DirectoryFile Create(string name, string[] headers, IEnumerable<string?[]> rows, string? caption = null, bool organizationList = false)
+    public static DirectoryFile Create(string name, string[] headers, IEnumerable<string?[]> rows, string? caption = null, bool organizationList = false, int? numericColumn = null)
     {
         using var buffer = new MemoryStream();
         using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
@@ -82,7 +82,7 @@ internal static class DirectorySpreadsheet
             var headerStyle = organizationList ? OrganizationHeaderStyle : ContactHeaderStyle;
             if (caption is not null) WriteRow(xml, [caption], headerStyle);
             WriteRow(xml, headers, headerStyle);
-            foreach (var row in rows) WriteRow(xml, row);
+            foreach (var row in rows) WriteRow(xml, row, numericColumn: numericColumn);
             xml.WriteEndElement();
             xml.WriteEndElement();
         }
@@ -95,7 +95,7 @@ internal static class DirectorySpreadsheet
         output.Write(xml);
     }
 
-    private static void WriteRow(XmlWriter xml, string?[] values, string? style = null)
+    private static void WriteRow(XmlWriter xml, string?[] values, string? style = null, int? numericColumn = null)
     {
         xml.WriteStartElement("row", SheetNamespace);
         if (style is not null)
@@ -103,9 +103,17 @@ internal static class DirectorySpreadsheet
             xml.WriteAttributeString("ht", "20");
             xml.WriteAttributeString("customHeight", "1");
         }
-        foreach (var value in values)
+        for (var index = 0; index < values.Length; index++)
         {
+            var value = values[index];
             xml.WriteStartElement("c", SheetNamespace);
+            if (index == numericColumn && double.TryParse(value, System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out var number) && double.IsFinite(number))
+            {
+                xml.WriteElementString("v", SheetNamespace, XmlConvert.ToString(number));
+                xml.WriteEndElement();
+                continue;
+            }
             if (style is not null) xml.WriteAttributeString("s", style);
             // Телефоны, коды и строки с '=' сохраняем текстом, чтобы Excel не менял их и не выполнял формулы.
             xml.WriteAttributeString("t", "inlineStr");

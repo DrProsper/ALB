@@ -6,9 +6,3 @@
 @* Новые параметры маршрута получают отдельную форму и отменяют работу предыдущей. *@
 <ProjectDraftForm @key="(DraftId, ClientId, ContactId)" DraftId="@DraftId"
                   InitialClientId="@ClientId" InitialContactId="@ContactId" />
-
-@code {
-    [Parameter] public Guid? DraftId { get; set; }
-    [SupplyParameterFromQuery(Name = ProjectRoutes.ClientIdParameter)] private string? ClientId { get; set; }
-    [SupplyParameterFromQuery(Name = ProjectRoutes.ContactIdParameter)] private string? ContactId { get; set; }
-}

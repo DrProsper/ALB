@@ -1,3 +1,4 @@
+using ALB.DataModel.PriceModels;
 using ALB.DataModel.ProjectModels;
 
 namespace ALB.DataModel.Data;
@@ -51,6 +52,20 @@ public class AlbDbContext : DbContext
     public DbSet<DirectoryAuditEntry> DirectoryAuditEntries { get; set; } = null!;
     public DbSet<DirectoryBusinessReference> DirectoryBusinessReferences => Set<DirectoryBusinessReference>();
     public DbSet<Project> Projects => Set<Project>();
+    public DbSet<PriceCurrency> PriceCurrencies => Set<PriceCurrency>();
+    public DbSet<PriceSupplier> PriceSuppliers => Set<PriceSupplier>();
+    public DbSet<PriceSupplierTranslation> PriceSupplierTranslations => Set<PriceSupplierTranslation>();
+    public DbSet<PriceUnit> PriceUnits => Set<PriceUnit>();
+    public DbSet<PriceUnitTranslation> PriceUnitTranslations => Set<PriceUnitTranslation>();
+    public DbSet<PriceTaxCode> PriceTaxCodes => Set<PriceTaxCode>();
+    public DbSet<PriceGroup> PriceGroups => Set<PriceGroup>();
+    public DbSet<PriceProduct> PriceProducts => Set<PriceProduct>();
+    public DbSet<PriceProductTranslation> PriceProductTranslations => Set<PriceProductTranslation>();
+    public DbSet<PriceBundleComponent> PriceBundleComponents => Set<PriceBundleComponent>();
+    public DbSet<PriceWeight> PriceWeights => Set<PriceWeight>();
+    public DbSet<PriceBrokerAssignment> PriceBrokerAssignments => Set<PriceBrokerAssignment>();
+    public DbSet<PriceReviewAlarm> PriceReviewAlarms => Set<PriceReviewAlarm>();
+    public DbSet<PriceChange> PriceChanges => Set<PriceChange>();
     public DbSet<CompetitorMatrixCaption> CompetitorMatrixCaptions => Set<CompetitorMatrixCaption>();
 
     public virtual DbSet<User> Users { get; set; } = null!;
@@ -66,6 +81,7 @@ public class AlbDbContext : DbContext
         modelBuilder.ConfigureClientModel();
         modelBuilder.ConfigureDirectoryWorkspace();
         modelBuilder.ConfigureProjects();
+        modelBuilder.ConfigurePriceList();
 
         modelBuilder.Entity<User>(entity =>
         {

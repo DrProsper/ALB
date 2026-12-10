@@ -8,13 +8,3 @@
             Size="@Size"
             Icon="@Icon"
             IconSize="@IconSize" />
-
-@code {
-    protected override Task OnInitializedAsync()
-    {
-        Class ??= "b-ok";
-        Icon ??= Icons.Material.Filled.Save;
-
-        return base.OnInitializedAsync();
-    }
-}

@@ -1,0 +1,91 @@
+@attribute [Route(PriceRoutes.List)]
+@attribute [Route(PriceRoutes.GroupPattern)]
+@attribute [Authorize]
+@implements IDisposable
+
+<PageTitle>@PriceResources.Title</PageTitle>
+<MudStack Spacing="3" Class="alb-directory-page">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@PriceResources.Title</MudText>
+    @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+    <form @onsubmit="FindAsync" @onsubmit:preventDefault>
+        <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+            <MudTextField T="string" Label="@PriceResources.FindCode" @bind-Value="Code" Immediate Clearable />
+            <ButtonFind ButtonType="ButtonType.Submit" />
+        </MudStack>
+    </form>
+    @if (Groups is null)
+    {
+        @if (Error is null) { <MudProgressLinear Indeterminate /> }
+    }
+    else
+    {
+        <MudStack Row Wrap="Wrap.Wrap">
+            <MudSelect T="int?" Label="@PriceResources.Supplier" Value="@MakerId" ValueChanged="id => SelectSupplier(id, true)" Clearable>
+                @foreach (var s in Suppliers.Where(s => s.IsManufacturer == true))
+                {
+                    <MudSelectItem T="int?" Value="@((int?)s.Id)">@(s.Code ?? s.Name)</MudSelectItem>
+                }
+            </MudSelect>
+            <MudSelect T="int?" Label="@PriceResources.Reseller" Value="@ResellerId" ValueChanged="id => SelectSupplier(id, false)" Clearable>
+                @foreach (var s in Suppliers.Where(s => s.IsManufacturer == false))
+                {
+                    <MudSelectItem T="int?" Value="@((int?)s.Id)">@(s.Code ?? s.Name)</MudSelectItem>
+                }
+            </MudSelect>
+        </MudStack>
+        <form @onsubmit="SearchTextAsync" @onsubmit:preventDefault>
+            <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+                <MudTextField T="string" Label="@PriceResources.FindDescription" @bind-Value="Description" Immediate Clearable />
+                <MudCheckBox T="bool" @bind-Value="AllSuppliers" Label="@PriceResources.AllSuppliers" />
+                <ButtonFind ButtonType="ButtonType.Submit" />
+            </MudStack>
+        </form>
+        @if (GroupId.HasValue || AppliedText is not null)
+        {
+            <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+                <MudButton OnClick="BackToGroups" StartIcon="@Icons.Material.Filled.ArrowBack">@PriceResources.Groups</MudButton>
+                <MudText Typo="Typo.h6">@(AppliedText ?? CurrentGroup?.Name)</MudText>
+                <MudSpacer />
+                @if (CurrentGroup is not null && AppliedText is null)
+                {
+                    <MudButton Href="@(PriceRoutes.Group(CurrentGroup.Id) + "/New")">@PriceResources.New</MudButton>
+                    <MudButton Href="@(PriceRoutes.Group(CurrentGroup.Id) + "/Edit")">@PriceResources.GroupEdit</MudButton>
+                    <MudButton Disabled="Busy" OnClick="ExportAsync" StartIcon="@Icons.Material.Filled.Download">@DirectoryResources.ExportSpreadsheet</MudButton>
+                }
+                <MudCheckBox T="bool" Value="ShowClosed" ValueChanged="ToggleClosedAsync" Label="@PriceResources.ShowClosed" />
+            </MudStack>
+            <MudTable T="PriceRow" @key="(GroupId, AppliedText, AppliedSupplier)" @ref="Products" ServerData="ReadPageAsync" Dense Hover>
+                <HeaderContent>
+                    <MudTh>@PriceResources.Code</MudTh><MudTh>@PriceResources.Article</MudTh><MudTh>@MainResources.Description</MudTh>
+                    <MudTh>@PriceResources.Base</MudTh><MudTh>NET</MudTh><MudTh>CIP</MudTh><MudTh>@PriceResources.Currency</MudTh><MudTh>@PriceResources.Closed</MudTh>
+                </HeaderContent>
+                <RowTemplate Context="row">
+                    <MudTd><MudLink Href="@PriceRoutes.Product(row.Id)">@row.Code</MudLink></MudTd>
+                    <MudTd>@row.Article</MudTd><MudTd>@row.Description</MudTd><MudTd>@row.Base</MudTd><MudTd>@row.Net</MudTd>
+                    <MudTd>@row.Cip</MudTd><MudTd>@row.Currency</MudTd><MudTd>@(row.Closed ? PriceResources.Closed : null)</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+                <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+            </MudTable>
+            @if (GroupId.HasValue && AppliedText is null) { <PriceJournal @key="GroupId" Group="@GroupId" /> }
+        }
+        else
+        {
+            <MudText Typo="Typo.h6">@PriceResources.Groups</MudText>
+            @if (SelectedSupplier is int supplier)
+            {
+                <MudButton Href="@PriceRoutes.NewGroup(supplier)" StartIcon="@Icons.Material.Filled.Add">@PriceResources.GroupNew</MudButton>
+            }
+            <MudTable T="PriceGroup" Items="VisibleGroups" Dense Hover @key="SelectedSupplier">
+                <HeaderContent><MudTh>@PriceResources.Group</MudTh><MudTh>@PriceResources.Supplier</MudTh><MudTh>PL</MudTh><MudTh>@PriceResources.Discount</MudTh><MudTh>@PriceResources.Markup</MudTh></HeaderContent>
+                <RowTemplate Context="g">
+                    <MudTd><MudLink Href="@PriceRoutes.Group(g.Id)">@(g.Name ?? g.Id.ToString())</MudLink></MudTd>
+                    <MudTd>@Suppliers.FirstOrDefault(s => s.Id == g.SupplierId)?.Code</MudTd><MudTd>@g.ProductLine</MudTd>
+                    <MudTd>@g.Discount</MudTd><MudTd>@g.ExtraCharge</MudTd>
+                </RowTemplate>
+                <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+                <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+            </MudTable>
+        }
+    }
+</MudStack>

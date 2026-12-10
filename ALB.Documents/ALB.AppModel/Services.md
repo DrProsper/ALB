@@ -11,6 +11,7 @@
 | `Diagnostics` | `IErrorService`, `ErrorService`, `ILoggingService`, `LoggingService` |
 | `Localization` | `ICultureService`, `CultureService` |
 | `Projects` | `ProjectService`, общая область доступа к проектам |
+| `Prices` | `PriceCatalog`, `PriceHistoryReader`, расчёт ручных цен |
 | `Storage` | `ILocalStorage`, `LocalStorageService`, `LocalStorageResult<TValue>` |
 | `Users` | `IAuthUser`, `AuthUser`, `IUserSettingsService`, `UserSettingsService` |
 
@@ -76,6 +77,10 @@
 ## Localization
 
 `CultureService` реализует `ICultureService`. Свойство `Culture` начинается с `AppOptions.DefaultCulture`. `SetCulture(HttpContext)` при пустом значении пробует получить культуру прикладного профиля по Identity ID; при наличии культуры записывает её в cookie и устанавливает текущие формат и язык интерфейса. [CultureService](../../ALB.AppModel/Services/Localization/CultureService.cs)
+
+## Prices
+
+`PriceCatalog` читает группы, выдаёт товары страницами, открывает карточки по числовому ключу и сопоставляет каталожный номер и артикул. Для ручной записи сервис проверяет активного сотрудника, права на поля и версию строки. Группа, цены, состав, задания брокеру и журнал сохраняются в рамках соответствующей транзакции. `PriceHistoryReader` открывает SQLite только для чтения. Параметры запросов включают поставщика и код товара. В браузере проверены успешная запись и конфликт двух форм. [Пользовательские сценарии и проверка](../ALB/Price_List.md)
 
 ## Projects
 

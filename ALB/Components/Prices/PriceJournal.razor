@@ -1,0 +1,13 @@
+<MudStack AlignItems="AlignItems.Start">
+    <MudButton StartIcon="@Icons.Material.Filled.History" OnClick="() => Open = !Open">@PriceResources.Journal</MudButton>
+</MudStack>
+@if (Open)
+{
+    @if (Failed) { <MudAlert Severity="Severity.Error">@PriceResources.Failed</MudAlert> }
+    <MudTable T="PriceActivity" ServerData="ReadPageAsync" Dense>
+        <HeaderContent><MudTh>@MainResources.Date</MudTh><MudTh>@PriceResources.ChangedBy</MudTh><MudTh>@PriceResources.Operation</MudTh></HeaderContent>
+        <RowTemplate Context="row"><MudTd>@row.At.ToLocalTime()</MudTd><MudTd>@row.UserName</MudTd><MudTd>@row.Operation</MudTd></RowTemplate>
+        <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+        <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+    </MudTable>
+}

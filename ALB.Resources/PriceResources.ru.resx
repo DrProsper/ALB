@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Прайс-лист</value></data>
+  <data name="FindCode" xml:space="preserve"><value>Каталожный номер или артикул</value></data>
+  <data name="FindDescription" xml:space="preserve"><value>Поиск по описанию</value></data>
+  <data name="AllSuppliers" xml:space="preserve"><value>У всех поставщиков</value></data>
+  <data name="Supplier" xml:space="preserve"><value>Поставщик</value></data>
+  <data name="Reseller" xml:space="preserve"><value>Реселлер</value></data>
+  <data name="Groups" xml:space="preserve"><value>Группы товаров</value></data>
+  <data name="Group" xml:space="preserve"><value>Группа</value></data>
+  <data name="Code" xml:space="preserve"><value>Каталожный номер</value></data>
+  <data name="Article" xml:space="preserve"><value>Артикул</value></data>
+  <data name="Discount" xml:space="preserve"><value>Скидка, %</value></data>
+  <data name="Markup" xml:space="preserve"><value>Наценка, %</value></data>
+  <data name="Base" xml:space="preserve"><value>Базовая цена</value></data>
+  <data name="Special" xml:space="preserve"><value>Специальная цена</value></data>
+  <data name="Previous" xml:space="preserve"><value>Предыдущая цена</value></data>
+  <data name="Currency" xml:space="preserve"><value>Валюта</value></data>
+  <data name="Closed" xml:space="preserve"><value>Закрыт</value></data>
+  <data name="ShowClosed" xml:space="preserve"><value>Показать закрытые</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Запись не найдена</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не удалось выполнить операцию с прайс-листом.</value></data>
+  <data name="Components" xml:space="preserve"><value>Состав комплекта</value></data>
+  <data name="Bundle" xml:space="preserve"><value>Комплект</value></data>
+  <data name="History" xml:space="preserve"><value>История цен</value></data>
+  <data name="AsOf" xml:space="preserve"><value>Цена на дату</value></data>
+  <data name="AllHistory" xml:space="preserve"><value>Все снимки</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Снимок</value></data>
+  <data name="PriceDate" xml:space="preserve"><value>Дата цены</value></data>
+  <data name="TaxCode" xml:space="preserve"><value>Таможенный код</value></data>
+  <data name="Duty" xml:space="preserve"><value>Пошлина, %</value></data>
+  <data name="Unit" xml:space="preserve"><value>Единица измерения</value></data>
+  <data name="Weight" xml:space="preserve"><value>Вес, г</value></data>
+  <data name="ArchiveError" xml:space="preserve"><value>Архив цен недоступен.</value></data>
+  <data name="CurrentText" xml:space="preserve"><value>Описание поставщика</value></data>
+  <data name="ShortText" xml:space="preserve"><value>Краткое описание</value></data>
+  <data name="LongText" xml:space="preserve"><value>Подробное описание</value></data>
+  <data name="Checked" xml:space="preserve"><value>Заблокировано брокером</value></data>
+  <data name="NeedsCheck" xml:space="preserve"><value>Требует проверки брокером</value></data>
+  <data name="DateSnapshot" xml:space="preserve"><value>Дата снимка</value></data>
+  <data name="Details" xml:space="preserve"><value>Карточка товара</value></data>
+  <data name="Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Edit" xml:space="preserve"><value>Редактировать</value></data>
+  <data name="New" xml:space="preserve"><value>Новый товар</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Сохранить как новый товар</value></data>
+  <data name="Conflict" xml:space="preserve"><value>Данные изменились. Откройте запись заново.</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Проверьте код, группу и значения полей.</value></data>
+  <data name="GroupEdit" xml:space="preserve"><value>Редактировать группу</value></data>
+  <data name="GroupNew" xml:space="preserve"><value>Новая группа</value></data>
+  <data name="MinProfit" xml:space="preserve"><value>Минимальная прибыль, %</value></data>
+  <data name="BundleGroup" xml:space="preserve"><value>Группа комплектов</value></data>
+  <data name="Check" xml:space="preserve"><value>Подтвердить проверку</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Разблокировать</value></data>
+  <data name="AddComponent" xml:space="preserve"><value>Добавить компонент по коду</value></data>
+  <data name="Remove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="Saved" xml:space="preserve"><value>Сохранено</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Код или название уже используется.</value></data>
+  <data name="Inherit" xml:space="preserve"><value>Наследовать от группы</value></data>
+  <data name="ICB" xml:space="preserve"><value>Скидка ICB, %</value></data>
+  <data name="Service" xml:space="preserve"><value>Услуга</value></data>
+  <data name="OnCall" xml:space="preserve"><value>Цена по запросу</value></data>
+  <data name="Consumable" xml:space="preserve"><value>Расходные материалы</value></data>
+  <data name="SpecialRules" xml:space="preserve"><value>Особые правила</value></data>
+  <data name="ConfirmReview" xml:space="preserve"><value>Подтвердить действие брокера для этого товара?</value></data>
+  <data name="GroupSaveConfirm" xml:space="preserve"><value>Сохранить группу и пересчитать цены её товаров?</value></data>
+  <data name="CountryOfOrigin" xml:space="preserve"><value>Страна происхождения</value></data>
+  <data name="UseCurrent" xml:space="preserve"><value>Использовать описание поставщика</value></data>
+  <data name="ComponentCode" xml:space="preserve"><value>Код компонента</value></data>
+  <data name="AutomaticCode" xml:space="preserve"><value>Пустое поле — автоматический номер комплекта</value></data>
+  <data name="ParentGroup" xml:space="preserve"><value>Родительская группа</value></data>
+  <data name="Notes" xml:space="preserve"><value>Примечания</value></data>
+  <data name="Journal" xml:space="preserve"><value>Журнал изменений ALB</value></data>
+  <data name="ChangedBy" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="Operation" xml:space="preserve"><value>Операция</value></data>
+  <data name="OriginalCode" xml:space="preserve"><value>Исходный каталожный номер</value></data>
+</root>

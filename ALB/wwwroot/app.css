@@ -241,3 +241,6 @@ div > .field-compact:first-child > *:first-child > *:first-child > *:first-child
     background-color: rgba(150, 150, 0, 0.22) !important;
     padding-top: 1px !important;
 }*/
+.price-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem; }
+.price-fields dt { font-weight: 600; }
+.price-editor-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem 1.25rem; align-items: end; }

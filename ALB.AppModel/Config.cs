@@ -3,6 +3,7 @@ using ALB.AppModel.Services.Application;
 using ALB.AppModel.Services.Clients;
 using ALB.AppModel.Services.Diagnostics;
 using ALB.AppModel.Services.Projects;
+using ALB.AppModel.Services.Prices;
 using ALB.AppModel.Services.Storage;
 using ALB.AppModel.Services.Users;
 using ALB.DataModel.Data;
@@ -83,6 +84,8 @@ public static class Config
             .AddScoped<IAuthUser, AuthUser>()
             .AddScoped<ClientDirectoryService>()
             .AddScoped<ProjectService>()
+            .AddScoped<PriceCatalog>()
+            .AddScoped<PriceHistoryReader>()
             .AddScoped<IUserSettingsService,UserSettingsService>()
             .AddSingleton<IErrorService, ErrorService>() // при первом вызове
             .AddSingleton<ILangService, LangService>() // Языковая поддержка

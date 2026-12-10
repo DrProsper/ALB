@@ -1,0 +1,90 @@
+@attribute [Route(PriceRoutes.EditPattern)]
+@attribute [Route(PriceRoutes.CopyPattern)]
+@attribute [Route(PriceRoutes.NewPattern)]
+@attribute [Authorize]
+@implements IDisposable
+
+<PageTitle>@PriceResources.Details</PageTitle>
+@if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
+@if (Edit is { Product: var p } e)
+{
+    <MudStack Class="alb-directory-page" Spacing="3">
+        <MudText Typo="Typo.h4" HtmlTag="h1">@(ProductId.HasValue ? p.Code : CopyId.HasValue ? PriceResources.SaveAs : PriceResources.New) · @(p.IsBundle == true ? PriceResources.Bundle : p.IsImport == false ? "DDP" : "NET")</MudText>
+        <MudForm @ref="Form">
+            <div class="price-editor-fields">
+                <MudTextField T="string" Label="@PriceResources.Code" @bind-Value="p.Code" MaxLength="@PriceFieldLengths.ProductCode"
+                    ReadOnly="@(ProductId.HasValue && !Admin)" Required="@(ProductId.HasValue || p.IsBundle != true)"
+                    HelperText="@(!ProductId.HasValue && p.IsBundle == true ? PriceResources.AutomaticCode : null)" />
+                <MudSelect T="int?" Label="@PriceResources.Group" Value="@p.GroupId" ValueChanged="ChangeGroup" Required>
+                    @foreach (var g in Groups.Where(x => x.SupplierId == p.SupplierId && (p.IsBundle == true) == (x.IsBundleGroup == true) || x.Id == p.GroupId))
+                    { <MudSelectItem T="int?" Value="@((int?)g.Id)">@g.Name</MudSelectItem> }
+                </MudSelect>
+                <MudSelect T="int?" Label="@PriceResources.Currency" @bind-Value="p.CurrencyId">
+                    @foreach (var c in Currencies) { <MudSelectItem T="int?" Value="@((int?)c.Id)">@c.Abbreviation</MudSelectItem> }
+                </MudSelect>
+                @if (p.IsBundle != true)
+                {
+                    <MudNumericField T="double?" Label="@PriceResources.Base" @bind-Value="p.BasePrice" />
+                    <MudText>NET @Preview.Net · CIP @Preview.Cip @Currencies.Find(c => c.Id == p.CurrencyId)?.Abbreviation</MudText>
+                    <MudNumericField T="float?" Label="@PriceResources.Discount" Value="p.Discount" ValueChanged="d => { p.Discount = d; p.InheritDiscount = false; }" />
+                    <MudCheckBox T="bool?" Label="@PriceResources.Inherit" Value="p.InheritDiscount" ValueChanged="v => { p.InheritDiscount = v; if (v == true) p.Discount = Group?.Discount; }" />
+                    <MudNumericField T="float?" Label="@PriceResources.Markup" Value="p.ExtraCharge" ValueChanged="d => { p.ExtraCharge = d; p.InheritExtraCharge = false; }" />
+                    <MudCheckBox T="bool?" Label="@PriceResources.Inherit" Value="p.InheritExtraCharge" ValueChanged="v => { p.InheritExtraCharge = v; if (v == true) p.ExtraCharge = Group?.ExtraCharge; }" />
+                    @if (p.SupplierId == AgilentId)
+                    {
+                        <MudNumericField T="double?" Label="@PriceResources.Special" @bind-Value="p.SpecialPrice" />
+                        <MudNumericField T="float?" Label="@PriceResources.ICB" Value="p.IcbDiscount" ValueChanged="d => { p.IcbDiscount = d; p.InheritIcbDiscount = false; }" />
+                        <MudCheckBox T="bool?" Label="@PriceResources.Inherit" Value="p.InheritIcbDiscount" ValueChanged="v => { p.InheritIcbDiscount = v; if (v == true) p.IcbDiscount = Group?.IcbDiscount; }" />
+                    }
+                }
+                <MudCheckBox T="bool?" Label="@PriceResources.Closed" @bind-Value="p.IsClosed" />
+                <MudCheckBox T="bool" Label="@PriceResources.Service" @bind-Value="p.IsService" />
+                <MudCheckBox T="bool?" Label="@PriceResources.OnCall" @bind-Value="p.PriceOnCall" />
+            </div>
+            <MudTextField T="string" Label="@PriceResources.ShortText" @bind-Value="p.ShortDescription" MaxLength="@PriceFieldLengths.ShortDescription" ReadOnly="@Locked" />
+            <MudTextField T="string" Label="@PriceResources.LongText" @bind-Value="p.LongDescription" Lines="2" />
+            @if (p.IsImport == true)
+            {
+                <MudTextField T="string" Label="@PriceResources.CurrentText" @bind-Value="p.CurrentShortDescription" MaxLength="@PriceFieldLengths.ShortDescription" ReadOnly="@Locked" />
+                <MudTextField T="string" Label="@($"{PriceResources.CurrentText} · {PriceResources.LongText}")" @bind-Value="p.CurrentLongDescription" Lines="2" />
+                <MudCheckBox T="bool?" Label="@PriceResources.UseCurrent" @bind-Value="p.UseCurrentDescription" />
+            }
+            @foreach (var tr in e.Translations)
+            {
+                <MudTextField T="string" Label="@($"{LangName(tr.LanguageId)} · {PriceResources.ShortText}")" @bind-Value="tr.ShortDescription" MaxLength="@PriceFieldLengths.ShortDescription" ReadOnly="@Locked" />
+                <MudTextField T="string" Label="@($"{LangName(tr.LanguageId)} · {PriceResources.LongText}")" @bind-Value="tr.LongDescription" Lines="2" />
+            }
+            <div class="price-editor-fields">
+                <MudSelect T="int?" Label="@PriceResources.TaxCode" Value="p.TaxCodeId" ValueChanged="ChangeTax" ReadOnly="@Locked" Clearable>
+                    @foreach (var t in Taxes) { <MudSelectItem T="int?" Value="@((int?)t.Id)">@t.Code @t.Description</MudSelectItem> }
+                </MudSelect>
+                <MudNumericField T="float?" Label="@PriceResources.Duty" @bind-Value="p.DutyPercent"
+                    ReadOnly="@(Locked || p.IsImport == true && Taxes.Find(x => x.Id == p.TaxCodeId)?.Code != PriceCatalog.ManualDutyCode)" />
+                <MudSelect T="int?" Label="@PriceResources.Unit" @bind-Value="p.UnitId" Clearable>
+                    @foreach (var u in Units) { <MudSelectItem T="int?" Value="@((int?)u.Id)">@u.Name</MudSelectItem> }
+                </MudSelect>
+                <MudSelect T="Guid?" Label="@PriceResources.CountryOfOrigin" @bind-Value="p.CountryId" Clearable>
+                    @foreach (var c in Countries) { <MudSelectItem T="Guid?" Value="@((Guid?)c.Id)">@c.Name</MudSelectItem> }
+                </MudSelect>
+                <MudNumericField T="int?" Label="@PriceResources.Weight" @bind-Value="e.Weight" Min="0" />
+            </div>
+            <MudTextField T="string" Label="@PriceResources.Notes" @bind-Value="p.Details" Lines="2" />
+        </MudForm>
+        @if (p.IsBundle == true)
+        {
+            <MudText Typo="Typo.h6">@PriceResources.Components</MudText>
+            <MudStack Row><MudTextField T="string" Label="@PriceResources.ComponentCode" @bind-Value="ChildCode" Immediate />
+                <MudButton Disabled="Busy" OnClick="AddPartAsync">@PriceResources.AddComponent</MudButton></MudStack>
+            @foreach (var row in e.Components)
+            {
+                <MudStack Row AlignItems="AlignItems.Center"><MudText>@row.Code · @row.Description</MudText>
+                    <MudButton OnClick="() => e.Components.Remove(row)">@PriceResources.Remove</MudButton></MudStack>
+            }
+        }
+        <MudStack Row>
+            <MudButton Disabled="Busy" OnClick="SaveAsync" Variant="Variant.Filled" Color="Color.Primary">@PriceResources.Save</MudButton>
+            <MudButton Disabled="Busy" Href="@Back">@PriceResources.Cancel</MudButton>
+        </MudStack>
+    </MudStack>
+}
+else if (Error is null) { <MudProgressLinear Indeterminate /> }
