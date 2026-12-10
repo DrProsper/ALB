@@ -1,7 +1,8 @@
 namespace ALB.DataModel.PriceModels;
 
-public sealed class PriceSupplier
+public sealed class PriceSupplier : IHasConcurrencyToken
 {
+    public uint Xmin { get; set; }
     public int Id { get; set; }
     [MaxLength(PriceFieldLengths.SupplierCode)]
     public string? Code { get; set; }

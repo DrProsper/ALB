@@ -11,6 +11,9 @@ public static class AdminResources
     public static string RoleEditor => GetString(nameof(RoleEditor));
     public static string UserEditor => GetString(nameof(UserEditor));
     public static string AllUsers => GetString(nameof(AllUsers));
+    public static string AddUser => GetString(nameof(AddUser));
+    public static string EditUser => GetString(nameof(EditUser));
+    public static string UsersWithRole => GetString(nameof(UsersWithRole));
     public static string AccountActive => GetString(nameof(AccountActive));
     public static string AccountDisabled => GetString(nameof(AccountDisabled));
     public static string DisableAccount => GetString(nameof(DisableAccount));

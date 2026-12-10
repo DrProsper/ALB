@@ -1,14 +1,18 @@
 ﻿<BaseDataGridVirtual Title="@AddressResources.RegionList"
                      @ref="RegionsTable"
                      TItem="ListItem<Guid>"
-                     ReadData="ReadData" Height="450" Width="300"
+                     ReadData="ReadData" Height="450" FullWidth
                      SelectedRow="@SelectedRegion"
                      SelectedRowChanged="ChangeSelectedRegion"
                      RowClassFunc="@SelectedRowClassFunc"
                      AddRow="NewRegion" EditRow="EditRegion" DeleteRow="DeleteRegion">
     <DataGridColumns>
         <PropertyColumn TProperty="string"
-                        Property="x => x.String!" T="ListItem<Guid>" Title="@AddressResources.Region" />
+                        Property="x => x.String!" T="ListItem<Guid>" Title="@AddressResources.Region">
+            <CellTemplate>
+                <span title="@context.Item.String">@context.Item.String</span>
+            </CellTemplate>
+        </PropertyColumn>
     </DataGridColumns>
 </BaseDataGridVirtual>
 

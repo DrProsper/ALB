@@ -1191,6 +1191,9 @@ namespace ALB.DataModel.Migrations
                     b.Property<int?>("ProductId")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("SupplierId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ActorId");
@@ -1198,6 +1201,8 @@ namespace ALB.DataModel.Migrations
                     b.HasIndex("GroupId");
 
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("SupplierId");
 
                     b.ToTable("PriceChanges");
                 });
@@ -1623,6 +1628,12 @@ namespace ALB.DataModel.Migrations
                     b.Property<string>("Website")
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
+
+                    b.Property<uint>("Xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.HasKey("Id");
 
@@ -2639,6 +2650,11 @@ namespace ALB.DataModel.Migrations
                     b.HasOne("ALB.DataModel.PriceModels.PriceProduct", null)
                         .WithMany()
                         .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ALB.DataModel.PriceModels.PriceSupplier", null)
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 

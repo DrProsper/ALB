@@ -8,7 +8,7 @@ using System.Text.Encodings.Web;
 
 namespace ALB.Components.Admin;
 
-[Authorize(Roles = AppOptions.AdminRole)]
+[Authorize(Roles = DirectoryRights.SuperuserRoles)]
 public partial class AdminRoles
 {
     public const string PageRoute = "/AdminRoles";

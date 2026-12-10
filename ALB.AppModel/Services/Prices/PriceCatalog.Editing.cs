@@ -51,8 +51,12 @@ public sealed partial class PriceCatalog
     internal static Task LockWritesAsync(AlbDbContext db, CancellationToken token) =>
         db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(hashtext('alb_price_list_import'), hashtext(current_database()))", token);
 
-    private static void Audit(AlbDbContext db, User actor, string operation, int? product = null, int? group = null) =>
-        db.PriceChanges.Add(new() { ActorId = actor.UserId, At = DateTime.UtcNow, Operation = operation, ProductId = product, GroupId = group });
+    private static void Audit(AlbDbContext db, User actor, string operation, int? product = null, int? group = null, int? supplier = null) =>
+        db.PriceChanges.Add(new()
+        {
+            ActorId = actor.UserId, At = DateTime.UtcNow, Operation = operation,
+            ProductId = product, GroupId = group, SupplierId = supplier
+        });
 
     public async Task<(List<PriceCurrency> Currencies, List<PriceTaxCode> Taxes, List<PriceUnit> Units, bool Check, bool Admin)> ReadEditorOptionsAsync(CancellationToken token)
     {
@@ -65,21 +69,25 @@ public sealed partial class PriceCatalog
     }
 
     private static bool ValidPercent(float? n) => n is >= 0 and < Percent;
-    public async Task<int> SaveGroupAsync(PriceGroup input, CancellationToken token)
+    public async Task<PriceGroup> SaveGroupAsync(PriceGroup input, CancellationToken token)
     {
         var actor = await RequireActorAsync();
         if (input.SupplierId is not > 0 || string.IsNullOrWhiteSpace(input.Name) || input.Name.Length > PriceFieldLengths.GroupName ||
+            input.ProductLine?.Length > PriceFieldLengths.ProductLine ||
             input.ExtraCharge is { } markup && !float.IsFinite(markup) ||
             !ValidPercent(input.Discount) || !ValidPercent(input.IcbDiscount) || !ValidPercent(input.MinimumProfit))
             throw new PriceEditException(PriceResources.Invalid);
         await using var db = await factory.CreateDbContextAsync(token);
         await using var tx = await db.Database.BeginTransactionAsync(token);
         await LockWritesAsync(db, token);
+        if (!await db.PriceSuppliers.AnyAsync(s => s.Id == input.SupplierId, token))
+            throw new PriceEditException(PriceResources.Invalid);
         var name = input.Name.Trim();
         if (await db.PriceGroups.AnyAsync(g => g.SupplierId == input.SupplierId && g.Name == name && g.Id != input.Id, token))
             throw new PriceEditException(PriceResources.Duplicate);
         var added = input.Id == 0;
-        var g = added ? new PriceGroup() : await db.PriceGroups.SingleAsync(g => g.Id == input.Id, token);
+        var g = added ? new PriceGroup() : await db.PriceGroups.SingleOrDefaultAsync(g => g.Id == input.Id, token)
+            ?? throw new PriceEditException(PriceResources.NotFound);
         if (!added && g.Xmin != input.Xmin) throw new PriceEditException(PriceResources.Conflict);
         if (!added && g.SupplierId != input.SupplierId) throw new PriceEditException(PriceResources.Invalid);
         if (added) db.Add(g);
@@ -108,7 +116,7 @@ public sealed partial class PriceCatalog
         Audit(db, actor, added ? AddOperation : EditOperation, group: g.Id);
         await db.SaveChangesAsync(token);
         await tx.CommitAsync(token);
-        return g.Id;
+        return g;
     }
 
     internal static async Task RepriceGroupAsync(AlbDbContext db, PriceGroup g, CancellationToken token)

@@ -1,0 +1,134 @@
+@attribute [Route(PriceRoutes.Suppliers)]
+@attribute [Route(PriceRoutes.SupplierPattern)]
+@attribute [Authorize]
+@implements IDisposable
+
+<PageTitle>@PriceResources.SupplierDirectory</PageTitle>
+<PriceEditGuard Dirty="@Dirty" Busy="@Busy" SaveChanges="SaveChangesAsync" />
+<MudStack Class="alb-directory-page" Spacing="3">
+    <MudLink Href="@PriceRoutes.GroupsForSupplier(SupplierId)">@PriceResources.Groups</MudLink>
+    <MudText Typo="Typo.h4" HtmlTag="h1">@PriceResources.SupplierDirectory</MudText>
+
+    @if (Error is not null)
+    {
+        <MudAlert Severity="Severity.Error">@Error</MudAlert>
+    }
+
+    @if (Directory is { } directory)
+    {
+        <MudGrid Spacing="4">
+            <MudItem xs="12" md="4">
+                <MudStack Spacing="2">
+                    <div>
+                        <MudButton Href="@PriceRoutes.NewSupplier" StartIcon="@Icons.Material.Filled.Add" Disabled="@Busy">
+                            @PriceResources.SupplierNew
+                        </MudButton>
+                    </div>
+                    <MudTextField T="string" Label="@PriceResources.SupplierSearch" @bind-Value="Search" Immediate Clearable />
+                    <MudTable T="PriceSupplierRow" Items="@VisibleSuppliers" Dense Hover @key="Search">
+                        <HeaderContent>
+                            <MudTh>@PriceResources.SupplierCode</MudTh><MudTh>@PriceResources.SupplierPriceDate</MudTh>
+                        </HeaderContent>
+                        <RowTemplate Context="row">
+                            <MudTd DataLabel="@PriceResources.SupplierCode">
+                                <MudLink Href="@PriceRoutes.Supplier(row.Id)"
+                                         aria-current="@(row.Id == SupplierId ? "page" : null)">
+                                    @(row.Code ?? row.Name)
+                                </MudLink>
+                            </MudTd>
+                            <MudTd DataLabel="@PriceResources.SupplierPriceDate">@row.PriceDate?.ToString("d")</MudTd>
+                        </RowTemplate>
+                        <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+                        <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+                    </MudTable>
+                </MudStack>
+            </MudItem>
+            <MudItem xs="12" md="8">
+                @if (Editor is { Supplier: var supplier } editor)
+                {
+                    <MudStack Spacing="2">
+                        <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+                            <MudText Typo="Typo.h6" HtmlTag="h2">@(supplier.Id == 0 ? PriceResources.SupplierNew : supplier.Code)</MudText>
+                            @if (supplier.Id != 0)
+                            {
+                                <MudButton Href="@PriceRoutes.GroupsForSupplier(supplier.Id)">@PriceResources.OpenSupplierGroups</MudButton>
+                            }
+                        </MudStack>
+
+                        <MudForm @key="editor" @ref="Form" FieldChanged="MarkDirty" Disabled="@Busy">
+                            <div class="price-editor-fields">
+                                <MudTextField T="string" Label="@PriceResources.SupplierCode" @bind-Value="supplier.Code" Immediate
+                                              Required RequiredError="@PriceResources.SupplierCodeRequired" MaxLength="@PriceFieldLengths.SupplierCode" />
+                                <MudTextField T="string" Label="@PriceResources.SupplierName" @bind-Value="supplier.Name" Immediate
+                                              MaxLength="@PriceFieldLengths.SupplierText" />
+                                <MudTextField T="string" Label="@MainResources.Address" @bind-Value="supplier.Address" Immediate
+                                              MaxLength="@PriceFieldLengths.SupplierText" />
+                                <MudTextField T="string" Label="@MainResources.Phone" @bind-Value="supplier.Phones" Immediate
+                                              MaxLength="@PriceFieldLengths.ContactDetails" />
+                                <MudTextField T="string" Label="@MainResources.Fax" @bind-Value="supplier.Faxes" Immediate
+                                              MaxLength="@PriceFieldLengths.ContactDetails" />
+                                <MudTextField T="string" Label="@MainResources.Email" @bind-Value="supplier.Email" Immediate
+                                              MaxLength="@PriceFieldLengths.ContactDetails" />
+                                <MudTextField T="string" Label="@PriceResources.SupplierContact" @bind-Value="supplier.Contact" Immediate
+                                              MaxLength="@PriceFieldLengths.ContactDetails" />
+                                <MudTextField T="string" Label="@PriceResources.SupplierContactEmail" @bind-Value="supplier.ContactEmail" Immediate
+                                              MaxLength="@PriceFieldLengths.ContactEmail" />
+                                <MudTextField T="string" Label="@PriceResources.Website" @bind-Value="supplier.Website" Immediate
+                                              MaxLength="@PriceFieldLengths.Website" />
+                                <MudSelect T="int?" Label="@PriceResources.Currency" @bind-Value="supplier.CurrencyId" Clearable>
+                                    @foreach (var currency in directory.Currencies)
+                                    {
+                                        <MudSelectItem T="int?" Value="@((int?)currency.Id)">@currency.Abbreviation</MudSelectItem>
+                                    }
+                                </MudSelect>
+                                <MudDatePicker Label="@PriceResources.SupplierPriceDate" @bind-Date="PriceDate" Editable Clearable />
+                                <MudCheckBox T="bool?" Label="@PriceResources.IsManufacturer" @bind-Value="supplier.IsManufacturer" />
+                                <MudTextField T="string" Label="@PriceResources.SupplyTerms" @bind-Value="supplier.SupplyTerms" Immediate
+                                              MaxLength="@PriceFieldLengths.SupplierText" />
+                                <MudTextField T="string" Label="@PriceResources.SupplyDays" @bind-Value="supplier.SupplyDays" Immediate
+                                              MaxLength="@PriceFieldLengths.SupplyDays" />
+                                <MudTextField T="string" Label="@PriceResources.PaymentTerms" @bind-Value="supplier.PaymentTerms" Immediate
+                                              MaxLength="@PriceFieldLengths.SupplierText" />
+                                <MudNumericField T="float?" Label="@PriceResources.SupplierMaxDiscount" @bind-Value="supplier.MaximumDiscount" Immediate />
+                                <MudNumericField T="float" Label="@PriceResources.PriceCoefficient" @bind-Value="supplier.PriceCoefficient" Immediate />
+                            </div>
+                            <MudTextField T="string" Label="@MainResources.Notes" @bind-Value="supplier.Notes" Lines="2" Immediate />
+
+                            <MudExpansionPanels Elevation="0">
+                                <MudExpansionPanel Text="@PriceResources.SupplierTranslations">
+                                    <div class="price-editor-fields">
+                                        @foreach (var translation in editor.Translations)
+                                        {
+                                            <MudTextField T="string" Label="@TranslationLabel(PriceResources.SupplierName, translation.LanguageId)"
+                                                          @bind-Value="translation.Name" MaxLength="@PriceFieldLengths.SupplierText" Immediate />
+                                            <MudTextField T="string" Label="@TranslationLabel(MainResources.Address, translation.LanguageId)"
+                                                          @bind-Value="translation.Address" MaxLength="@PriceFieldLengths.SupplierText" Immediate />
+                                        }
+                                    </div>
+                                </MudExpansionPanel>
+                            </MudExpansionPanels>
+                        </MudForm>
+                        <MudStack Row>
+                            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveAsync" Disabled="@Busy">
+                                @PriceResources.Save
+                            </MudButton>
+                            <MudButton OnClick="ResetAsync" Disabled="@Busy">@PriceResources.Cancel</MudButton>
+                        </MudStack>
+                        @if (supplier.Id != 0)
+                        {
+                            <PriceJournal @key="(supplier.Id, supplier.Xmin)" Supplier="@supplier.Id" />
+                        }
+                    </MudStack>
+                }
+                else if (Error is null)
+                {
+                    <MudText>@PriceResources.SelectSupplier</MudText>
+                }
+            </MudItem>
+        </MudGrid>
+    }
+    else if (Error is null)
+    {
+        <MudProgressLinear Indeterminate />
+    }
+</MudStack>

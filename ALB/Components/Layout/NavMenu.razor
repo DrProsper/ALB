@@ -1,4 +1,4 @@
-@using ALB.Components.Admin
+﻿@using ALB.Components.Admin
 
 @using ALB.AppModel.Services.Projects
 @using ALB.Components.Clients
@@ -48,7 +48,7 @@
                     </form>
                 </div>
             </MudNavGroup>
-            <AuthorizeView Roles="@AppOptions.AdminRole" Context="AdminAuth">
+            <AuthorizeView Roles="@DirectoryRights.SuperuserRoles" Context="AdminAuth">
                 <MudNavLink Href="@AdminRoles.PageRoute" Icon="@Icons.Material.Filled.Garage">
                     @AdminResources.Title
                 </MudNavLink>

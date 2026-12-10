@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="Title" xml:space="preserve"><value>Price list</value></data>
   <data name="FindCode" xml:space="preserve"><value>Product code or article number</value></data>
-  <data name="FindDescription" xml:space="preserve"><value>Search descriptions</value></data>
+  <data name="FindDescription" xml:space="preserve"><value>Search by product name</value></data>
   <data name="AllSuppliers" xml:space="preserve"><value>All suppliers</value></data>
   <data name="Supplier" xml:space="preserve"><value>Supplier</value></data>
   <data name="Reseller" xml:space="preserve"><value>Reseller</value></data>
@@ -78,4 +78,30 @@
   <data name="ChangedBy" xml:space="preserve"><value>Changed by</value></data>
   <data name="Operation" xml:space="preserve"><value>Operation</value></data>
   <data name="OriginalCode" xml:space="preserve"><value>Original product code</value></data>
+  <data name="SupplierDirectory" xml:space="preserve"><value>Suppliers</value></data>
+  <data name="SupplierCode" xml:space="preserve"><value>Short name</value></data>
+  <data name="SupplierName" xml:space="preserve"><value>Full name</value></data>
+  <data name="SupplierCodeRequired" xml:space="preserve"><value>Enter a short supplier name.</value></data>
+  <data name="SupplierNew" xml:space="preserve"><value>New supplier</value></data>
+  <data name="SelectSupplier" xml:space="preserve"><value>Select a supplier from the list or create a new one.</value></data>
+  <data name="SupplierSearch" xml:space="preserve"><value>Search suppliers</value></data>
+  <data name="SupplierPriceDate" xml:space="preserve"><value>Price list date</value></data>
+  <data name="SupplierContact" xml:space="preserve"><value>Contact person</value></data>
+  <data name="SupplierContactEmail" xml:space="preserve"><value>Contact email</value></data>
+  <data name="SupplyTerms" xml:space="preserve"><value>Supply terms</value></data>
+  <data name="SupplyDays" xml:space="preserve"><value>Delivery time, days</value></data>
+  <data name="PaymentTerms" xml:space="preserve"><value>Payment terms</value></data>
+  <data name="SupplierMaxDiscount" xml:space="preserve"><value>Maximum discount, %</value></data>
+  <data name="PriceCoefficient" xml:space="preserve"><value>Price coefficient</value></data>
+  <data name="Website" xml:space="preserve"><value>Website</value></data>
+  <data name="IsManufacturer" xml:space="preserve"><value>Supplier (import)</value></data>
+  <data name="OpenSupplierGroups" xml:space="preserve"><value>Supplier groups</value></data>
+  <data name="GroupSettings" xml:space="preserve"><value>Group settings</value></data>
+  <data name="SupplierTranslations" xml:space="preserve"><value>Names and addresses in other languages</value></data>
+  <data name="SaveBeforeLeaving" xml:space="preserve"><value>Save changes before leaving?</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Discard changes</value></data>
+  <data name="TaxCodes" xml:space="preserve"><value>Customs codes</value></data>
+  <data name="TaxCodeSearch" xml:space="preserve"><value>Code or description</value></data>
+  <data name="TaxActions" xml:space="preserve"><value>Additional actions</value></data>
+  <data name="TaxCritical" xml:space="preserve"><value>Critical code</value></data>
 </root>

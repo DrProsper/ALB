@@ -1,0 +1,36 @@
+@attribute [Route(PriceRoutes.TaxCodes)]
+@attribute [Authorize]
+@implements IDisposable
+
+<PageTitle>@PriceResources.TaxCodes</PageTitle>
+<MudStack Spacing="3" Class="alb-directory-page">
+    <MudLink Href="@PriceRoutes.List">@PriceResources.Groups</MudLink>
+    <MudText Typo="Typo.h4" HtmlTag="h1">@PriceResources.TaxCodes</MudText>
+    @if (Failed)
+    {
+        <MudAlert Severity="Severity.Error">@PriceResources.Failed</MudAlert>
+    }
+    else if (Codes is null)
+    {
+        <MudProgressLinear Indeterminate />
+    }
+    else
+    {
+        <MudTextField T="string" Label="@PriceResources.TaxCodeSearch" @bind-Value="Search" Immediate Clearable />
+        <MudTable T="PriceTaxCode" Items="@VisibleCodes" Dense Hover @key="Search">
+            <HeaderContent>
+                <MudTh>@PriceResources.TaxCode</MudTh><MudTh>@MainResources.Description</MudTh><MudTh>@PriceResources.Duty</MudTh>
+                <MudTh>@PriceResources.TaxActions</MudTh><MudTh>@PriceResources.TaxCritical</MudTh>
+            </HeaderContent>
+            <RowTemplate Context="row">
+                <MudTd DataLabel="@PriceResources.TaxCode">@row.Code</MudTd>
+                <MudTd DataLabel="@MainResources.Description">@row.Description</MudTd>
+                <MudTd DataLabel="@PriceResources.Duty">@row.DutyPercent</MudTd>
+                <MudTd DataLabel="@PriceResources.TaxActions">@row.AdditionalActions</MudTd>
+                <MudTd DataLabel="@PriceResources.TaxCritical">@(row.IsCritical ? MainResources.Yes : null)</MudTd>
+            </RowTemplate>
+            <NoRecordsContent>@MainResources.No_data</NoRecordsContent>
+            <PagerContent><MudTablePager RowsPerPageString="@MainResources.Items_on_the_list_page" /></PagerContent>
+        </MudTable>
+    }
+</MudStack>

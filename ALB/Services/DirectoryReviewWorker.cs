@@ -12,15 +12,24 @@ internal sealed class DirectoryReviewWorker(IServiceScopeFactory scopes, IConfig
     {
         var interval = configuration.GetValue(IntervalSetting, DefaultInterval);
         using var timer = new PeriodicTimer(interval > TimeSpan.Zero ? interval : DefaultInterval);
-        do
+        try
         {
-            try
+            do
             {
-                await using var scope = scopes.CreateAsyncScope();
-                await scope.ServiceProvider.GetRequiredService<ClientDirectoryService>().ReconcileOpenReviewsAsync(stoppingToken);
-            }
-            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
-            catch (Exception exception) { logger.LogError(exception, ReviewLog); }
-        } while (await timer.WaitForNextTickAsync(stoppingToken));
+                try
+                {
+                    await using var scope = scopes.CreateAsyncScope();
+                    await scope.ServiceProvider.GetRequiredService<ClientDirectoryService>().ReconcileOpenReviewsAsync(stoppingToken);
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException || !stoppingToken.IsCancellationRequested)
+                {
+                    logger.LogError(exception, ReviewLog);
+                }
+            } while (await timer.WaitForNextTickAsync(stoppingToken));
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // При остановке хоста отменяется и текущая сверка, и ожидание таймера.
+        }
     }
 }

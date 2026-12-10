@@ -112,17 +112,31 @@ public sealed partial class PriceCatalog(IDbContextFactory<AlbDbContext> factory
         return new(item.Product, item.Group, item.Supplier, item.Currency, item.TaxCode, item.Unit, item.Country, weights, translations, components);
     }
 
-    public async Task<ListData<PriceActivity>> ReadChangesAsync(int? product, int? group, int offset, int limit, CancellationToken token)
+    public async Task<ListData<PriceActivity>> ReadChangesAsync(int? product, int? group, int? supplier, int offset, int limit, CancellationToken token)
     {
-        await RequireUserAsync();
-        if (product.HasValue == group.HasValue) throw new ArgumentException(nameof(product));
+        if (supplier.HasValue) await RequireSupplierAccessAsync();
+        else await RequireUserAsync();
+
         await using var db = await factory.CreateDbContextAsync(token);
-        var changes = db.PriceChanges.Where(x => product.HasValue ? x.ProductId == product : x.GroupId == group);
+        var changes = (product, group, supplier) switch
+        {
+            (int productId, null, null) => db.PriceChanges.Where(x => x.ProductId == productId),
+            (null, int groupId, null) => db.PriceChanges.Where(x => x.GroupId == groupId),
+            (null, null, int supplierId) => db.PriceChanges.Where(x => x.SupplierId == supplierId),
+            _ => throw new ArgumentException("Select one Price List journal subject.")
+        };
         var count = await changes.CountAsync(token);
         var rows = await (from change in changes join u in db.Users on change.ActorId equals u.UserId
                           orderby change.At descending, change.Id descending
                           select new PriceActivity(change.At, u.UserName, change.Operation)).Skip(offset).Take(limit).ToListAsync(token);
         return new() { Items = rows, TotalItems = count };
+    }
+
+    public async Task<List<PriceTaxCode>> ReadTaxCodesAsync(CancellationToken token)
+    {
+        await RequireUserAsync();
+        await using var db = await factory.CreateDbContextAsync(token);
+        return await db.PriceTaxCodes.AsNoTracking().OrderBy(x => x.Code).ThenBy(x => x.Id).ToListAsync(token);
     }
 
     public async Task<DirectoryFile> ExportGroupAsync(int groupId, CancellationToken token)

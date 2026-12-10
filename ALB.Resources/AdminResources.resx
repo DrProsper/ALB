@@ -23,4 +23,7 @@
   <data name="RoleInUse" xml:space="preserve"><value>Remove the role from its users before deleting it.</value></data>
   <data name="BuiltInRole" xml:space="preserve"><value>The administration role is required for access to Admin.</value></data>
   <data name="RolesChanged" xml:space="preserve"><value>The list of available roles changed. Review the roles and try again.</value></data>
+  <data name="AddUser" xml:space="preserve"><value>Add user</value></data>
+  <data name="EditUser" xml:space="preserve"><value>Edit user</value></data>
+  <data name="UsersWithRole" xml:space="preserve"><value>Users with the {0} role</value></data>
 </root>

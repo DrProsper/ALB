@@ -4,23 +4,24 @@
 @implements IDisposable
 
 <PageTitle>@PriceResources.Group</PageTitle>
+<PriceEditGuard Dirty="@Dirty" Busy="@Busy" SaveChanges="SaveChangesAsync" />
 @if (Error is not null) { <MudAlert Severity="Severity.Error">@Error</MudAlert> }
 @if (Group is { } g)
 {
     <MudStack Class="alb-directory-page" Spacing="3">
         <MudText Typo="Typo.h4" HtmlTag="h1">@(GroupId.HasValue ? PriceResources.GroupEdit : PriceResources.GroupNew)</MudText>
-        <MudText>@Supplier?.Code @Supplier?.Name</MudText>
-        <MudForm @ref="Form">
+        <MudLink Href="@PriceRoutes.GroupsForSupplier(Supplier?.Id)">@Supplier?.Code @Supplier?.Name</MudLink>
+        <MudForm @key="g" @ref="Form" FieldChanged="MarkDirty" Disabled="@Busy">
             <div class="price-editor-fields">
-                <MudTextField T="string" Label="@PriceResources.Group" @bind-Value="g.Name" MaxLength="@PriceFieldLengths.GroupName" Required />
-                <MudTextField T="string" Label="PL" @bind-Value="g.ProductLine" MaxLength="@PriceFieldLengths.ProductLine" />
+                <MudTextField T="string" Label="@PriceResources.Group" @bind-Value="g.Name" MaxLength="@PriceFieldLengths.GroupName" Required Immediate />
+                <MudTextField T="string" Label="PL" @bind-Value="g.ProductLine" MaxLength="@PriceFieldLengths.ProductLine" Immediate />
                 <MudSelect T="int?" Label="@PriceResources.ParentGroup" @bind-Value="g.ParentId" Clearable>
                     @foreach (var parent in Parents) { <MudSelectItem T="int?" Value="@((int?)parent.Id)">@parent.Name</MudSelectItem> }
                 </MudSelect>
-                <MudNumericField T="float?" Label="@PriceResources.Discount" @bind-Value="g.Discount" Required />
-                <MudNumericField T="float?" Label="@PriceResources.ICB" @bind-Value="g.IcbDiscount" Required />
-                <MudNumericField T="float?" Label="@PriceResources.MinProfit" @bind-Value="g.MinimumProfit" Required />
-                <MudNumericField T="float?" Label="@PriceResources.Markup" @bind-Value="g.ExtraCharge" />
+                <MudNumericField T="float?" Label="@PriceResources.Discount" @bind-Value="g.Discount" Required Immediate />
+                <MudNumericField T="float?" Label="@PriceResources.ICB" @bind-Value="g.IcbDiscount" Required Immediate />
+                <MudNumericField T="float?" Label="@PriceResources.MinProfit" @bind-Value="g.MinimumProfit" Required Immediate />
+                <MudNumericField T="float?" Label="@PriceResources.Markup" @bind-Value="g.ExtraCharge" Immediate />
                 <MudCheckBox T="bool?" Label="@PriceResources.BundleGroup" @bind-Value="g.IsBundleGroup" />
                 <MudCheckBox T="bool?" Label="@PriceResources.Consumable" @bind-Value="g.IsConsumable" />
                 <MudCheckBox T="bool?" Label="@PriceResources.SpecialRules" @bind-Value="g.SpecialRules" />
@@ -28,8 +29,12 @@
         </MudForm>
         <MudStack Row>
             <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="Busy" OnClick="SaveAsync">@PriceResources.Save</MudButton>
-            <MudButton Disabled="Busy" Href="@(GroupId.HasValue ? PriceRoutes.Group(GroupId.Value) : PriceRoutes.List)">@PriceResources.Cancel</MudButton>
+            <MudButton Disabled="Busy" OnClick="CancelAsync">@PriceResources.Cancel</MudButton>
         </MudStack>
+        @if (GroupId.HasValue)
+        {
+            <PriceJournal @key="GroupId" Group="@GroupId" />
+        }
     </MudStack>
 }
 else if (Error is null) { <MudProgressLinear Indeterminate /> }

@@ -4,6 +4,7 @@ using ALB.DataModel.Users;
 using ALB.IdentityModel.Data;
 using ALB.IdentityModel.Services;
 using ALB.Resources;
+using Microsoft.AspNetCore.Identity;
 using System.Text.Encodings.Web;
 
 namespace ALB.Components.Admin;
@@ -14,7 +15,8 @@ public partial class UsersList
 
     [CascadingParameter(Name = nameof(UserSettings))] private UserSettings? Settings { get; set; }
     [Inject] private IUsersRolesService UsersRoles { get; set; } = null!;
-    [Parameter] public string? RoleId { get; set; }
+    [Parameter] public IdentityRole? RoleFilter { get; set; }
+    [Parameter] public EventCallback OnClearRoleFilter { get; set; }
 
     private BaseDataGridVirtual<ApplicationUser> DataGrid { get; set; } = null!;
     private ApplicationUser? SelectedRow { get; set; }
@@ -27,7 +29,7 @@ public partial class UsersList
 
     protected override void OnParametersSet()
     {
-        var filter = (RoleId, Settings?.ShowDeletedRecords == true);
+        var filter = (RoleFilter?.Id, Settings?.ShowDeletedRecords == true);
         if (lastFilter is { } previous && previous != filter)
         {
             SelectedRow = null;
@@ -91,7 +93,7 @@ public partial class UsersList
         listOptions.SetSearch([nameof(ApplicationUser.UserName), nameof(ApplicationUser.Email)], searchString)
             .WithDeleted(Settings?.ShowDeletedRecords == true);
 
-        return UsersRoles.GetUsersAsync(RoleId, listOptions, token);
+        return UsersRoles.GetUsersAsync(RoleFilter?.Id, listOptions, token);
     }
 
     private async Task OnSearch(string text)

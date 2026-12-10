@@ -1,32 +1,42 @@
-﻿@page "/AddressCatalog"
+@page "/AddressCatalog"
 
 @attribute [Microsoft.AspNetCore.Authorization.Authorize]
 @page "/CountryList"
 
-<MudStack Row Class="d-flex flex-wrap gap-4">
-    <CountryList SelectedCountry="@SelectedCountry"
-                 SelectedRowChanged="SelectedCountryChanged" />
+<MudGrid Spacing="4" Class="alb-address-catalog">
+    <MudItem xs="12" md="6" xl="4" xxl="3">
+        <CountryList SelectedCountry="@SelectedCountry"
+                     SelectedRowChanged="SelectedCountryChanged" />
+    </MudItem>
     @if (SelectedCountry is { Id: var countryId } && countryId != Guid.Empty)
     {
-        <MudStack>
-            <RegionList @key="countryId" CountryId="@countryId"
-                        SelectedRegion="@SelectedRegion"
-                        SelectedRowChanged="SelectedRegionChanged" />
-            @if (SelectedRegion is { Id: var regionId } && regionId != Guid.Empty)
-            {
-                <MudButton OnClick="ClearRegion">@DirectoryResources.AllCities</MudButton>
-            }
-        </MudStack>
-        <CityList @key="(countryId, SelectedRegion?.Id)" CountryId="@countryId"
-                  RegionId="@SelectedRegion?.Id" SelectedCity="@SelectedCity"
-                  SelectedCityChanged="SelectedCityChanged" />
+        <MudItem xs="12" md="6" xl="4" xxl="3">
+            <MudStack>
+                <RegionList @key="countryId" CountryId="@countryId"
+                            SelectedRegion="@SelectedRegion"
+                            SelectedRowChanged="SelectedRegionChanged" />
+                @if (SelectedRegion is { Id: var regionId } && regionId != Guid.Empty)
+                {
+                    <MudButton OnClick="ClearRegion">@DirectoryResources.AllCities</MudButton>
+                }
+            </MudStack>
+        </MudItem>
+        <MudItem xs="12" md="6" xl="4" xxl="3">
+            <CityList @key="(countryId, SelectedRegion?.Id)" CountryId="@countryId"
+                      RegionId="@SelectedRegion?.Id" SelectedCity="@SelectedCity"
+                      SelectedCityChanged="SelectedCityChanged" />
+        </MudItem>
     }
     @if (SelectedCity is { Id: var cityId } && cityId != Guid.Empty)
     {
-        <StreetList @key="cityId" CityId="cityId" />
+        <MudItem xs="12" md="6" xl="4" xxl="3">
+            <StreetList @key="cityId" CityId="cityId" />
+        </MudItem>
     }
     else
     {
-        <MudText Class="pa-3">@DirectoryResources.SelectCityForStreets</MudText>
+        <MudItem xs="12" md="6" xl="4" xxl="3">
+            <MudText Class="pa-3">@DirectoryResources.SelectCityForStreets</MudText>
+        </MudItem>
     }
-</MudStack>
+</MudGrid>

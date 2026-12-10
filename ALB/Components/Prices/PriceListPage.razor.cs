@@ -8,12 +8,17 @@ namespace ALB.Components.Prices;
 public partial class PriceListPage
 {
     [Parameter] public int? GroupId { get; set; }
+    [SupplyParameterFromQuery(Name = PriceRoutes.SupplierParameter)]
+    public int? SupplierFilter { get; set; }
     private readonly CancellationTokenSource Lifetime = new();
     private List<PriceSupplier> Suppliers = [];
     private List<PriceGroup>? Groups;
     private PriceGroup? CurrentGroup => Groups?.Find(g => g.Id == GroupId);
-    private int? MakerId, ResellerId, AppliedSupplier;
-    private int? SelectedSupplier => MakerId ?? ResellerId;
+    private int? AppliedSupplier;
+    private PriceSupplier? Supplier => Suppliers.Find(s => s.Id == (CurrentGroup?.SupplierId ?? SupplierFilter));
+    private int? MakerId => Supplier is { IsManufacturer: true } supplier ? supplier.Id : null;
+    private int? ResellerId => Supplier is { IsManufacturer: false } supplier ? supplier.Id : null;
+    private int? SelectedSupplier => Supplier?.Id;
     private IEnumerable<PriceGroup> VisibleGroups => Groups!.Where(g => SelectedSupplier is null || g.SupplierId == SelectedSupplier);
     private string? Description, AppliedText, Code, Error;
     private bool AllSuppliers, Busy;
@@ -29,25 +34,30 @@ public partial class PriceListPage
     protected override void OnParametersSet()
     {
         AppliedText = null;
-        if (GroupId.HasValue && Groups is not null && CurrentGroup is null) Error = PriceResources.NotFound;
-        if (CurrentGroup?.SupplierId is int id)
-        {
-            MakerId = Suppliers.Any(s => s.Id == id && s.IsManufacturer == true) ? id : null;
-            ResellerId = MakerId is null ? id : null;
-        }
+        if (Groups is null) return;
+        Error = null;
+        if (GroupId.HasValue && CurrentGroup is null) Error = PriceResources.NotFound;
     }
 
-    private void SelectSupplier(int? id, bool maker)
+    private string? SupplierLabel(int? id)
     {
-        MakerId = maker ? id : null;
-        ResellerId = maker ? null : id;
-        BackToGroups();
+        var supplier = Suppliers.Find(s => s.Id == id);
+        var name = supplier?.Code ?? supplier?.Name;
+        return supplier?.PriceDate is DateOnly date ? $"{name} · {date:d}" : name;
+    }
+
+    private string? GroupName(int? id) => Groups?.Find(g => g.Id == id)?.Name;
+
+    private void SelectSupplier(int? id)
+    {
+        Error = AppliedText = Description = null;
+        NavigationManager.NavigateTo(PriceRoutes.GroupsForSupplier(id));
     }
 
     private void BackToGroups()
     {
         Error = AppliedText = Description = null;
-        if (GroupId.HasValue) NavigationManager.NavigateTo(PriceRoutes.List);
+        if (GroupId.HasValue) NavigationManager.NavigateTo(PriceRoutes.GroupsForSupplier(SelectedSupplier));
     }
 
     private async Task FindAsync()

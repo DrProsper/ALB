@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="Title" xml:space="preserve"><value>Прайс-лист</value></data>
   <data name="FindCode" xml:space="preserve"><value>Каталожний номер або артикул</value></data>
-  <data name="FindDescription" xml:space="preserve"><value>Пошук за описом</value></data>
+  <data name="FindDescription" xml:space="preserve"><value>Пошук за назвою</value></data>
   <data name="AllSuppliers" xml:space="preserve"><value>В усіх постачальників</value></data>
   <data name="Supplier" xml:space="preserve"><value>Постачальник</value></data>
   <data name="Reseller" xml:space="preserve"><value>Реселер</value></data>
@@ -78,4 +78,30 @@
   <data name="ChangedBy" xml:space="preserve"><value>Працівник</value></data>
   <data name="Operation" xml:space="preserve"><value>Операція</value></data>
   <data name="OriginalCode" xml:space="preserve"><value>Початковий каталожний номер</value></data>
+  <data name="SupplierDirectory" xml:space="preserve"><value>Постачальники</value></data>
+  <data name="SupplierCode" xml:space="preserve"><value>Коротка назва</value></data>
+  <data name="SupplierName" xml:space="preserve"><value>Повна назва</value></data>
+  <data name="SupplierCodeRequired" xml:space="preserve"><value>Введіть коротку назву постачальника.</value></data>
+  <data name="SupplierNew" xml:space="preserve"><value>Новий постачальник</value></data>
+  <data name="SelectSupplier" xml:space="preserve"><value>Виберіть постачальника зі списку або створіть нового.</value></data>
+  <data name="SupplierSearch" xml:space="preserve"><value>Пошук постачальників</value></data>
+  <data name="SupplierPriceDate" xml:space="preserve"><value>Дата прайсу</value></data>
+  <data name="SupplierContact" xml:space="preserve"><value>Контактна особа</value></data>
+  <data name="SupplierContactEmail" xml:space="preserve"><value>Пошта контактної особи</value></data>
+  <data name="SupplyTerms" xml:space="preserve"><value>Умови постачання</value></data>
+  <data name="SupplyDays" xml:space="preserve"><value>Строк постачання, днів</value></data>
+  <data name="PaymentTerms" xml:space="preserve"><value>Умови оплати</value></data>
+  <data name="SupplierMaxDiscount" xml:space="preserve"><value>Максимальна знижка, %</value></data>
+  <data name="PriceCoefficient" xml:space="preserve"><value>Коефіцієнт ціни</value></data>
+  <data name="Website" xml:space="preserve"><value>Сайт</value></data>
+  <data name="IsManufacturer" xml:space="preserve"><value>Постачальник (імпорт)</value></data>
+  <data name="OpenSupplierGroups" xml:space="preserve"><value>Групи постачальника</value></data>
+  <data name="GroupSettings" xml:space="preserve"><value>Параметри групи</value></data>
+  <data name="SupplierTranslations" xml:space="preserve"><value>Назви й адреси іншими мовами</value></data>
+  <data name="SaveBeforeLeaving" xml:space="preserve"><value>Зберегти зміни перед виходом?</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Відкинути зміни</value></data>
+  <data name="TaxCodes" xml:space="preserve"><value>Митні коди</value></data>
+  <data name="TaxCodeSearch" xml:space="preserve"><value>Код або опис</value></data>
+  <data name="TaxActions" xml:space="preserve"><value>Додаткові дії</value></data>
+  <data name="TaxCritical" xml:space="preserve"><value>Критичний код</value></data>
 </root>

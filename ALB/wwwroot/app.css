@@ -1,4 +1,4 @@
-﻿html, body {
+html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
@@ -159,6 +159,17 @@ div > .field-compact:first-child > *:first-child > *:first-child > *:first-child
     width: auto;
 }
 
+/* Заголовки задают минимальную ширину колонок. MudBlazor прокручивает таблицу внутри панели. */
+.alb-address-catalog .mud-table-root thead .mud-table-cell {
+    white-space: nowrap;
+}
+
+.alb-address-catalog .mud-table-toolbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+}
+
 .alb-uniform-grid .mud-table-root {
     table-layout: fixed;
     min-width: 48rem;
@@ -243,4 +254,10 @@ div > .field-compact:first-child > *:first-child > *:first-child > *:first-child
 }*/
 .price-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem; }
 .price-fields dt { font-weight: 600; }
+.price-search-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: end;
+    gap: .75rem;
+}
 .price-editor-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem 1.25rem; align-items: end; }

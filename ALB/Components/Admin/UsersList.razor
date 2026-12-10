@@ -1,31 +1,53 @@
 ﻿@using ALB.IdentityModel.Data
 
-<BaseDataGridVirtual TItem="ApplicationUser" @ref="DataGrid" Height="400" Width="600"
-                     Title="@MainResources.ListOfUsers"
-                     ReadData="ReadData"
-                     SelectedRow="SelectedRow"
-                     SelectedRowChanged="ChangeSelectedRow"
-                     AddRow="AddRow"
-                     EditRow="EditRow"
-                     DeleteRow="ChangeAccountStateAsync"
-                     DeleteText="@AccountAction"
-                     OnSearch="OnSearch" AddSearchString
-                     SelectedBgColor="@LayoutSrv.CurrentPalette.BackgroundGray.ToString()"
-                     SelectedTextColor="@LayoutSrv.CurrentPalette.TextSecondary.ToString()">
-    <DataGridColumns>
-        <TemplateColumn T="ApplicationUser" Title="@MainResources.Status" Sortable="false">
-            <CellTemplate>
-                @if (context.Item.IsDeleted)
-                {
-                    <MudChip T="bool" Color="Color.Error" Size="Size.Small">@AdminResources.AccountDisabled</MudChip>
-                }
-                else
-                {
-                    <MudChip T="bool" Color="Color.Success" Size="Size.Small">@AdminResources.AccountActive</MudChip>
-                }
-            </CellTemplate>
-        </TemplateColumn>
-        <PropertyColumn TProperty="string" Property="x => x.UserName!" T="ApplicationUser" Title="@MainResources.UserName" />
-        <PropertyColumn TProperty="string" Property="x => x.Email!" T="ApplicationUser" Title="@MainResources.Email" />
-    </DataGridColumns>
-</BaseDataGridVirtual>
+<MudStack Spacing="2">
+    <MudText Typo="Typo.h5" HtmlTag="h2">@MainResources.ListOfUsers</MudText>
+    @if (RoleFilter?.Name is { } roleName)
+    {
+        <MudStack Row Wrap="Wrap.Wrap" AlignItems="AlignItems.Center">
+            <MudText>@string.Format(AdminResources.UsersWithRole, roleName)</MudText>
+            <MudButton OnClick="@(() => OnClearRoleFilter.InvokeAsync())" StartIcon="@Icons.Material.Filled.FilterAltOff">
+                @AdminResources.AllUsers
+            </MudButton>
+        </MudStack>
+    }
+    <MudStack Row Wrap="Wrap.Wrap">
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.PersonAdd" OnClick="AddRow">
+            @AdminResources.AddUser
+        </MudButton>
+        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Edit" OnClick="EditRow" Disabled="@(SelectedRow is null)">
+            @AdminResources.EditUser
+        </MudButton>
+        <MudButton OnClick="ChangeAccountStateAsync" Disabled="@(SelectedRow is null)">
+            @AccountAction
+        </MudButton>
+    </MudStack>
+    <BaseDataGridVirtual TItem="ApplicationUser" @ref="DataGrid" Height="400" FullWidth ShowButtons="false"
+                         ReadData="ReadData"
+                         SelectedRow="SelectedRow"
+                         SelectedRowChanged="ChangeSelectedRow"
+                         AddRow="AddRow"
+                         EditRow="EditRow"
+                         DeleteRow="ChangeAccountStateAsync"
+                         DeleteText="@AccountAction"
+                         OnSearch="OnSearch" AddSearchString
+                         SelectedBgColor="@LayoutSrv.CurrentPalette.BackgroundGray.ToString()"
+                         SelectedTextColor="@LayoutSrv.CurrentPalette.TextSecondary.ToString()">
+        <DataGridColumns>
+            <TemplateColumn T="ApplicationUser" Title="@MainResources.Status" Sortable="false">
+                <CellTemplate>
+                    @if (context.Item.IsDeleted)
+                    {
+                        <MudChip T="bool" Color="Color.Error" Size="Size.Small">@AdminResources.AccountDisabled</MudChip>
+                    }
+                    else
+                    {
+                        <MudChip T="bool" Color="Color.Success" Size="Size.Small">@AdminResources.AccountActive</MudChip>
+                    }
+                </CellTemplate>
+            </TemplateColumn>
+            <PropertyColumn TProperty="string" Property="x => x.UserName!" T="ApplicationUser" Title="@MainResources.UserName" />
+            <PropertyColumn TProperty="string" Property="x => x.Email!" T="ApplicationUser" Title="@MainResources.Email" />
+        </DataGridColumns>
+    </BaseDataGridVirtual>
+</MudStack>

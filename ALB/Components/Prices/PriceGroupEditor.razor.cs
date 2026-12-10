@@ -16,12 +16,17 @@ public partial class PriceGroupEditor
     private CancellationTokenSource Load = new();
     private string? Error;
     private bool Busy;
+    private bool Dirty;
+
+    private void MarkDirty() => Dirty = true;
 
     protected override async Task OnParametersSetAsync()
     {
         Load.Cancel(); Load.Dispose(); Load = new();
         var token = Load.Token;
-        Error = null; Group = null;
+        Error = null;
+        Group = null;
+        Dirty = false;
         try
         {
             var (suppliers, groups) = await Catalog.ReadGroupsAsync(token);
@@ -39,19 +44,46 @@ public partial class PriceGroupEditor
 
     private async Task SaveAsync()
     {
-        if (Busy || Form is null || Group is null) return;
-        Busy = true; Error = null;
+        if (Busy || (GroupId.HasValue && !await MessageService.Confirm(PriceResources.GroupSaveConfirm))) return;
+        if (await SaveChangesAsync()) NavigationManager.NavigateTo(PriceRoutes.Group(Group!.Id));
+    }
+
+    private async Task<bool> SaveChangesAsync()
+    {
+        if (Busy || Form is not { } form || Group is not { } group) return false;
+        Busy = true;
+        Error = null;
+        var token = Load.Token;
         try
         {
-            await Form.ValidateAsync();
-            if (!Form.IsValid || GroupId.HasValue && !await MessageService.Confirm(PriceResources.GroupSaveConfirm)) return;
-            var id = await Catalog.SaveGroupAsync(Group, Load.Token);
-            Snackbar.Add(PriceResources.Saved, Severity.Success); NavigationManager.NavigateTo(PriceRoutes.Group(id));
+            await form.ValidateAsync();
+            if (!form.IsValid) return false;
+            Group = await Catalog.SaveGroupAsync(group, token);
+            Dirty = false;
+            Snackbar.Add(PriceResources.Saved, Severity.Success);
+            return true;
         }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (PriceEditException ex) { Error = ex.Message; }
         catch (DbUpdateConcurrencyException) { Error = PriceResources.Conflict; }
-        catch (Exception ex) when (!Load.IsCancellationRequested) { Log.LogError(ex, "Price group save failed"); Error = PriceResources.Failed; }
-        finally { Busy = false; }
+        catch (Exception ex)
+        {
+            Log.LogError(ex, "Price group save failed");
+            Error = PriceResources.Failed;
+        }
+        finally
+        {
+            Busy = false;
+            if (!token.IsCancellationRequested) await InvokeAsync(StateHasChanged);
+        }
+        return false;
+    }
+
+    private async Task CancelAsync()
+    {
+        Dirty = false;
+        await InvokeAsync(StateHasChanged);
+        NavigationManager.NavigateTo(GroupId is int id ? PriceRoutes.Group(id) : PriceRoutes.GroupsForSupplier(Supplier?.Id));
     }
     public void Dispose() { Load.Cancel(); Load.Dispose(); }
 }

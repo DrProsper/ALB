@@ -37,6 +37,7 @@
   <data name="JobTitle" xml:space="preserve"><value>Job title</value></data>
   <data name="ExtendedName" xml:space="preserve"><value>Full organization name</value></data>
   <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="ShowDeleted" xml:space="preserve"><value>Show deleted</value></data>
   <data name="FilterResults" xml:space="preserve"><value>Filter results</value></data>
   <data name="FindByName" xml:space="preserve"><value>Name or name fragment</value></data>
   <data name="OnlyWithEmail" xml:space="preserve"><value>With email</value></data>

@@ -23,4 +23,7 @@
   <data name="RoleInUse" xml:space="preserve"><value>Перед видаленням ролі зніміть її з користувачів.</value></data>
   <data name="BuiltInRole" xml:space="preserve"><value>Роль адміністратора потрібна для доступу до модуля Admin.</value></data>
   <data name="RolesChanged" xml:space="preserve"><value>Список доступних ролей змінився. Перевірте ролі й повторіть збереження.</value></data>
+  <data name="AddUser" xml:space="preserve"><value>Додати користувача</value></data>
+  <data name="EditUser" xml:space="preserve"><value>Змінити користувача</value></data>
+  <data name="UsersWithRole" xml:space="preserve"><value>Користувачі з роллю {0}</value></data>
 </root>

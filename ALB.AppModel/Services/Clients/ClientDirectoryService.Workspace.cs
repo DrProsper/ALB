@@ -284,7 +284,7 @@ public sealed partial class ClientDirectoryService
     public async Task<IReadOnlyList<SubscriptionRow>> GetSubscriptionsAsync(Guid clientId)
     {
         var principal = await GetPrincipalAsync();
-        var mayAssign = principal.IsInRole(AppOptions.AdminRole) || DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
+        var mayAssign = DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
         var current = (await authUser.GetUserAsync())?.UserId;
         await using var db = await contextFactory.CreateDbContextAsync();
         return await (from s in db.ClientSubscriptions.AsNoTracking()
@@ -298,7 +298,7 @@ public sealed partial class ClientDirectoryService
     {
         var actor = await RequireActorAsync(DirectoryRights.Edit);
         var principal = await GetPrincipalAsync();
-        var mayAssign = principal.IsInRole(AppOptions.AdminRole) || DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
+        var mayAssign = DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
         if (recipientId != actor && !mayAssign)
             throw new InvalidOperationException(DirectoryResources.DirectoryAccessDenied);
         if (!Enum.IsDefined(kind)) throw new InvalidOperationException(ErrorMessagesResources.RecordNotFound);
@@ -324,7 +324,7 @@ public sealed partial class ClientDirectoryService
     {
         var actor = await RequireActorAsync(DirectoryRights.Edit);
         var principal = await GetPrincipalAsync();
-        var mayAssign = principal.IsInRole(AppOptions.AdminRole) || DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
+        var mayAssign = DirectoryRights.Allows(principal, DirectoryRights.AssignSubscriptions);
         await using var db = await contextFactory.CreateDbContextAsync();
         await db.ClientSubscriptions.Where(s => s.Id == id && (mayAssign || s.RecipientId == actor)).ExecuteDeleteAsync();
     }
@@ -493,9 +493,9 @@ public sealed partial class ClientDirectoryService
     private async Task<IReadOnlyList<Guid>> GetReviewRecipientsAsync(AlbDbContext db, CancellationToken cancellationToken = default)
     {
         await using var identity = await identityFactory.CreateDbContextAsync(cancellationToken);
-        var rightRole = DirectoryRights.Review.ToUpperInvariant();
-        var rootRole = DirectoryRights.RootRole.ToUpperInvariant();
-        var roleIds = identity.Roles.Where(r => r.NormalizedName == rightRole || r.NormalizedName == rootRole ||
+        var reviewRoles = DirectoryRights.SuperuserRoles.Split(',').Append(DirectoryRights.Review)
+            .Select(role => role.ToUpperInvariant()).ToArray();
+        var roleIds = identity.Roles.Where(r => (r.NormalizedName != null && reviewRoles.Contains(r.NormalizedName)) ||
             identity.RoleClaims.Any(c => c.RoleId == r.Id && c.ClaimType == DirectoryRights.ClaimType && c.ClaimValue == DirectoryRights.Review))
             .Select(r => r.Id);
         var accounts = await identity.Users.Where(u => !u.IsDeleted &&

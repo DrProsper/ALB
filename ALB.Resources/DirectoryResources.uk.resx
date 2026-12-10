@@ -37,6 +37,7 @@
   <data name="JobTitle" xml:space="preserve"><value>Посада</value></data>
   <data name="ExtendedName" xml:space="preserve"><value>Повна назва</value></data>
   <data name="Search" xml:space="preserve"><value>Знайти</value></data>
+  <data name="ShowDeleted" xml:space="preserve"><value>Показати видалені</value></data>
   <data name="FilterResults" xml:space="preserve"><value>Фільтр результатів</value></data>
   <data name="FindByName" xml:space="preserve"><value>Назва або частина імені</value></data>
   <data name="OnlyWithEmail" xml:space="preserve"><value>З електронною поштою</value></data>

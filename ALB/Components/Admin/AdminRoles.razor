@@ -1,34 +1,30 @@
 ﻿@attribute [Route(AdminRoles.PageRoute)]
 @using Microsoft.AspNetCore.Identity
 
-<MudStack Row Class="d-flex flex-wrap gap-2">
-    <MudItem>
-        <BaseDataGridVirtual TItem="IdentityRole" @ref="RolesTable" Height="400" Width="270"
-                             Title="@AdminResources.Roles"
-                             ReadData="ServerData"
-                             SelectedRow="SelectedRole" SelectedRowChanged="ChangeSelectedRole"
-                             AddSearchString OnSearch="OnSearch"
-                             SortMode="SortMode.None"
-                             AddRow="AddRow"
-                             EditRow="EditRow"
-                             DeleteRow="DeleteRow"
-                             SelectedBgColor="@LayoutSrv.CurrentPalette.PrimaryDarken.ToString()"
-                             SelectedTextColor="@LayoutSrv.CurrentPalette.TextSecondary.ToString()">
-            <AddButtonsTemplate>
-                @if (SelectedRole is not null)
-                {
-                    <MudTooltip Text="@AdminResources.AllUsers">
-                        <MudIconButton Icon="@Icons.Material.Filled.FilterAltOff" Size="Size.Small"
-                                       aria-label="@AdminResources.AllUsers" OnClick="ClearRoleFilter" />
-                    </MudTooltip>
-                }
-            </AddButtonsTemplate>
-            <DataGridColumns>
-                <PropertyColumn TProperty="string" Property="x => x.Name!" T="IdentityRole" Title="@MainResources.RoleName" />
-            </DataGridColumns>
-        </BaseDataGridVirtual>
-    </MudItem>
-    <MudItem>
-        <UsersList RoleId="@SelectedRole?.Id" />
-    </MudItem>
+<PageTitle>@AdminResources.Title</PageTitle>
+<MudStack Spacing="3">
+    <MudText Typo="Typo.h4" HtmlTag="h1">@AdminResources.Title</MudText>
+    <MudGrid>
+        @* На узком экране список пользователей предшествует справочнику ролей. *@
+        <MudItem xs="12" lg="7" Style="min-width: 0;">
+            <UsersList RoleFilter="@SelectedRole" OnClearRoleFilter="ClearRoleFilter" />
+        </MudItem>
+        <MudItem xs="12" lg="5" Style="min-width: 0;">
+            <BaseDataGridVirtual TItem="IdentityRole" @ref="RolesTable" Height="400" FullWidth
+                                 Title="@AdminResources.Roles"
+                                 ReadData="ServerData"
+                                 SelectedRow="SelectedRole" SelectedRowChanged="ChangeSelectedRole"
+                                 AddSearchString OnSearch="OnSearch"
+                                 SortMode="SortMode.None"
+                                 AddRow="AddRow"
+                                 EditRow="EditRow"
+                                 DeleteRow="DeleteRow"
+                                 SelectedBgColor="@LayoutSrv.CurrentPalette.PrimaryDarken.ToString()"
+                                 SelectedTextColor="@LayoutSrv.CurrentPalette.TextSecondary.ToString()">
+                <DataGridColumns>
+                    <PropertyColumn TProperty="string" Property="x => x.Name!" T="IdentityRole" Title="@MainResources.RoleName" />
+                </DataGridColumns>
+            </BaseDataGridVirtual>
+        </MudItem>
+    </MudGrid>
 </MudStack>

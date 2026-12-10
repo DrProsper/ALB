@@ -42,6 +42,7 @@ public static class DirectoryResources
     public static string JobTitle => GetString(nameof(JobTitle));
     public static string ExtendedName => GetString(nameof(ExtendedName));
     public static string Search => GetString(nameof(Search));
+    public static string ShowDeleted => GetString(nameof(ShowDeleted));
     public static string FilterResults => GetString(nameof(FilterResults));
     public static string FindByName => GetString(nameof(FindByName));
     public static string OnlyWithEmail => GetString(nameof(OnlyWithEmail));
